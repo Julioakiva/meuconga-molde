@@ -1,6 +1,6 @@
 # Malandro não é vagabundo (60 s): em correção
 
-Vídeo feito antes do molde, com código próprio. **Ainda não foi aprovado pelo dono do canal.**
+Vídeo feito antes do molde, com código próprio. **Aprovado pelo dono do canal em 21/12/2026** (clipe C do médium, braço do Zé inteiro e música "Fundo Zé Pilintra" repetindo).
 
 ## O que falta corrigir
 

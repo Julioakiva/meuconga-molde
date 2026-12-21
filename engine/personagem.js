@@ -47,7 +47,9 @@ function drawChar(id,st){
   const sy=1+.008*b*Math.sin(TAU*tt/3.4),rot=(st.rot||0)+.005*b*Math.sin(TAU*tt/5.3);
   const bw=(fig.bb[2]-fig.bb[0])*k,bh=(fig.bb[3]-fig.bb[1])*k;
   const ext=Math.max(fig.fx-fig.bb[0],fig.bb[2]-fig.fx)*k*1.08+bh*Math.abs(rot)+40,by=Math.floor(st.y-bh*1.03)-40;
-  const x0=Math.max(0,Math.floor(st.x-ext)),y0=Math.max(0,by),x1=Math.min(W,Math.ceil(st.x+ext)),y1=Math.min(H,Math.ceil(st.y+40));if(x1<=x0||y1<=y0)return null;
+  // com clipe, a área de desenho cobre o quadro inteiro do clipe: braço levantado não é cortado
+  let ex=ext,ey=by;if(clip){const f0=clip.fr[0];ex=Math.max(ex,Math.max(fig.fx,f0.width-fig.fx)*k*Math.abs(st.sx||1)+bh*Math.abs(rot)+40);ey=Math.min(ey,Math.floor(st.y-fig.fy*k*sy)-40)}
+  const x0=Math.max(0,Math.floor(st.x-ex)),y0=Math.max(0,ey),x1=Math.min(W,Math.ceil(st.x+ex)),y1=Math.min(H,Math.ceil(st.y+40));if(x1<=x0||y1<=y0)return null;
   const w=x1-x0,h=y1-y0;
   const B=SP.fb,X=B.getContext('2d');X.setTransform(1,0,0,1,0,0);X.globalCompositeOperation='source-over';X.globalAlpha=1;X.filter='none';X.clearRect(0,0,w+2,h+2);
   X.translate(-x0,-y0);X.translate(st.x,st.y);if(rot)X.rotate(rot);X.scale(k*(st.sx||1),k*sy);X.translate(-fig.fx,-fig.fy);
