@@ -105,12 +105,23 @@ def fundo_suave(rgb, key):
 def figuras(a):
     """Recorta os objetos de uma imagem em grade (ex.: 4 objetos em 2x2 num fundo magenta) e salva cada um
     em figuras/<nome>.webp (com fundo transparente), na ordem: da esquerda pra direita, de cima pra baixo."""
-    im = Image.open(a.imagem).convert("RGB"); W, H = im.size; n = len(a.nomes)
+    src = Image.open(a.imagem); im = src.convert("RGB"); W, H = im.size; n = len(a.nomes)
+    rgba = src.convert("RGBA") if (src.mode in ("RGBA", "LA", "PA") or "transparency" in src.info) else None
+    if rgba is not None and (np.asarray(rgba)[..., 3] < 250).mean() < .05: rgba = None  # "transparente" mas sem transparência de verdade
     cols, lins = (int(x) for x in a.grade.split("x")) if a.grade else ((2, 2) if n == 4 else (3, 2) if n in (5, 6) else (n, 1))
     os.makedirs(os.path.join(RAIZ, "figuras"), exist_ok=True)
     for k, nome in enumerate(a.nomes):
         c, l = k % cols, k // cols
         caixa = (c * W // cols, l * H // lins, (c + 1) * W // cols, (l + 1) * H // lins)
+        if rgba is not None:  # a imagem já vem com fundo transparente (ex.: Gemini): usa a transparência dela
+            cel = rgba.crop(caixa).convert("RGBa")  # pré-multiplica: some a cor escondida embaixo do transparente
+            al = np.asarray(cel)[..., 3] > 24
+            ys = np.where(al.sum(1) >= 3)[0]; xs = np.where(al.sum(0) >= 3)[0]
+            if not len(ys):
+                print(f"  {nome}: não achei objeto"); continue
+            cel = cel.crop((max(0, xs[0] - 16), max(0, ys[0] - 16), xs[-1] + 17, ys[-1] + 17)); cel.thumbnail((900, 900))
+            cel = cel.convert("RGBA"); out = os.path.join(RAIZ, "figuras", nome + ".webp"); cel.save(out, quality=92)
+            print(f"  ok (transparente): figuras/{nome}.webp ({cel.size[0]}x{cel.size[1]})"); continue
         if a.luz:  # objeto de luz em fundo preto: limpa o preto e corta, sem recortar o fundo
             arr = np.asarray(im.crop(caixa)).astype(np.float32)
             arr = np.clip((arr - 10) * 255 / 245, 0, 255); lum = arr.max(-1) > 28

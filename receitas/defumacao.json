@@ -45,7 +45,10 @@
       "palavra": "FALTOU UM?",
       "quando": "faltar",
       "riscar": false,
-      "clipe": "defumando"
+      "clipe": "defumando",
+      "fundo_figura": {
+        "imagem": "circulo"
+      }
     },
     {
       "tipo": "palavra",
@@ -108,7 +111,10 @@
           "texto": "DÁ O RUMO",
           "quando": "rumo"
         }
-      ]
+      ],
+      "fundo_figura": {
+        "imagem": "circulo"
+      }
     },
     {
       "tipo": "palavra",
@@ -205,7 +211,10 @@
           "texto": "ENERGIA PARADA",
           "quando": "energia"
         }
-      ]
+      ],
+      "fundo_figura": {
+        "imagem": "circulo"
+      }
     },
     {
       "tipo": "lados",
@@ -287,7 +296,10 @@
         "você usa?"
       ],
       "chamada": "Manda pra quem precisa limpar a casa",
-      "clipe": "defumando"
+      "clipe": "defumando",
+      "fundo_figura": {
+        "imagem": "circulo"
+      }
     }
   ]
 }

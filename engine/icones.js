@@ -53,7 +53,7 @@ function fumaca(t,x,y,k=1){ // fumaça subindo, calculada só pelo tempo
 function desenhaFigura(nome,size,t){ // centrada na origem, cabendo num quadrado de "size"
   const im=FIG[nome];if(!im)return null;const sc=size/Math.max(im.width,im.height),w=im.width*sc,h=im.height*sc;
   if(/brasa|carvao/.test(nome)){const f=.55+.25*Math.sin(t*9)+.15*Math.sin(t*23+1);glowAt(SP.dotWarm,0,0,size*.8,f*g.globalAlpha)}
-  g.save();if(im.luz){g.globalCompositeOperation='screen';glowAt(SP.dot2,0,0,size*.6,.35*g.globalAlpha)}else{g.shadowColor='rgba(0,0,0,.55)';g.shadowBlur=26;g.shadowOffsetY=12}
+  g.save();if(im.luz){g.globalCompositeOperation='screen';glowAt(SP.dot2,0,0,size*.6,.35*g.globalAlpha)}else{glowAt(SP.dot2,0,0,size*.55,.2*g.globalAlpha)}
   g.drawImage(im,-w/2,-h/2,w,h);g.restore();
   if(/defumador/.test(nome))fumaca(t,0,-h*.36,size/300);
   return {w,h};
