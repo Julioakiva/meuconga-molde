@@ -65,6 +65,11 @@ def recorta_fundo(img):
     # tira a cor do fundo que ficou misturada (fumaça rosada vira branca, borda sem halo)
     al = np.maximum(alpha, .05)[..., None]
     rgb2 = np.where((alpha < .999)[..., None], (rgb - (1 - alpha[..., None]) * bg) / al, rgb)
+    # reflexo da cor do fundo no personagem (ex.: perna rosada): tira só o que tem o mesmo tom do fundo
+    v2 = rgb2 - rgb2.mean(-1, keepdims=True); al2 = (v2 * kd).sum(-1)
+    cos = al2 / (np.linalg.norm(v2, axis=-1) + 1e-6)
+    tom = np.clip((cos - .85) / .1, 0, 1) * np.clip((nb - 30) / 20, 0, 1)
+    rgb2 = rgb2 - (np.clip(al2, 0, None) * tom)[..., None] * kd
     out = np.dstack([np.clip(rgb2, 0, 255), alpha * 255]).astype(np.uint8)
     return Image.fromarray(out, "RGBA")
 
