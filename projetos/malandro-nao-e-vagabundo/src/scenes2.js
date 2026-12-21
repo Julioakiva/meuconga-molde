@@ -2,8 +2,12 @@
 
 /* ---------- 5: na gira o médium solta o corpo; o chapéu do Zé chega ---------- */
 const CAM5=fillKF([[13.8,{x:0,h:1.16,z:.05,f:1500,hy:760}],[17.6,{x:.01,z:.3,h:1.14,hy:820},E.sine],[19.3,{x:.02,z:.5,h:1.12,hy:900},E.sine],[20.5,{x:.0,z:.38,h:1.0,hy:960},E.move],[21.6,{z:.40,h:1.0,hy:965},E.sine],[22.2,{z:.85,h:.55,hy:-260},E.in]]);
+// ajuste do clipe C (médium soltando o corpo): começa em `ini` s do clipe, na velocidade `vel`
+const C5={ini:0,vel:1};
+// onde o chapéu pousa: igual à imagem enviada ao Gemini (com o clipe C) ou o pouso antigo (sem ele)
+const hatPouso=()=>SP.clipC?{x:514.9,y:124.7,k:.705,r:-.1047}:{x:512,y:52,k:.88,r:0};
 function medParams(t){
-  const ph=TAU*(t-17.3)/(2*BEAT);const on=sstep(17.5,18.6,t);
+  const ph=TAU*(t-17.3)/(2*BEAT);const on=SP.clipC?0:sstep(17.5,18.6,t); // com o clipe C a malha fica parada até a troca
   return {t,ph,sway:9*on,ginga:26*on,bounce:10*sstep(20.6,21.0,t),drop:24*E.pop(prog(t,EV.solta,EV.solta+.45)),lift:20*E.pop(prog(t,EV.leve,EV.leve+.45))};
 }
 function shot5(t){
@@ -17,15 +21,17 @@ function shot5(t){
   // pegadas de luz sob os pés (o passo fica leve)
   const fl=E.out(prog(t,EV.leve,EV.leve+.3));if(fl>0){footOnFloor(cam,-.13,ZZ+.04,true,.05,fl*(1+.2*pulse(t)),.3);footOnFloor(cam,.14,ZZ-.02,false,-.05,fl*(1+.2*pulse(t+.3)),.3)}
   shadowAt(x,y,.42*s,.1*s,.5);
-  drawPerson(MED,st,X=>medMesh(X,P));if(t<21.75)claimFace(st,MED); // na virada rápida da câmera a cabeça só passa
+  if(SP.clipC&&t>=EV.hatMed)drawPerson(MEDC,st,X=>clipDraw(X,'clipC',C5.ini+(t-EV.hatMed)*C5.vel));
+  else drawPerson(MED,st,X=>medMesh(X,P));
+  if(t<21.75)claimFace(st,MED); // na virada rápida da câmera a cabeça só passa
   // luz que sobe dos pés
   if(fl>0){emitRise(t,EV.leve,22.2,x,y,s,fl)}
   // o chapéu do Zé chega e pousa na cabeça do médium
-  const hp=prog(t,17.25,EV.hatMed);if(hp>0){const [dx,dy]=medDisp(.5,.02,P);const kM=s*MED.hm/MED.h;
-    const [hx0,hy0]=medPt(st,512+dx,52+dy);const fall=E.in(hp);const hx=hx0+(1-fall)*60,hy=hy0-(1-fall)*700+(t>EV.hatMed?Math.sin(prog(t,EV.hatMed,EV.hatMed+.3)*Math.PI)*-10*(1-prog(t,EV.hatMed,EV.hatMed+.3)):0);
+  const hp=prog(t,17.25,EV.hatMed);if(hp>0){const [dx,dy]=medDisp(.5,.02,P);const kM=s*MED.hm/MED.h;const HP=hatPouso();
+    const [hx0,hy0]=medPt(st,HP.x+dx,HP.y+dy);const fall=E.in(hp);const hx=hx0+(1-fall)*60,hy=hy0-(1-fall)*700+(t>EV.hatMed?Math.sin(prog(t,EV.hatMed,EV.hatMed+.3)*Math.PI)*-10*(1-prog(t,EV.hatMed,EV.hatMed+.3)):0);
     const spin=hp<1?Math.cos((1-hp)*6):1;const rot=(1-E.out(hp))*1.1+Math.sin(P.ph)*.04*sstep(17.5,18.6,t);
-    drawHat(hx,hy,kM*.88,rot,clamp(hp*4),Math.sign(spin||1)*Math.max(.15,Math.abs(spin)));
-    if(hp>=1&&t<21.75){const hw=HAT.w*kM*.88,hh=HAT.h*kM*.88;claim('chapéu no médium','keep',hx-hw*.5,hy-hh*.8,hw,hh*.95)}
+    if(!(SP.clipC&&t>=EV.hatMed))drawHat(hx,hy,kM*HP.k,rot+HP.r,clamp(hp*4),Math.sign(spin||1)*Math.max(.15,Math.abs(spin))); // com o clipe C, o chapéu já está no clipe
+    if(hp>=1&&t<21.75){const hw=HAT.w*kM*HP.k,hh=HAT.h*kM*HP.k;claim('chapéu no médium','keep',hx-hw*.5,hy-hh*.8,hw,hh*.95)}
     if(t>EV.hatMed-.05&&t<EV.hatMed+.5){const q=prog(t,EV.hatMed,EV.hatMed+.5);glowAt(SP.dotGold,hx,hy,260*(1+q),.6*(1-q))}}
   // ombro solta: arcos de movimento
   const sp=prog(t,EV.solta,EV.solta+.7);if(sp>0&&sp<1){for(const [ix,sd] of [[360,-1],[672,1]]){const [ax,ay]=medPt(st,ix+(sd*-40),330);g.save();g.globalAlpha=Math.sin(sp*Math.PI);g.strokeStyle=COL.goldHi;g.lineWidth=7;g.lineCap='round';
@@ -130,6 +136,8 @@ function topZe(x,y,face,sf,t){ // face = direção para onde anda
 
 /* ---------- 7: direita e esquerda; quem ensina é a sua casa ---------- */
 const CAM7=fillKF([[27.6,{x:0,h:1.2,z:-.15,f:1500,hy:810}],[33.9,{z:0},E.sine],[35.06,{z:.12},E.pop],[37.6,{z:.32},E.sine],[38.4,{z:1.6,h:1.35},E.in]]);
+// ajuste do clipe D: começa em `ini` s do clipe, na velocidade `vel` (8 s de clipe nos 10,8 s da cena)
+const D7={ini:0,vel:.74};
 function shot7(t){
   const cam=camAt(CAM7,t);const shake=bump(t,EV.firme,EV.firme+.04,EV.firme+.35)*Math.sin(t*80)*9;g.save();g.translate(shake,0);
   const pre=.16*E.enter(prog(t,28.05,28.9));const rOn=Math.max(pre,E.enter(prog(t,29.95,30.3))),lOn=Math.max(pre,E.enter(prog(t,33.6,34.0)));const brq=bump(t,37.15,37.3,37.72);
@@ -146,10 +154,12 @@ function shot7(t){
   drawFloor(cam,SP.pave,wy);lightFloor(cam,'rgb(64,52,56)',[{x:0,z:2.8,r:1.8,col:'#ffd8a0',a:.9},{x:1.6,z:3.2,r:2,col:'#fff0d0',a:.5*R},{x:-1.6,z:3.2,r:2,col:'#ff3a2a',a:.6*L}],wy);
   // o Zé no meio dos dois lados
   const [x,y,s]=proj(cam,0,0,2.55);
-  const firm=E.out(prog(t,32.9,33.25));const cT=t>=29.95&&t<33.25?clamp(t-29.95+3.0,3.0,6.3):null;
+  // o Zé se mexe a cena toda: clipe D (leve, depois firme) ou, sem ele, o gingado, mais lento no "mais firme"
+  const nD=SP.clipD?'clipD':'clipA';
+  const cT=nD==='clipD'?D7.ini+(t-27.6)*D7.vel:(t<33.25?.4+(t-27.6):6.05+(t-33.25)*.45);
   const st={x,y,s,dark:.4,warm:.3*Math.max(R,L),lightX:R>L?1:-1,warmCol:L>R?'#ff3a2a':'#fff0d0',rim:.4+.5*Math.max(R,L),rimCol:L>R*.9?'#ff4030':'#fff0c8',tint:L>.01?`rgba(120,0,0,${.12*L})`:null};
   shadowAt(x,y,.55*s,.12*s,.6);
-  drawPerson(ZE,st,X=>{if(cT==null||firm>=1){zeSrc(X,null);return}X.globalAlpha=1;zeSrc(X,cT);if(firm>0){X.globalAlpha=firm;zeSrc(X,null);X.globalAlpha=1}});
+  drawPerson(ZE,st,X=>zeSrc(X,cT,1,nD));
   claimFace(st);
   // rótulos dos lados
   const hideTop=prog(t,36.3,36.6);

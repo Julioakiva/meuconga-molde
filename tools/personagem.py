@@ -9,9 +9,9 @@
 
 O <id> é curto e sem acento (ex.: pombagira, preto-velho). O clipe vira personagens/<id>/<nome_do_clipe>.webm
 e é usado na receita com "clipe": "<nome_do_clipe>"."""
-import argparse, json, os, subprocess, sys, tempfile
+import argparse, glob, json, os, shutil, subprocess, sys, tempfile
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageFilter
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PALETAS = {
@@ -66,24 +66,33 @@ def novo(a):
 def clipe(a):
     pdir = os.path.join(RAIZ, "personagens", a.id); os.makedirs(pdir, exist_ok=True)
     tmp = tempfile.mkdtemp()
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(a.inicio), "-i", a.video, "-frames:v", "1", f"{tmp}/q.png"], check=True)
-    key = cor_do_fundo(np.asarray(Image.open(f"{tmp}/q.png").convert("RGB")))
-    hexkey = "0x%02X%02X%02X" % tuple(int(x) for x in key)
-    verde = key[1] > key[0] and key[1] > key[2]
-    vf = f"chromakey={hexkey}:0.16:0.07" + (",despill=type=green" if verde else "") + ",scale=-2:'min(1100,ih)',fps=24"
-    out = os.path.join(pdir, a.nome + ".webm")
-    cmd = ["ffmpeg", "-v", "error", "-y", "-ss", str(a.inicio)] + (["-to", str(a.fim)] if a.fim else []) + ["-i", a.video, "-an", "-vf", vf,
-           "-c:v", "libvpx-vp9", "-pix_fmt", "yuva420p", "-b:v", "2M", "-auto-alt-ref", "0", "-t", "10", out]
+    cmd = ["ffmpeg", "-v", "error", "-y", "-ss", str(a.inicio)] + (["-to", str(a.fim)] if a.fim else []) + \
+          ["-i", a.video, "-an", "-vf", "fps=24,scale=-2:'min(1100,ih)'", "-t", "10", "-pix_fmt", "rgb24", f"{tmp}/f%04d.png"]
     subprocess.run(cmd, check=True)
+    fs = sorted(glob.glob(f"{tmp}/f*.png"))
+    if not fs:
+        sys.exit("Não consegui ler quadros do vídeo.")
+    hexkey = "#%02x%02x%02x" % tuple(int(x) for x in cor_do_fundo(np.asarray(Image.open(fs[0]).convert("RGB"))))
+    # tira o fundo quadro a quadro com o mesmo recorte das imagens (o chromakey do ffmpeg apagava o
+    # terno branco no verde escuro); borda suave: come 1 pixel e desfoca de leve
+    for f in fs:
+        r, g, b, al = recorta_fundo(Image.open(f)).split()
+        al = al.filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(0.9))
+        Image.merge("RGBA", (r, g, b, al)).save(f)
+    out = os.path.join(pdir, a.nome + ".webm")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-framerate", "24", "-i", f"{tmp}/f%04d.png", "-c:v", "libvpx-vp9",
+                    "-pix_fmt", "yuva420p", "-b:v", "2M", "-auto-alt-ref", "0", out], check=True)
+    shutil.rmtree(tmp, ignore_errors=True)
     if not os.path.exists(os.path.join(pdir, "imagem.webp")):  # sem imagem parada: usa um quadro do clipe
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-c:v", "libvpx-vp9", "-i", out, "-frames:v", "1", "-c:v", "libwebp", "-q:v", "90", os.path.join(pdir, "imagem.webp")], check=True)
     if not os.path.exists(os.path.join(pdir, "info.json")):
         json.dump({"nome": a.id, "cores": PALETAS["verde"]}, open(os.path.join(pdir, "info.json"), "w"), ensure_ascii=False, indent=1)
     print(f"ok: personagens/{a.id}/{a.nome}.webm (fundo {hexkey} removido)")
 
-p = argparse.ArgumentParser(description="Cadastra personagens e clipes no molde")
-sp = p.add_subparsers(dest="cmd", required=True)
-n = sp.add_parser("novo"); n.add_argument("id"); n.add_argument("imagem"); n.add_argument("--nome"); n.add_argument("--cores", choices=list(PALETAS))
-c = sp.add_parser("clipe"); c.add_argument("id"); c.add_argument("nome"); c.add_argument("video"); c.add_argument("--inicio", type=float, default=0); c.add_argument("--fim", type=float)
-a = p.parse_args()
-novo(a) if a.cmd == "novo" else clipe(a)
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description="Cadastra personagens e clipes no molde")
+    sp = p.add_subparsers(dest="cmd", required=True)
+    n = sp.add_parser("novo"); n.add_argument("id"); n.add_argument("imagem"); n.add_argument("--nome"); n.add_argument("--cores", choices=list(PALETAS))
+    c = sp.add_parser("clipe"); c.add_argument("id"); c.add_argument("nome"); c.add_argument("video"); c.add_argument("--inicio", type=float, default=0); c.add_argument("--fim", type=float)
+    a = p.parse_args()
+    novo(a) if a.cmd == "novo" else clipe(a)

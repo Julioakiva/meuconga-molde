@@ -80,7 +80,10 @@ function shot9(t){
 }
 
 /* ---------- 10: samba no pé, breque e "Salve a malandragem!" ---------- */
-const CAM10=fillKF([[51.0,{x:.04,h:1.5,z:.75,f:1500,hy:700}],[55.2,{x:.02,z:1.0},E.sine],[56.5,{x:.03,z:1.12},E.sine],[57,{z:1.2}]]);
+// aproxima menos que antes: o clipe do Gemini tem 720x1280 e o rosto borrava no fim
+const CAM10=fillKF([[51.0,{x:.04,h:1.5,z:.7,f:1500,hy:700}],[55.2,{x:.02,z:.8},E.sine],[56.5,{x:.03,z:.85},E.sine],[57,{z:.88}]]);
+// ajuste do clipe B (Zé tirando o chapéu): começa em `ini` s do clipe, na velocidade `vel`
+const B10={ini:0,vel:1};
 function shot10(t){
   const cam=camAt(CAM10,t),ZZ=2.45;const brk=t>=EV.breque&&t<EV.fim;const dimB=brk?E.out(prog(t,EV.breque,EV.breque+.08)):0;
   street(cam,{t,lamps:[{x:-1.5,z:3.4,on:1-.6*dimB},{x:2.6,z:7.8,on:1-.6*dimB}],pools:[{x:-1.3,z:3.3,r:2.4,col:'#ffb35a',a:.95-.5*dimB},{x:.1,z:2.4,r:1.4,col:'#ffd08a',a:.95},{x:0,z:5,r:5,col:'#ffb060',a:.5-.4*dimB}],amb:`rgb(${100-40*dimB|0},${78-30*dimB|0},${70-25*dimB|0})`});
@@ -88,8 +91,9 @@ function shot10(t){
   FEST.forEach((f,j)=>drawFestoon(cam,f.A,f.B,f.n,f.sag,(i,n)=>{const b=Math.floor((t-51)/BEAT);const on=(i+b+j)%3===0?1:.55;return brk?(i===8&&j===0?1:.12):on*(.75+.25*pulse(t))},t,f.salt));
   if(brk){g.save();g.globalCompositeOperation='multiply';const sg=g.createRadialGradient(540,700,100,540,800,900);sg.addColorStop(0,'rgb(255,255,255)');sg.addColorStop(1,`rgb(${255-170*dimB|0},${255-180*dimB|0},${255-180*dimB|0})`);g.fillStyle=sg;g.fillRect(0,0,W,H);g.restore()}
   const st=zeState(cam,.05,ZZ,{warm:.3,rim:.8,dark:.4});
-  const cT=t<EV.breque?2.6+(t-51)*(3.4/4.2):Math.min(7.6,6.0+(t-EV.breque)*.9);
-  drawPerson(ZE,st,X=>zeSrc(X,cT));claimFace(st);
+  const nB=SP.clipB?'clipB':'clipA';
+  const cT=nB==='clipB'?B10.ini+(t-51)*B10.vel:(t<EV.breque?2.6+(t-51)*(3.4/4.2):Math.min(7.6,6.0+(t-EV.breque)*.9));
+  drawPerson(ZE,st,X=>zeSrc(X,cT,1,nB));claimFace(st);
   // título que fica no cartão final
   if(t<=56.55)drawSalve(t);
   // o chapéu vai para a câmera e vira o fundo do cartão final

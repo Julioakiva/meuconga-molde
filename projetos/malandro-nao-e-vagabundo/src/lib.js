@@ -124,7 +124,8 @@ function drawCaptions(t){
           if(mp>0){const pw=(w.wd+28)*mp;rr(-w.wd/2-14,-size*.62,pw,size*1.24,14);g.fillStyle=COL.lime;g.fill();
             g.save();g.beginPath();g.rect(-w.wd/2-14,-size*.7,pw,size*1.4);g.clip();g.fillStyle=COL.ink;g.fillText(w.w,-w.wd/2,0);g.restore()}
           g.restore();x+=w.wd+sp;return;
-        } else if(w.hl==='red'){fill='#ff5a4a';g.shadowColor='rgba(120,0,0,.9)';g.shadowBlur=26}
+        } else if(w.hl==='red'){rr(-w.wd/2-14,-size*.62,w.wd+28,size*1.24,14);g.fillStyle='rgba(22,8,6,.9)';g.fill();
+          fill='#ff6b5b';g.shadowColor='rgba(255,40,20,.5)';g.shadowBlur=16}
         else if(w.hl==='gold'){fill=COL.goldHi;g.shadowColor='rgba(120,60,0,.9)';g.shadowBlur=26}
         else if(w.hl==='strike'){fill='#ff5a4a';g.shadowColor='rgba(0,0,0,.7)';g.shadowBlur=18}
         else{g.shadowColor='rgba(0,0,0,.75)';g.shadowBlur=20;g.shadowOffsetY=3}

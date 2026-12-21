@@ -152,14 +152,21 @@ function footFlat(x,y,ang,left,len,a){ // no sistema atual de coordenadas
 /* ---------- personagens ---------- */
 const ZE={bb:[328,125,1337,2496],fx:705,fy:2496,h:2371,hm:1.92}; // fx/fy = meio dos pés na imagem parada
 const MED={bb:[272,4,758,1528],fx:515,fy:1528,h:1524,hm:1.74};
+const MEDC={...MED,bb:[150,-120,880,1528]}; // com o clipe C: espaço para o chapéu e para os braços
 const CLIP_RECT=[70.2,6.5,1417.7,2562.7]; // onde o quadro do clipe A cai sobre a imagem parada
 // fonte do Zé: imagem parada ou quadro do clipe (tempo do clipe em s)
-function zeSrc(ctx,clipT,a=1){
-  const fr=SP.clipA;
-  if(clipT==null||!fr||!fr.length){ctx.drawImage(IMG.ze,0,0);return}
-  const c=clamp(clipT*24,0,fr.length-1.001);const i=Math.floor(c),f=c-i;const R=CLIP_RECT;
+// desenha o quadro do clipe `nome` no tempo clipT (s); devolve false se o clipe não existe
+function clipDraw(ctx,nome,clipT){
+  const fr=SP[nome];if(!fr||!fr.length)return false;
+  const R=(AS.clipRects&&AS.clipRects[nome])||CLIP_RECT;
+  const c=clamp(clipT*24,0,fr.length-1.001);const i=Math.floor(c),f=c-i;
   const A=fr[i]||fr.find(Boolean);ctx.drawImage(A,R[0],R[1],R[2],R[3]);
   if(f>.04&&fr[i+1]){const ga=ctx.globalAlpha;ctx.globalAlpha=ga*f;ctx.drawImage(fr[i+1],R[0],R[1],R[2],R[3]);ctx.globalAlpha=ga}
+  return true;
+}
+const clipDur=nome=>SP[nome]&&SP[nome].length?SP[nome].length/24:0;
+function zeSrc(ctx,clipT,a=1,nome='clipA'){
+  if(clipT==null||!clipDraw(ctx,nome,clipT))ctx.drawImage(IMG.ze,0,0);
 }
 // desenha uma figura com luz de cena: st={x,y (pés na tela), s (px por metro), rot, a, clipT, warm, dark, rim, rimCol}
 function drawPerson(fig,st,srcFn){

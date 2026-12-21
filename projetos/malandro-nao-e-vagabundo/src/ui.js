@@ -33,7 +33,7 @@ async function init(){
   SP.grain=makeGrain();SP.brick=makeBricks();SP.straw=makeStraw();SP.medOcc=occupancy(IMG.medium);
   // contorno do Brasil (Natural Earth, domínio público) começando no ponto mais perto do Nordeste
   BR=AS.brazil.pts;let bi=0,bd=1e9;BR.forEach((p,i)=>{const d=Math.hypot(p[0]-MAPC.ne[0],p[1]-MAPC.ne[1]);if(d<bd){bd=d;bi=i}});BR.startIdx=bi;
-  if(!LITE&&AS.clipA)SP.clipA=await loadClip(AS.clipA);
+  for(const k of ['clipA','clipB','clipC','clipD'])if(!LITE&&AS[k])SP[k]=await loadClip(AS[k]);
   render(0);
 }
 window.renderFrame=t=>render(t);
