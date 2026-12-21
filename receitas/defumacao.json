@@ -1,0 +1,124 @@
+{
+  "titulo": "Defumação: brasa, erva e reza",
+  "personagem": "medium",
+  "palco": "terreiro",
+  "musica": "atabaque",
+  "voz": {
+    "velocidade": "+0%",
+    "tom": "-8Hz"
+  },
+  "capa": {
+    "linhas": ["SUA DEFUMAÇÃO", "~É SÓ FUMAÇA?~", "_FAÇA ASSIM_"],
+    "rodape": "Passo a passo *completo*"
+  },
+  "cenas": [
+    {
+      "tipo": "icones",
+      "fala": "*Brasa*, | *erva* | e *reza*. | Esse é o tripé da _defumação._",
+      "itens": [
+        {"icone": "fogo", "texto": "BRASA", "quando": "brasa"},
+        {"icone": "folha", "texto": "ERVA", "quando": "erva"},
+        {"icone": "maos", "texto": "REZA", "quando": "reza"}
+      ]
+    },
+    {
+      "tipo": "gancho",
+      "fala": "Cada um tem a sua função. | E se faltar um, | ela #não funciona.#",
+      "palavra": "FALTOU UM?",
+      "quando": "faltar",
+      "riscar": false
+    },
+    {
+      "tipo": "palavra",
+      "fala": "A *brasa* transforma: | queima o peso | e vira _fumaça._",
+      "palavras": [
+        {"texto": "BRASA", "quando": "brasa"},
+        {"texto": "TRANSFORMA", "quando": "transforma"}
+      ]
+    },
+    {
+      "tipo": "lados",
+      "fala": "A *erva* dá a direção: | arruda e guiné _limpam,_ | alecrim e benjoim _atraem._",
+      "esq": {"titulo": "ARRUDA E GUINÉ", "texto": "LIMPAM", "icone": "raio", "quando": "arruda"},
+      "dir": {"titulo": "ALECRIM E BENJOIM", "texto": "ATRAEM", "icone": "estrela", "quando": "alecrim"}
+    },
+    {
+      "tipo": "entidade",
+      "fala": "E a *reza* dá o rumo: | diz o que a fumaça _leva._",
+      "clipe": "curvando",
+      "rotulos": [
+        {"texto": "A REZA", "quando": "reza"},
+        {"texto": "DÁ O RUMO", "quando": "rumo"}
+      ]
+    },
+    {
+      "tipo": "palavra",
+      "fala": "Sem brasa, | nada queima. | Sem erva, | não tem direção. | E sem reza, | é #só fumaça.#",
+      "palavras": [
+        {"texto": "SEM BRASA", "quando": "brasa"},
+        {"texto": "SEM ERVA", "quando": "erva"},
+        {"texto": "SEM REZA", "quando": "reza"},
+        {"texto": "SÓ FUMAÇA", "quando": "fumaça"}
+      ]
+    },
+    {
+      "tipo": "lista",
+      "fala": "Coloque o carvão em brasa no defumador, | jogue as ervas aos poucos | pra não abafar | e abra as janelas: | a fumaça precisa de _saída._",
+      "titulo": "PASSO A PASSO",
+      "itens": [
+        {"texto": "CARVÃO EM BRASA", "quando": "carvão"},
+        {"texto": "ERVAS AOS POUCOS", "quando": "jogue"},
+        {"texto": "JANELAS ABERTAS", "quando": "abra"}
+      ]
+    },
+    {
+      "tipo": "icones",
+      "fala": "Comece pelo *fundo* da casa | e venha até a *porta* da rua: | a limpeza vai _de dentro pra fora._",
+      "itens": [
+        {"icone": "casa", "texto": "DO FUNDO", "quando": "fundo"},
+        {"icone": "porta", "texto": "ATÉ A PORTA", "quando": "porta"},
+        {"icone": "caminho", "texto": "PRA FORA", "quando": "fora"}
+      ]
+    },
+    {
+      "tipo": "entidade",
+      "fala": "Vá rezando | e passe nos *cantos* | e atrás das *portas*: | é onde a energia _parada_ se acumula.",
+      "clipe": "parado",
+      "rotulos": [
+        {"texto": "OS CANTOS", "quando": "cantos"},
+        {"texto": "ATRÁS DAS PORTAS", "quando": "atrás"},
+        {"texto": "ENERGIA PARADA", "quando": "energia"}
+      ]
+    },
+    {
+      "tipo": "lados",
+      "fala": "Quer atrair coisa boa? | Faça uma segunda, | com alecrim e benjoim, | *da porta pra dentro.*",
+      "esq": {"titulo": "PRA LIMPAR", "texto": "PRA FORA", "icone": "porta", "quando": "quer"},
+      "dir": {"titulo": "PRA ATRAIR", "texto": "PRA DENTRO", "icone": "estrela", "quando": "dentro"}
+    },
+    {
+      "tipo": "palavra",
+      "fala": "Nunca deixe a brasa #sozinha.# | E quando esfriar, | devolva as cinzas à *terra*, | longe de casa.",
+      "palavras": [
+        {"texto": "NUNCA SOZINHA", "quando": "nunca"},
+        {"texto": "CINZAS", "quando": "cinzas"},
+        {"texto": "À TERRA", "quando": "terra"}
+      ]
+    },
+    {
+      "tipo": "palavra",
+      "fala": "Brasa, erva e reza: | esse é o básico. | Mas cada casa tem o seu *fundamento*: | na dúvida, | pergunte ao seu _dirigente._",
+      "palavras": [
+        {"texto": "O BÁSICO", "quando": "básico"},
+        {"texto": "FUNDAMENTO", "quando": "fundamento"},
+        {"texto": "SEU DIRIGENTE", "quando": "dirigente"}
+      ]
+    },
+    {
+      "tipo": "final",
+      "fala": "Conta aqui qual erva você usa. | Segue o Meu Congá: | toda semana tem fundamento novo. | E manda pra quem está precisando | limpar a casa.",
+      "saudacao": ["Qual erva", "você usa?"],
+      "chamada": "Manda pra quem precisa limpar a casa"
+    }
+  ]
+}
