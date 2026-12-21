@@ -4,9 +4,9 @@
   "palco": "terreiro",
   "musica": "atabaque",
   "voz": {
-    "provedor": "elevenlabs",
-    "voz_id": "blPx0tvsvee8CuFd63lX",
-    "modelo": "eleven_multilingual_v2"
+    "velocidade": "-6%",
+    "tom": "-8Hz",
+    "nome": "pt-BR-AntonioNeural"
   },
   "capa": {
     "linhas": [
@@ -22,54 +22,87 @@
       "fala": "Segundo a tradição, | em Niterói, | em *mil novecentos e oito*.",
       "palavra": "1908",
       "quando": "novecentos",
-      "fundo_figura": {"imagem": "circulo"}
+      "fundo_figura": {
+        "imagem": "circulo"
+      }
     },
     {
       "tipo": "palavra",
       "fala": "Uma voz *estranha* | fala pela boca | de um rapaz.",
       "palavras": [
-        {"texto": "VOZ ESTRANHA", "quando": "estranha"},
-        {"texto": "UM RAPAZ", "quando": "rapaz"}
+        {
+          "texto": "VOZ ESTRANHA",
+          "quando": "estranha"
+        }
       ]
     },
     {
       "tipo": "palavra",
       "fala": "Quem era essa *voz*?",
       "palavras": [
-        {"texto": "QUEM ERA?", "quando": "quem"}
+        {
+          "texto": "QUEM ERA?",
+          "quando": "quem"
+        }
       ]
     },
     {
       "tipo": "icones",
       "fala": "Segundo a tradição, | ele tinha *dezessete anos* | e uma paralisia | que nenhum médico explicava.",
       "itens": [
-        {"icone": "estrela", "texto": "17 ANOS", "quando": "dezessete"},
-        {"icone": "corrente", "texto": "PARALISIA", "quando": "paralisia"},
-        {"icone": "x", "texto": "SEM EXPLICAÇÃO", "quando": "explicava"}
+        {
+          "icone": "estrela",
+          "texto": "17 ANOS",
+          "quando": "dezessete"
+        },
+        {
+          "icone": "corrente",
+          "texto": "PARALISIA",
+          "quando": "paralisia"
+        },
+        {
+          "icone": "x",
+          "texto": "SEM EXPLICAÇÃO",
+          "quando": "explicava"
+        }
       ]
     },
     {
       "tipo": "palavra",
       "fala": "Um amigo do pai | o levou a um *centro espírita*.",
       "palavras": [
-        {"texto": "AMIGO DO PAI", "quando": "amigo"},
-        {"texto": "CENTRO ESPÍRITA", "quando": "centro"}
+        {
+          "texto": "AMIGO DO PAI",
+          "quando": "amigo"
+        },
+        {
+          "texto": "CENTRO ESPÍRITA",
+          "quando": "centro"
+        }
       ]
     },
     {
       "tipo": "palavra",
       "fala": "Segundo a tradição, naquele tempo, | os espíritos de *negros e de indígenas* | eram *deixados de fora*.",
       "palavras": [
-        {"texto": "NEGROS E INDÍGENAS", "quando": "negros"},
-        {"texto": "DEIXADOS DE FORA", "quando": "fora"}
+        {
+          "texto": "NEGROS E INDÍGENAS",
+          "quando": "negros"
+        },
+        {
+          "texto": "DEIXADOS DE FORA",
+          "quando": "fora"
+        }
       ]
     },
     {
       "tipo": "palavra",
       "fala": "Dizem que, naquele dia, | a voz anunciou | uma *religião* para eles.",
       "palavras": [
-        {"texto": "UMA RELIGIÃO", "quando": "religião"},
-        {"texto": "PARA ELES", "quando": "eles"}
+        {
+          "texto": "UMA RELIGIÃO",
+          "quando": "religião"
+        }
       ]
     },
     {
@@ -77,36 +110,53 @@
       "fala": "Era o *Caboclo* das *Sete Encruzilhadas*.",
       "palavra": "CABOCLO",
       "quando": "caboclo",
-      "fundo_figura": {"imagem": "circulo"}
+      "fundo_figura": {
+        "imagem": "circulo"
+      }
     },
     {
       "tipo": "palavra",
       "fala": "Dizem que o nome explica tudo: | *não há caminhos fechados*.",
       "palavras": [
-        {"texto": "CAMINHOS", "quando": "caminhos"},
-        {"texto": "FECHADOS", "quando": "fechados", "riscar": true}
+        {
+          "texto": "CAMINHOS",
+          "quando": "caminhos"
+        },
+        {
+          "texto": "FECHADOS",
+          "quando": "fechados",
+          "riscar": true
+        }
       ]
     },
     {
       "tipo": "palavra",
       "fala": "E não se conhece *nenhum documento* | da época que registre esse dia.",
       "palavras": [
-        {"texto": "NENHUM DOCUMENTO", "quando": "documento"}
+        {
+          "texto": "NENHUM DOCUMENTO",
+          "quando": "documento"
+        }
       ]
     },
     {
       "tipo": "palavra",
       "fala": "Estudiosos tratam essa história | como um *mito de origem*, | montada por volta de *1975* ou depois.",
       "palavras": [
-        {"texto": "MITO DE ORIGEM", "quando": "mito"},
-        {"texto": "1975", "quando": "1975"}
+        {
+          "texto": "MITO DE ORIGEM",
+          "quando": "mito"
+        }
       ]
     },
     {
       "tipo": "palavra",
       "fala": "A história passou | de *boca em boca*.",
       "palavras": [
-        {"texto": "DE BOCA EM BOCA", "quando": "boca"}
+        {
+          "texto": "DE BOCA EM BOCA",
+          "quando": "boca"
+        }
       ]
     },
     {
@@ -117,7 +167,10 @@
         "essa história pra você?"
       ],
       "chamada": "Conte nos comentários: quem te contou?",
-      "fundo_figura": {"imagem": "circulo"}
+      "fundo_figura": {
+        "imagem": "circulo"
+      }
     }
-  ]
+  ],
+  "segurar_final": 4.5
 }
