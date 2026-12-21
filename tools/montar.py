@@ -2,7 +2,7 @@
 """Monta o vídeo a partir da receita: tempos de cada cena, legendas palavra por palavra, momentos dos efeitos
 e a página index.html (que desenha o vídeo e toca o som).
 Uso: python3 tools/montar.py receitas/<nome>.json trabalho/<nome>"""
-import base64, difflib, json, math, os, re, sys, unicodedata
+import base64, difflib, json, math, os, re, subprocess, sys, unicodedata
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TIPOS = ["gancho", "entidade", "palavra", "icones", "lista", "lados", "final"]
@@ -109,6 +109,20 @@ def main():
     segura_final = float(rec.get("segurar_final", 2.5))
 
     cenas, caps, vo_at, t = [], [], [], 0.0
+    # ---- abertura: um áudio do dono toca antes; a narração começa quando ele acaba ----
+    ab = rec.get("abertura"); ab_asset = None
+    if ab:
+        ab = ab if isinstance(ab, dict) else {"audio": ab}
+        src = ab.get("audio") or erro("abertura: faltou o 'audio'")
+        src = src if os.path.isabs(src) else os.path.join(RAIZ, src)
+        if not os.path.exists(src):
+            erro(f"abertura: não achei o áudio '{src}'")
+        mp3 = os.path.join(trab, "abertura.mp3"); mx = ab.get("max_segundos")
+        af = "loudnorm=I=-16:TP=-1.5:LRA=11" + (f",afade=t=out:st={float(mx) - .6}:d=.6" if mx else "")
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", src] + (["-t", str(mx)] if mx else []) + ["-af", af, "-ar", "44100", "-ac", "2", "-b:a", "192k", mp3], check=True)
+        d_ab = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", mp3], capture_output=True, text=True).stdout)
+        t = round(d_ab + .1, 3)
+        ab_asset = {"dur": t, "audio": b64(mp3, "audio/mpeg"), "ganho": float(ab.get("ganho", 1))}
     for i, (cr, vz) in enumerate(zip(cenas_r, voz)):
         tipo = cr.get("tipo")
         if tipo not in TIPOS:
@@ -220,6 +234,14 @@ def main():
                 bat.append(s["saudacao"][-1]["t"])
         s["batidas"] = [b for b in bat if b is not None]
         cenas.append(s); vo_at.append(round(va, 3)); t = t1
+    if ab:  # a cena de abertura entra na frente de todas
+        sa = {"idx": 0, "tipo": "abertura", "t0": 0.0, "t1": cenas[0]["t0"], "voAt": cenas[0]["t0"], "voFim": cenas[0]["t0"],
+              "pers": ab.get("personagem", pers0), "titulo": ab.get("titulo", []), "batidas": []}
+        for k in ("clipe", "clipe_vel", "clipe_modo", "clipe_inicio", "empurrao"):
+            if k in ab: sa[k] = ab[k]
+        for c in cenas: c["idx"] += 1
+        for c in caps: c["scene"] += 1
+        cenas.insert(0, sa)
     dur = math.ceil(t * 30) / 30
 
     # ---- personagens usados ----
@@ -249,7 +271,7 @@ def main():
     fontes = "".join(f"@font-face{{font-family:Sora;font-weight:{w};src:url({b64(os.path.join(RAIZ,'fontes',f'sora-latin-{w}-normal.woff2'),'font/woff2')}) format('woff2')}}\n" for w in (400, 600, 700, 800))
     assets = {"slug": slug, "titulo": rec.get("titulo", slug), "dur": dur, "bpm": bpm, "musica": musica, "palco": rec.get("palco", "terreiro"),
               "personagem": pers0, "cores": cores, "cenas": cenas, "caps": caps, "voAt": vo_at,
-              "vo": [b64(v["arquivo"], "audio/mpeg") for v in voz], "personagens": pers}
+              "vo": [b64(v["arquivo"], "audio/mpeg") for v in voz], "personagens": pers, "abertura": ab_asset}
     codigo = "\n".join(open(os.path.join(RAIZ, "engine", f + ".js"), encoding="utf-8").read() for f in ORDEM_JS)
     html = open(os.path.join(RAIZ, "engine", "pagina.html"), encoding="utf-8").read()
     titulo = rec.get("titulo", slug).replace("<", "")

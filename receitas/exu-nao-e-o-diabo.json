@@ -3,19 +3,150 @@
   "personagem": "exu",
   "palco": "terreiro",
   "musica": "atabaque",
-  "voz": {"velocidade": "-6%", "tom": "-8Hz"},
-  "capa": {"linhas": ["EXU É O", "~DIABO?~", "_TE ENGANARAM_"], "rodape": "Entenda em *30 segundos*"},
+  "voz": {
+    "velocidade": "-6%",
+    "tom": "-8Hz"
+  },
+  "abertura": {
+    "audio": "audios/abertura-exu.mp3",
+    "titulo": [
+      "EXU É O",
+      "DIABO?"
+    ],
+    "clipe": "chegando",
+    "clipe_vel": 0.5
+  },
+  "capa": {
+    "linhas": [
+      "EXU É O",
+      "~DIABO?~",
+      "_TE ENGANARAM_"
+    ],
+    "rodape": "Entenda em *1 minuto*"
+  },
   "cenas": [
-    {"tipo": "gancho", "fala": "Te ensinaram que Exu é o ~diabo?~ | Te enganaram.", "palavra": "DIABO?"},
-    {"tipo": "lados", "fala": "Esse medo | nasceu do preconceito. | Na Umbanda, | Exu é *guardião*.",
-     "esq": {"titulo": "O QUE DIZEM", "texto": "DIABO", "icone": "x", "quando": "medo", "riscar": true, "quando_risco": "preconceito"},
-     "dir": {"titulo": "NA UMBANDA", "texto": "GUARDIÃO", "icone": "escudo", "quando": "guardião"}},
-    {"tipo": "entidade", "fala": "Ele protege a sua *porta*, | os seus *caminhos* | e quem pede *ajuda*.", "clipe": "chegando",
-     "rotulos": [{"texto": "A SUA PORTA", "quando": "porta"}, {"texto": "OS CAMINHOS", "quando": "caminhos"}, {"texto": "QUEM PEDE AJUDA", "quando": "ajuda"}]},
-    {"tipo": "palavra", "fala": "Exu trabalha na esquerda. | E esquerda não é o ~mal.~ | É *proteção*.",
-     "palavras": [{"texto": "ESQUERDA", "quando": "esquerda"}, {"texto": "MAL", "quando": "mal", "riscar": true}, {"texto": "PROTEÇÃO", "quando": "proteção"}]},
-    {"tipo": "icones", "fala": "Por isso, | Exu _limpa,_ | _protege_ | e _abre caminhos._",
-     "itens": [{"icone": "fogo", "texto": "LIMPA", "quando": "limpa"}, {"icone": "escudo", "texto": "PROTEGE", "quando": "protege"}, {"icone": "caminho", "texto": "ABRE CAMINHOS", "quando": "abre"}]},
-    {"tipo": "final", "fala": "Laroiê, Exu!", "saudacao": ["Laroiê,", "Exu!"], "chamada": "Envie para quem ainda tem medo de Exu"}
-  ]
+    {
+      "tipo": "gancho",
+      "fala": "Te ensinaram que Exu é o ~diabo?~ | Te enganaram.",
+      "palavra": "DIABO?"
+    },
+    {
+      "tipo": "palavra",
+      "fala": "Essa ideia tem origem: | quem não entendia a fé dos *africanos* | chamou de ~diabo~ | o que era *sagrado*.",
+      "palavras": [
+        {
+          "texto": "FÉ AFRICANA",
+          "quando": "africanos"
+        },
+        {
+          "texto": "SAGRADO",
+          "quando": "sagrado"
+        }
+      ]
+    },
+    {
+      "tipo": "lados",
+      "fala": "Esse medo | nasceu do preconceito. | Na Umbanda, | Exu é *guardião*.",
+      "esq": {
+        "titulo": "O QUE DIZEM",
+        "texto": "DIABO",
+        "icone": "x",
+        "quando": "medo",
+        "riscar": true,
+        "quando_risco": "preconceito"
+      },
+      "dir": {
+        "titulo": "NA UMBANDA",
+        "texto": "GUARDIÃO",
+        "icone": "escudo",
+        "quando": "guardião"
+      }
+    },
+    {
+      "tipo": "entidade",
+      "fala": "Ele protege a sua *porta*, | os seus *caminhos* | e quem pede *ajuda*.",
+      "clipe": "chegando",
+      "rotulos": [
+        {
+          "texto": "A SUA PORTA",
+          "quando": "porta"
+        },
+        {
+          "texto": "OS CAMINHOS",
+          "quando": "caminhos"
+        },
+        {
+          "texto": "QUEM PEDE AJUDA",
+          "quando": "ajuda"
+        }
+      ]
+    },
+    {
+      "tipo": "palavra",
+      "fala": "Exu trabalha na esquerda. | E esquerda não é o ~mal.~ | É *proteção*.",
+      "palavras": [
+        {
+          "texto": "ESQUERDA",
+          "quando": "esquerda"
+        },
+        {
+          "texto": "MAL",
+          "quando": "mal",
+          "riscar": true
+        },
+        {
+          "texto": "PROTEÇÃO",
+          "quando": "proteção"
+        }
+      ]
+    },
+    {
+      "tipo": "icones",
+      "fala": "Por isso, | Exu _limpa,_ | _protege_ | e _abre caminhos._",
+      "itens": [
+        {
+          "icone": "fogo",
+          "texto": "LIMPA",
+          "quando": "limpa"
+        },
+        {
+          "icone": "escudo",
+          "texto": "PROTEGE",
+          "quando": "protege"
+        },
+        {
+          "icone": "caminho",
+          "texto": "ABRE CAMINHOS",
+          "quando": "abre"
+        }
+      ]
+    },
+    {
+      "tipo": "lados",
+      "fala": "Exu não pede ~medo.~ | Pede *respeito*.",
+      "esq": {
+        "titulo": "NÃO PEDE",
+        "texto": "MEDO",
+        "icone": "x",
+        "quando": "medo",
+        "riscar": true
+      },
+      "dir": {
+        "titulo": "PEDE",
+        "texto": "RESPEITO",
+        "icone": "vela",
+        "quando": "respeito"
+      }
+    },
+    {
+      "tipo": "final",
+      "fala": "Laroiê, Exu!",
+      "saudacao": [
+        "Laroiê,",
+        "Exu!"
+      ],
+      "chamada": "Envie para quem ainda tem medo de Exu"
+    }
+  ],
+  "segurar_final": 5.67
 }

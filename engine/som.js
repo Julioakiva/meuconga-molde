@@ -1,6 +1,7 @@
 /* ============ SOM: narração + trilha (atabaque ou samba) + efeitos de cada ação ============ */
 function b64ToBuf(b64){const s=atob(b64.split(',')[1]);const u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u.buffer}
-async function decodeVO(ac){return Promise.all(AS.vo.map(v=>ac.decodeAudioData(b64ToBuf(v))))}
+let ABBUF=null; // áudio de abertura (do dono), toca no começo
+async function decodeVO(ac){ABBUF=AS.abertura&&AS.abertura.audio?await ac.decodeAudioData(b64ToBuf(AS.abertura.audio)):null;return Promise.all(AS.vo.map(v=>ac.decodeAudioData(b64ToBuf(v))))}
 function impulse(ac,sec,decay){const n=Math.floor(ac.sampleRate*sec),b=ac.createBuffer(2,n,ac.sampleRate);let s=12345;const r=()=>{s=(s*16807)%2147483647;return s/2147483647};
   for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let i=0;i<n;i++)d[i]=(r()*2-1)*Math.pow(1-i/n,decay)}return b}
 function ksNote(ac,f,dur,bright=.5,damp=.996){
@@ -23,7 +24,7 @@ function buildAudio(ac,out,T0,vo,mode){
   const send=(node,amt)=>{if(amt<=0)return;const s=ac.createGain();s.gain.value=amt;node.connect(s);s.connect(rev)};
   const pan=(x,dest=music)=>{const p=ac.createStereoPanner();p.pan.value=x;p.connect(dest);return p};
   // a música abaixa quando a voz fala (a frase inteira: pausas curtas não fazem a música subir e descer)
-  const base=.8,duck=.25;music.gain.setValueAtTime(base,A(0));const segs=[];
+  const base=.8,duck=.25,AB=AS.abertura?AS.abertura.dur:0;if(AB){music.gain.setValueAtTime(0,A(0));music.gain.setTargetAtTime(base,A(AB-.15),.12)}else music.gain.setValueAtTime(base,A(0));const segs=[];
   CAPS.forEach(c=>{const s=c.words[0].t-.12,e=c.words[c.words.length-1].e+.15;const L=segs[segs.length-1];if(L&&s-L[1]<1.3)L[1]=e;else segs.push([s,e])});
   segs.forEach(([s,e])=>{music.gain.setTargetAtTime(duck,A(s),.05);music.gain.setTargetAtTime(base,A(e),.3)});
   const comVoz=t=>segs.some(([s,e])=>t>=s-.05&&t<=e);
@@ -44,7 +45,7 @@ function buildAudio(ac,out,T0,vo,mode){
   const NOTES=[1046.5,1174.7,1318.5,1568,1760,2093];
   // ---- estilo da trilha ----
   const estilo=AS.musica||'atabaque';let hit=(t,v,cr=1)=>{thud(A(t),v);if(cr)crash(A(t),.2*v*cr)};
-  const fin=SC[SC.length-1],tFinal=fin.tipo==='final'?fin.t0:DUR;const tMeio=SC.length>1?SC[1].t0:DUR;
+  const fin=SC[SC.length-1],tFinal=fin.tipo==='final'?fin.t0:DUR;const iAb=SC[0].tipo==='abertura'?1:0,tMeio=SC.length>iAb+1?SC[iAb+1].t0:DUR;
   if(estilo==='atabaque'){
     const bus={rum:pan(-.35),rumpi:pan(.05),le:pan(.38),agogo:pan(.55),palma:pan(-.15),xeq:pan(.25)};send(bus.rum,.2);send(bus.rumpi,.2);send(bus.le,.15);send(bus.agogo,.2);
     const MODES=[[1,1],[1.59,.55],[2.14,.35],[2.65,.22],[2.92,.16],[3.5,.08]];
@@ -142,6 +143,7 @@ function buildAudio(ac,out,T0,vo,mode){
   // ---- narração ----
   if(mode==='music')return;
   const voG=ac.createGain();voG.gain.value=2.0;voG.connect(master);
+  if(ABBUF){const s=ac.createBufferSource();s.buffer=ABBUF;const gA=ac.createGain();gA.gain.value=AS.abertura.ganho||1;s.connect(gA);gA.connect(master);s.start(A(0))}
   const voRev=ac.createGain();voRev.gain.value=.05;voG.connect(voRev);voRev.connect(rev);
   vo.forEach((buf,i)=>{const s=ac.createBufferSource();s.buffer=buf;s.connect(voG);s.start(A(AS.voAt[i]))});
 }

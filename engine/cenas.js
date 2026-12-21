@@ -44,6 +44,20 @@ function pilula(txt,x,y,size,{bg='rgba(8,6,5,.62)',borda=COL.luz2,col=COL.creme,
 }
 const CENAS={};
 /* ---- GANCHO: o personagem surge do escuro e uma palavra grande bate (e pode ser riscada) ---- */
+/* ---- ABERTURA: toca o áudio do dono; o personagem surge do escuro e a pergunta fica grande na tela ---- */
+CENAS.abertura={
+  chao:(t,s)=>({fy:1700,h:1180}),
+  draw(t,s){
+    const dur=s.t1-s.t0,out=prog(t,s.t1-.8,s.t1-.1);
+    figura(t,s,{x:540,y:1700,h:1180,dark:lerp(.95,.55,E.sine(prog(t,s.t0,s.t0+Math.min(6,dur*.5)))),aura:(.3+.35*pulse(t,6))*E.out(prog(t,s.t0+.3,s.t0+2))});
+    const L=s.titulo||[];if(!L.length)return;
+    raios(t,540,330,14,620,.12*E.out(prog(t,s.t0,s.t0+1.2))*(1-out));
+    L.forEach((ln,i)=>{const ta=s.t0+.35+i*.6,big=i===L.length-1,y=448-130*(L.length-1-i); // entre o @meuconga (até 234) e o chapéu (520)
+      bate(t,ta,ln,540,y,big?840:760,big?130:100,{col:big?COL.creme:COL.ouro,alpha:1-out,id:'abre'+i});
+      if(big)onda(t,ta,540,y,60,560,COL.luz2)});
+    for(let k=1;k*2<dur-1;k++)onda(t,s.t0+k*2,540,400,40,420,COL.luz1,.45,8); // pulso de luz a cada 2 s
+  }
+};
 CENAS.gancho={
   chao:(t,s)=>({fy:1700,h:1180}),
   draw(t,s){
@@ -159,7 +173,7 @@ CENAS.final={
   }
 };
 /* ============ RENDER(t) ============ */
-const PUSH={gancho:.08,entidade:.11,palavra:.05,icones:.04,lista:.03,lados:.03,final:.03};
+const PUSH={abertura:.03,gancho:.08,entidade:.11,palavra:.05,icones:.04,lista:.03,lados:.03,final:.03};
 function sceneAt(t){let i=0;while(i<SC.length-1&&t>=SC[i+1].t0)i++;return i}
 function shake(t,s){let dx=0,dy=0;(s.batidas||[]).forEach(b=>{const p=t-b;if(p>=0&&p<.4){const k=Math.exp(-p*12)*16;dx+=noise1(t*40+b)*k;dy+=noise1(t*37+b*3)*k}});return [dx,dy]}
 function render(t){

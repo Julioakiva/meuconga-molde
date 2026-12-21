@@ -109,3 +109,17 @@ Python 3 com `edge-tts`, `numpy` e `pillow`, Node 18+ com Playwright e Chromium,
 - Fonte Sora (pasta `fontes/`): © The Sora Project Authors, licença SIL Open Font License 1.1. O texto está em `fontes/OFL.txt`.
 - `tools/layout-check.mjs`: adaptado de [motion-skills](https://github.com/iart-ai/motion-skills), © 2026 iart.ai, licença MIT. O aviso da licença está no começo do arquivo.
 - Contorno do Brasil (`engine/brasil.json`): Natural Earth, domínio público.
+
+## Abertura com áudio (opcional)
+
+Para abrir o vídeo com um áudio seu (vinheta, ponto, saudação) antes da narração, coloque o arquivo na pasta `audios/` e acrescente isto na receita. A pasta `audios/` não vai para o GitHub.
+
+```json
+"abertura": {"audio": "audios/abertura-exu.mp3", "titulo": ["EXU É O", "DIABO?"], "clipe": "chegando", "clipe_vel": 0.5}
+```
+
+- A narração começa quando o áudio acaba. A música do molde entra junto com a narração.
+- `titulo`: até 2 linhas grandes na tela durante a abertura. A última linha é a maior.
+- `max_segundos`: corta o áudio nesse tempo, abaixando o volume no fim.
+- `segurar_final` (no começo da receita): quantos segundos a tela final fica parada. Use para fechar em 60 s.
+- Atenção: se o áudio for música ou de outro criador, o TikTok pode silenciar o vídeo.
