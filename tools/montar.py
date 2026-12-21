@@ -11,6 +11,9 @@ MARCA = {"*": "gold", "_": "lime", "~": "strike", "#": "red"}
 BPM = {"atabaque": 120, "samba": 100, "nenhuma": 120}
 ORDEM_JS = ["base", "legenda", "mundo", "personagem", "palcos", "icones", "cenas", "som", "ui"]
 FIGS = {}
+def eh_luz(p):
+    from PIL import Image
+    return Image.open(p).mode != "RGBA"  # sem transparência = objeto de luz em fundo preto
 def usa_fig(nome):
     """objeto real recortado (figuras/<nome>.webp): em ícones, lados e "figuras" das cenas"""
     for ext in (".webp", ".png"):
@@ -245,6 +248,8 @@ def main():
             s["t_chamada"] = round(fim_voz + .2, 3)
             if s["saudacao"] and s["saudacao"][-1]["t"]:
                 bat.append(s["saudacao"][-1]["t"])
+        if cr.get("fundo_figura"):
+            ff = item(cr["fundo_figura"], "imagem"); usa_fig(ff["imagem"]); s["fundo_figura"] = ff
         if cr.get("figuras"):
             fs = []
             for x in cr["figuras"][:3]:
@@ -290,7 +295,7 @@ def main():
     assets = {"slug": slug, "titulo": rec.get("titulo", slug), "dur": dur, "bpm": bpm, "musica": musica, "palco": rec.get("palco", "terreiro"),
               "personagem": pers0, "cores": cores, "cenas": cenas, "caps": caps, "voAt": vo_at,
               "vo": [b64(v["arquivo"], "audio/mpeg") for v in voz], "personagens": pers, "abertura": ab_asset,
-              "figuras": {k: b64(v, "image/webp" if v.endswith(".webp") else "image/png") for k, v in FIGS.items()}}
+              "figuras": {k: {"src": b64(v, "image/webp" if v.endswith(".webp") else "image/png"), "luz": eh_luz(v)} for k, v in FIGS.items()}}
     codigo = "\n".join(open(os.path.join(RAIZ, "engine", f + ".js"), encoding="utf-8").read() for f in ORDEM_JS)
     html = open(os.path.join(RAIZ, "engine", "pagina.html"), encoding="utf-8").read()
     titulo = rec.get("titulo", slug).replace("<", "")

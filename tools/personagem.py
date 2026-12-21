@@ -56,12 +56,12 @@ def recorta_fundo(img):
     # sombra no fundo (mesma cor, mais escura) não é objeto
     sombra = (rgb.mean(-1) < bg.mean(-1) - 4) & (perp < 18) & (along > 0) & (alpha < .7)
     alpha = np.where(sombra, 0, alpha)
-    # buraco fechado (ex.: o defumador na frente da camisa): o que está cercado pelo personagem não é fundo
+    # buraco fechado (ex.: o defumador na frente da camisa): o que está cercado pelo personagem não é fundo (só cor diferente do fundo: fumaça rosada presa nas curvas não conta)
     mk = Image.fromarray(np.pad((alpha < .5).astype(np.uint8) * 255, 1, constant_values=255))
     ImageDraw.floodfill(mk, (0, 0), 128)
     buraco = np.asarray(mk)[1:-1, 1:-1] == 255
     if buraco.any():
-        alpha = np.where(buraco, np.maximum(alpha, np.clip((dist - 10) / 25, 0, 1)), alpha)
+        alpha = np.where(buraco, np.maximum(alpha, np.clip((dist - 10) / 25, 0, 1) * w), alpha)
     # tira a cor do fundo que ficou misturada (fumaça rosada vira branca, borda sem halo)
     al = np.maximum(alpha, .05)[..., None]
     rgb2 = np.where((alpha < .999)[..., None], (rgb - (1 - alpha[..., None]) * bg) / al, rgb)
@@ -105,7 +105,17 @@ def figuras(a):
     os.makedirs(os.path.join(RAIZ, "figuras"), exist_ok=True)
     for k, nome in enumerate(a.nomes):
         c, l = k % cols, k // cols
-        cel = recorta_fundo(im.crop((c * W // cols, l * H // lins, (c + 1) * W // cols, (l + 1) * H // lins)))
+        caixa = (c * W // cols, l * H // lins, (c + 1) * W // cols, (l + 1) * H // lins)
+        if a.luz:  # objeto de luz em fundo preto: limpa o preto e corta, sem recortar o fundo
+            arr = np.asarray(im.crop(caixa)).astype(np.float32)
+            arr = np.clip((arr - 10) * 255 / 245, 0, 255); lum = arr.max(-1) > 28
+            ys = np.where(lum.sum(1) >= 2)[0]; xs = np.where(lum.sum(0) >= 2)[0]
+            if not len(ys):
+                print(f"  {nome}: não achei objeto"); continue
+            cel = Image.fromarray(arr.astype(np.uint8)).crop((max(0, xs[0] - 12), max(0, ys[0] - 12), xs[-1] + 13, ys[-1] + 13))
+            cel.thumbnail((900, 900)); out = os.path.join(RAIZ, "figuras", nome + ".webp"); cel.save(out, quality=92)
+            print(f"  ok (luz): figuras/{nome}.webp ({cel.size[0]}x{cel.size[1]})"); continue
+        cel = recorta_fundo(im.crop(caixa))
         al = np.asarray(cel)[..., 3] > 60
         ys = np.where(al.sum(1) >= 3)[0]; xs = np.where(al.sum(0) >= 3)[0]
         if not len(ys):
@@ -166,6 +176,6 @@ if __name__ == "__main__":
     sp = p.add_subparsers(dest="cmd", required=True)
     n = sp.add_parser("novo"); n.add_argument("id"); n.add_argument("imagem"); n.add_argument("--nome"); n.add_argument("--cores", choices=list(PALETAS))
     c = sp.add_parser("clipe"); c.add_argument("id"); c.add_argument("nome"); c.add_argument("video"); c.add_argument("--inicio", type=float, default=0); c.add_argument("--fim", type=float)
-    f = sp.add_parser("figuras"); f.add_argument("imagem"); f.add_argument("nomes", nargs="+"); f.add_argument("--grade", help="colunas x linhas, ex.: 2x2")
+    f = sp.add_parser("figuras"); f.add_argument("imagem"); f.add_argument("nomes", nargs="+"); f.add_argument("--grade", help="colunas x linhas, ex.: 2x2"); f.add_argument("--luz", action="store_true", help="objetos de luz em fundo preto")
     a = p.parse_args()
     {"novo": novo, "clipe": clipe, "figuras": figuras}[a.cmd](a)

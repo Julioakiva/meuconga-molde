@@ -43,7 +43,7 @@ const ICON_NAMES=['caminho','escudo','fogo','balanca','corrente','vela','coracao
 
 /* ---------- figuras: objetos reais recortados (figuras/<nome>.webp) ---------- */
 const FIG={};
-async function loadFiguras(){for(const [n,src] of Object.entries(AS.figuras||{}))FIG[n]=await loadImg(src)}
+async function loadFiguras(){for(const [n,f] of Object.entries(AS.figuras||{})){const o=typeof f==='string'?{src:f}:f;const im=await loadImg(o.src);im.luz=!!o.luz;FIG[n]=im}}
 function fumaca(t,x,y,k=1){ // fumaça subindo, calculada só pelo tempo
   if(!SP.fum)SP.fum=dotSprite('#eef2ef',256,0);const base=g.globalAlpha;g.save();
   for(let j=0;j<9;j++){const ph=((t*.32+j/9)%1+1)%1;const px=x+Math.sin(ph*5.5+j*1.7)*34*ph*k+Math.sin(t*1.3+j)*6*k,py=y-ph*360*k,r=(26+ph*110)*k;
@@ -53,13 +53,19 @@ function fumaca(t,x,y,k=1){ // fumaça subindo, calculada só pelo tempo
 function desenhaFigura(nome,size,t){ // centrada na origem, cabendo num quadrado de "size"
   const im=FIG[nome];if(!im)return null;const sc=size/Math.max(im.width,im.height),w=im.width*sc,h=im.height*sc;
   if(/brasa|carvao/.test(nome)){const f=.55+.25*Math.sin(t*9)+.15*Math.sin(t*23+1);glowAt(SP.dotWarm,0,0,size*.8,f*g.globalAlpha)}
-  g.save();g.shadowColor='rgba(0,0,0,.55)';g.shadowBlur=26;g.shadowOffsetY=12;g.drawImage(im,-w/2,-h/2,w,h);g.restore();
+  g.save();if(im.luz){g.globalCompositeOperation='screen';glowAt(SP.dot2,0,0,size*.6,.35*g.globalAlpha)}else{g.shadowColor='rgba(0,0,0,.55)';g.shadowBlur=26;g.shadowOffsetY=12}
+  g.drawImage(im,-w/2,-h/2,w,h);g.restore();
   if(/defumador/.test(nome))fumaca(t,0,-h*.36,size/300);
   return {w,h};
 }
 function desenhaLado(im,t){ // 1 ou 2 objetos no lugar do ícone da cena "lados"
   const L=Array.isArray(im)?im.slice(0,2):[im];if(L.length===1){desenhaFigura(L[0],330,t);return}
   g.save();g.translate(-92,-24);desenhaFigura(L[0],235,t);g.restore();g.save();g.translate(92,44);desenhaFigura(L[1],235,t);g.restore();
+}
+function drawFundoFigura(t,s){ // imagem grande atrás do personagem (ex.: o círculo dourado), girando devagar
+  const f=s.fundo_figura;if(!f)return;const im=FIG[f.imagem];if(!im)return;const p=E.out(prog(t,s.t0,s.t0+.9)),out=prog(t,s.t1-.25,s.t1);
+  const size=(f.tam||980)*(.92+.08*p),sc=size/Math.max(im.width,im.height);g.save();g.translate(f.x||540,f.y||900);g.rotate((t-s.t0)*(f.giro==null?.06:f.giro));
+  g.globalAlpha=p*(1-out)*(f.alpha||.9);g.globalCompositeOperation=im.luz?'screen':'source-over';g.drawImage(im,-im.width*sc/2,-im.height*sc/2,im.width*sc,im.height*sc);g.restore();
 }
 function drawFiguras(t,s){ // "figuras" da cena: objetos que aparecem na palavra falada
   const F=s.figuras;if(!F||!F.length)return;const n=F.length;

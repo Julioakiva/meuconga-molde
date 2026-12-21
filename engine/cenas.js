@@ -184,7 +184,7 @@ function render(t){
   const [fx,fy]=s.foco||[540,820],[sx,sy]=shake(t,s);
   const chao=C.chao?C.chao(t,s):{fy:1760,h:1300};
   g.save();g.translate(fx+sx,fy+sy);g.scale(k,k);g.translate(-fx,-fy);
-  palco(t,s,chao);C.draw(t,s,chao);drawFiguras(t,s);
+  palco(t,s,chao);drawFundoFigura(t,s);C.draw(t,s,chao);drawFiguras(t,s);
   g.restore();
   // brilho na troca de cena
   for(let j=1;j<SC.length;j++){const b=SC[j].t0;const f=bump(t,b-.1,b,b+.32);if(f>0){g.save();g.globalCompositeOperation='lighter';const rg=g.createRadialGradient(540,860,0,540,860,1200);
