@@ -1,0 +1,87 @@
+# Molde de vídeos do @meuconga
+
+Gera um vídeo vertical (1080×1920) com narração, legenda palavra por palavra, trilha e efeitos a partir de uma **receita** curta. Um comando faz tudo.
+
+## Fazer um vídeo
+
+1. Copie uma receita de `receitas/` e troque o texto (veja "A receita" abaixo).
+2. Rode a prévia (cerca de 1 minuto) e olhe `entregas/<nome>/quadros.jpg`:
+   ```
+   ./fazer.sh receitas/<nome>.json --previa
+   ```
+3. Se estiver bom, gere o vídeo:
+   ```
+   ./fazer.sh receitas/<nome>.json
+   ```
+4. Tudo fica em `entregas/<nome>/`:
+   - `<nome>.mp4`: o vídeo para postar
+   - `<nome>.html`: a página com o botão "Baixar MP4"
+   - `capa.jpg`: um quadro para capa
+   - `quadros.jpg`: a folha de conferência
+
+A narração fica guardada: se você só mudar o visual, ela não é gerada de novo.
+
+## A receita
+
+```json
+{
+  "titulo": "Exu não é o diabo",
+  "personagem": "exu",
+  "palco": "terreiro",
+  "musica": "atabaque",
+  "voz": {"velocidade": "-6%", "tom": "-8Hz"},
+  "cenas": [ ... de 4 a 7 cenas ... ]
+}
+```
+
+- **personagem**: `exu`, `ze`, `medium` ou `parceria` (médium e Exu juntos). Para cadastrar outro, veja "Personagens novos".
+- **palco**: `terreiro` (fundo escuro com luzes na cor do personagem) ou `lapa` (calçada e Arcos da Lapa à noite).
+- **musica**: `atabaque` (toque de gira), `samba` (cavaquinho e percussão) ou `nenhuma`.
+- **voz**: a velocidade e o tom da narração. Pode deixar como está.
+
+### Como escrever a fala de cada cena
+
+- Cada cena tem **uma frase de narração** em `"fala"`.
+- `|` separa os pedaços da legenda: `"Na Umbanda, | Exu é *guardião*."`
+- Destaques na legenda:
+  - `*palavra*` fica dourada
+  - `_palavra_` ganha o marcador verde
+  - `~palavra~` aparece riscada
+  - `#palavra#` fica vermelha
+- Para destacar duas palavras juntas: `_abre caminhos._`
+
+### Cardápio de cenas
+
+| tipo | o que mostra | campos extras |
+|---|---|---|
+| `gancho` | o personagem surge do escuro e uma palavra grande bate na tela (pode ser riscada) | `palavra`, `riscar` |
+| `entidade` | o personagem grande, iluminado, com até 3 rótulos | `clipe`, `rotulos` |
+| `palavra` | até 4 palavras gigantes em sequência (pode riscar uma e trocar por outra) | `palavras` |
+| `icones` | até 3 ícones em neon que acendem quando são falados | `itens` |
+| `lista` | título e até 4 itens numerados | `titulo`, `itens` |
+| `lados` | dois lados (ex.: "o que dizem" x "na Umbanda") | `esq`, `dir` |
+| `final` | personagem no halo, saudação, chamada e "siga @meuconga" (fica 2,5 s parado) | `saudacao`, `chamada` |
+
+O campo `"quando"` diz em qual palavra falada a coisa aparece (ex.: `"quando": "guardião"`).
+
+Ícones disponíveis: `caminho`, `escudo`, `fogo`, `balanca`, `corrente`, `vela`, `coracao`, `chave`, `porta`, `folha`, `olho`, `estrela`, `casa`, `atabaque`, `raio`, `gira`, `x`, `check`, `maos`.
+
+Exemplo completo: `receitas/exu-nao-e-o-diabo.json`.
+
+## Personagens novos
+
+Imagem do personagem com fundo transparente, verde ou magenta:
+```
+python3 tools/personagem.py novo pombagira pombagira.png --nome "Pombagira" --cores roxo
+```
+Clipe com movimento (vídeo do Gemini com fundo verde ou magenta):
+```
+python3 tools/personagem.py clipe pombagira chegando video_do_gemini.mp4
+```
+Depois, na receita: `"personagem": "pombagira"` e, na cena, `"clipe": "chegando"`.
+
+Cores prontas: `vermelho`, `noite`, `verde`, `azul`, `dourado`, `roxo`, `branco`. Elas ficam em `personagens/<id>/info.json` e podem ser trocadas lá.
+
+## O que precisa estar instalado
+
+Python 3 com `edge-tts`, `numpy` e `pillow`, Node 18+ com Playwright e Chromium, e ffmpeg. A narração usa a internet (voz pt-BR-AntonioNeural da Microsoft).

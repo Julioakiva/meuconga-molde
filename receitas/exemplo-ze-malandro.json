@@ -1,0 +1,15 @@
+{
+  "titulo": "Malandro não é vagabundo",
+  "personagem": "ze",
+  "palco": "lapa",
+  "musica": "samba",
+  "voz": {"velocidade": "-6%", "tom": "-8Hz"},
+  "cenas": [
+    {"tipo": "gancho", "fala": "Malandro não é ~vagabundo.~ | Ele é o advogado dos pobres.", "palavra": "VAGABUNDO"},
+    {"tipo": "entidade", "fala": "Zé Pilintra vem da *Jurema*, | no *Nordeste*. | Na Umbanda, | ganhou o jeito do malandro.", "clipe": "gingando",
+     "rotulos": [{"texto": "JUREMA", "quando": "jurema"}, {"texto": "NORDESTE", "quando": "nordeste"}]},
+    {"tipo": "lista", "fala": "Ele abre _caminhos,_ | quebra _demandas_ | e defende quem sofre _injustiça._",
+     "titulo": "O QUE ELE FAZ", "itens": [{"texto": "Abre caminhos", "quando": "abre"}, {"texto": "Quebra demandas", "quando": "quebra"}, {"texto": "Defende quem sofre injustiça", "quando": "defende"}]},
+    {"tipo": "final", "fala": "Salve a malandragem!", "saudacao": ["Salve a", "malandragem!"], "chamada": "Envie para quem confunde malandro com vagabundo"}
+  ]
+}

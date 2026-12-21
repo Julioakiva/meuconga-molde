@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>/*__TITULO__*/</title>
+<style>
+/*__FONTES__*/
+html,body{margin:0;height:100%;background:#0b0807;color:#f3ece2;font-family:Sora,system-ui,sans-serif}
+#app{display:flex;gap:28px;align-items:center;justify-content:center;min-height:100%;padding:20px;box-sizing:border-box;flex-wrap:wrap}
+#c{height:min(86vh,1920px);aspect-ratio:9/16;border-radius:18px;box-shadow:0 20px 80px rgba(0,0,0,.6);background:#120d0b}
+#ui{max-width:340px;display:flex;flex-direction:column;gap:14px}
+#ui h1{font-size:22px;margin:0 0 4px;font-weight:800}
+#ui p{margin:0;font-size:14px;line-height:1.5;color:#c9b9a8}
+button{font:700 17px Sora,system-ui;border:0;border-radius:14px;padding:16px 18px;cursor:pointer}
+#rec{background:#c6f24e;color:#08311f}
+#play{background:#2a1f1a;color:#f3ece2}
+button:disabled{opacity:.5;cursor:wait}
+#status{font-size:14px;color:#c6f24e;min-height:40px}
+#bar{height:8px;background:#2a1f1a;border-radius:8px;overflow:hidden}
+#bar i{display:block;height:100%;width:0;background:#c6f24e}
+body.render #ui{display:none}
+body.render #app{padding:0}
+body.render #c{height:1920px;border-radius:0;box-shadow:none}
+</style>
+</head>
+<body>
+<div id="app">
+  <canvas id="c" width="1080" height="1920"></canvas>
+  <div id="ui">
+    <h1>/*__TITULO__*/</h1>
+    <p>Vídeo vertical 1080×1920 com narração, legenda e trilha.</p>
+    <button id="play">▶ Assistir prévia</button>
+    <button id="rec">⬇ Baixar MP4</button>
+    <div id="bar"><i></i></div>
+    <div id="status">Carregando…</div>
+    <p>Ao clicar em “Baixar MP4”, o vídeo toca do início ao fim e é gravado. Não troque de aba nem minimize a janela até o download começar.</p>
+  </div>
+</div>
+<script>
+/*__ASSETS__*/
+</script>
+<script>
+/*__CODIGO__*/
+</script>
+</body>
+</html>
