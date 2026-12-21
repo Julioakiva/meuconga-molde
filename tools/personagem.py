@@ -7,11 +7,14 @@
   Clipe com movimento (vídeo do Gemini/Veo com fundo verde ou magenta):
     python3 tools/personagem.py clipe <id> <nome_do_clipe> <video.mp4> [--inicio 0] [--fim 10]
 
+  Objetos reais (imagem do Gemini com vários objetos em grade, fundo magenta):
+    python3 tools/personagem.py figuras <imagem.png> arruda guine alecrim benjoim [--grade 2x2]
+
 O <id> é curto e sem acento (ex.: pombagira, preto-velho). O clipe vira personagens/<id>/<nome_do_clipe>.webm
-e é usado na receita com "clipe": "<nome_do_clipe>"."""
+e é usado na receita com "clipe": "<nome_do_clipe>". Cada objeto vira figuras/<nome>.webp."""
 import argparse, glob, json, os, shutil, subprocess, sys, tempfile
 import numpy as np
-from PIL import Image, ImageFilter
+from PIL import Image, ImageDraw, ImageFilter
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PALETAS = {
@@ -33,21 +36,64 @@ def recorta_fundo(img):
     a = np.asarray(img.convert("RGBA")).astype(np.float32)
     if (a[..., 3] < 250).mean() > .05:  # já tem transparência
         return img.convert("RGBA")
-    rgb = a[..., :3]; key = cor_do_fundo(rgb.astype(np.uint8))
-    dist = np.sqrt(((rgb - key) ** 2).sum(-1))
+    rgb = a[..., :3]; key = cor_do_fundo(rgb.astype(np.uint8)).astype(np.float32)
+    m = max(2, min(rgb.shape[:2]) // 50)
+    bg = fundo_por_linha(rgb, key, m)  # o fundo pode ter degradê (chão mais claro embaixo)
+    dist = np.sqrt(((rgb - bg) ** 2).sum(-1))
     # mede quanto o fundo varia (na moldura da imagem) e corta logo acima disso:
     # assim o que é escuro ou parecido com o fundo (cabelo, faixa do chapéu) não fica transparente
-    m = max(2, min(dist.shape) // 50)
     moldura = np.concatenate([dist[:m].ravel(), dist[-m:].ravel(), dist[:, :m].ravel(), dist[:, -m:].ravel()])
-    t0 = float(np.clip(np.percentile(moldura, 99) + 8, 25, 60))
-    alpha = np.clip((dist - t0) / 40, 0, 1)
-    # tira o "vazamento" da cor do fundo nas bordas
-    kd = key - key.mean(); kd = kd / (np.linalg.norm(kd) + 1e-6)
-    v = rgb - rgb.mean(-1, keepdims=True); s = np.clip((v * kd).sum(-1), 0, None)
-    borda = alpha < .999
-    rgb2 = rgb - (s * .95 * borda)[..., None] * kd
+    t0 = float(np.clip(np.percentile(moldura, 99) + 8, 20, 60))
+    a_dist = np.clip((dist - t0) / 40, 0, 1)
+    # fumaça, véu e bordas são "cinza misturado com o fundo": mede quanto da cor do fundo tem no pixel
+    bc = bg - bg.mean(-1, keepdims=True); nb = np.linalg.norm(bc, axis=-1); kd = bc / (nb[..., None] + 1e-6)
+    v = rgb - rgb.mean(-1, keepdims=True)
+    along = (v * kd).sum(-1); perp = np.sqrt(np.clip((v ** 2).sum(-1) - along ** 2, 0, None))
+    a_mix = np.clip((nb - along - 12) / np.maximum(nb - 24, 10), 0, 1)
+    # objeto colorido (foge da linha cinza<->fundo) ou fundo pouco colorido: vale a distância
+    w = np.maximum(np.clip(perp / 25, 0, 1), np.clip((40 - nb) / 20, 0, 1))
+    alpha = w * a_dist + (1 - w) * a_mix
+    # buraco fechado (ex.: o defumador na frente da camisa): o que está cercado pelo personagem não é fundo
+    mk = Image.fromarray(np.pad((alpha < .5).astype(np.uint8) * 255, 1, constant_values=255))
+    ImageDraw.floodfill(mk, (0, 0), 128)
+    buraco = np.asarray(mk)[1:-1, 1:-1] == 255
+    if buraco.any():
+        alpha = np.where(buraco, np.maximum(alpha, np.clip((dist - 10) / 25, 0, 1)), alpha)
+    # tira a cor do fundo que ficou misturada (fumaça rosada vira branca, borda sem halo)
+    al = np.maximum(alpha, .05)[..., None]
+    rgb2 = np.where((alpha < .999)[..., None], (rgb - (1 - alpha[..., None]) * bg) / al, rgb)
     out = np.dstack([np.clip(rgb2, 0, 255), alpha * 255]).astype(np.uint8)
     return Image.fromarray(out, "RGBA")
+
+def fundo_por_linha(rgb, key, m):
+    """Cor do fundo em cada linha, medida na borda esquerda ou direita (a mais parecida com o fundo:
+    fumaça ou braço encostando num lado não estraga a medida)."""
+    esq = np.median(rgb[:, :m], axis=1); dir_ = np.median(rgb[:, -m:], axis=1)
+    de = np.linalg.norm(esq - key, axis=-1); dd = np.linalg.norm(dir_ - key, axis=-1)
+    bg = np.where((de <= dd)[:, None], esq, dir_)
+    bg[np.minimum(de, dd) > 90] = key
+    k = 12; pad = np.pad(bg, ((k, k), (0, 0)), mode="edge"); ker = np.ones(2 * k + 1) / (2 * k + 1)
+    bg = np.stack([np.convolve(pad[:, c], ker, mode="valid") for c in range(3)], -1)
+    return bg[:, None, :].astype(np.float32)
+
+def figuras(a):
+    """Recorta os objetos de uma imagem em grade (ex.: 4 objetos em 2x2 num fundo magenta) e salva cada um
+    em figuras/<nome>.webp (com fundo transparente), na ordem: da esquerda pra direita, de cima pra baixo."""
+    im = Image.open(a.imagem).convert("RGB"); W, H = im.size; n = len(a.nomes)
+    cols, lins = (int(x) for x in a.grade.split("x")) if a.grade else ((2, 2) if n == 4 else (3, 2) if n in (5, 6) else (n, 1))
+    os.makedirs(os.path.join(RAIZ, "figuras"), exist_ok=True)
+    for k, nome in enumerate(a.nomes):
+        c, l = k % cols, k // cols
+        cel = recorta_fundo(im.crop((c * W // cols, l * H // lins, (c + 1) * W // cols, (l + 1) * H // lins)))
+        al = np.asarray(cel)[..., 3] > 60
+        ys = np.where(al.sum(1) >= 3)[0]; xs = np.where(al.sum(0) >= 3)[0]
+        if not len(ys):
+            print(f"  {nome}: não achei objeto"); continue
+        r, gg, b, aa = cel.split(); aa = aa.filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(.8))
+        cel = Image.merge("RGBA", (r, gg, b, aa)).crop((max(0, xs[0] - 6), max(0, ys[0] - 6), xs[-1] + 7, ys[-1] + 7))
+        cel.thumbnail((700, 700))
+        out = os.path.join(RAIZ, "figuras", nome + ".webp"); cel.save(out, quality=90)
+        print(f"  ok: figuras/{nome}.webp ({cel.size[0]}x{cel.size[1]})")
 
 def novo(a):
     pdir = os.path.join(RAIZ, "personagens", a.id); os.makedirs(pdir, exist_ok=True)
@@ -99,5 +145,6 @@ if __name__ == "__main__":
     sp = p.add_subparsers(dest="cmd", required=True)
     n = sp.add_parser("novo"); n.add_argument("id"); n.add_argument("imagem"); n.add_argument("--nome"); n.add_argument("--cores", choices=list(PALETAS))
     c = sp.add_parser("clipe"); c.add_argument("id"); c.add_argument("nome"); c.add_argument("video"); c.add_argument("--inicio", type=float, default=0); c.add_argument("--fim", type=float)
+    f = sp.add_parser("figuras"); f.add_argument("imagem"); f.add_argument("nomes", nargs="+"); f.add_argument("--grade", help="colunas x linhas, ex.: 2x2")
     a = p.parse_args()
-    novo(a) if a.cmd == "novo" else clipe(a)
+    {"novo": novo, "clipe": clipe, "figuras": figuras}[a.cmd](a)

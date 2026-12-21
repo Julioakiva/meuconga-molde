@@ -23,12 +23,14 @@
         {
           "icone": "fogo",
           "texto": "BRASA",
-          "quando": "brasa"
+          "quando": "brasa",
+          "imagem": "carvao"
         },
         {
           "icone": "folha",
           "texto": "ERVA",
-          "quando": "erva"
+          "quando": "erva",
+          "imagem": "arruda"
         },
         {
           "icone": "maos",
@@ -42,7 +44,8 @@
       "fala": "Cada um tem a sua função. | E se faltar um, | ela #não funciona.#",
       "palavra": "FALTOU UM?",
       "quando": "faltar",
-      "riscar": false
+      "riscar": false,
+      "clipe": "defumando"
     },
     {
       "tipo": "palavra",
@@ -56,6 +59,16 @@
           "texto": "TRANSFORMA",
           "quando": "transforma"
         }
+      ],
+      "figuras": [
+        {
+          "imagem": "carvao",
+          "quando": "queima"
+        },
+        {
+          "imagem": "defumador",
+          "quando": "fumaça"
+        }
       ]
     },
     {
@@ -65,13 +78,21 @@
         "titulo": "ARRUDA E GUINÉ",
         "texto": "LIMPAM",
         "icone": "raio",
-        "quando": "arruda"
+        "quando": "arruda",
+        "imagem": [
+          "arruda",
+          "guine"
+        ]
       },
       "dir": {
         "titulo": "ALECRIM E BENJOIM",
         "texto": "ATRAEM",
         "icone": "estrela",
-        "quando": "alecrim"
+        "quando": "alecrim",
+        "imagem": [
+          "alecrim",
+          "benjoim"
+        ]
       }
     },
     {
@@ -109,6 +130,12 @@
           "texto": "SÓ FUMAÇA",
           "quando": "fumaça"
         }
+      ],
+      "figuras": [
+        {
+          "imagem": "defumador",
+          "quando": "fumaça"
+        }
       ]
     },
     {
@@ -127,6 +154,16 @@
         {
           "texto": "JANELAS ABERTAS",
           "quando": "abra"
+        }
+      ],
+      "figuras": [
+        {
+          "imagem": "defumador",
+          "quando": "defumador"
+        },
+        {
+          "imagem": "janela",
+          "quando": "janelas"
         }
       ]
     },
@@ -154,7 +191,7 @@
     {
       "tipo": "entidade",
       "fala": "Vá rezando | e passe nos *cantos* | e atrás das *portas*: | é onde a energia _parada_ se acumula.",
-      "clipe": "parado",
+      "clipe": "defumando",
       "rotulos": [
         {
           "texto": "OS CANTOS",
@@ -183,7 +220,11 @@
         "titulo": "PRA ATRAIR",
         "texto": "PRA DENTRO",
         "icone": "estrela",
-        "quando": "dentro"
+        "quando": "dentro",
+        "imagem": [
+          "alecrim",
+          "benjoim"
+        ]
       }
     },
     {
@@ -197,6 +238,16 @@
         {
           "texto": "DEVOLVA À TERRA",
           "quando": "devolva"
+        }
+      ],
+      "figuras": [
+        {
+          "imagem": "carvao",
+          "quando": "brasa"
+        },
+        {
+          "imagem": "terra",
+          "quando": "terra"
         }
       ]
     },
@@ -216,6 +267,16 @@
           "texto": "SEU DIRIGENTE",
           "quando": "dirigente"
         }
+      ],
+      "figuras": [
+        {
+          "imagem": "carvao",
+          "quando": "brasa"
+        },
+        {
+          "imagem": "arruda",
+          "quando": "erva"
+        }
       ]
     },
     {
@@ -225,7 +286,8 @@
         "Qual erva",
         "você usa?"
       ],
-      "chamada": "Manda pra quem precisa limpar a casa"
+      "chamada": "Manda pra quem precisa limpar a casa",
+      "clipe": "defumando"
     }
   ]
 }

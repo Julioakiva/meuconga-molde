@@ -6,7 +6,7 @@ async function init(){
   SP.grain=makeGrain();SP.dot1=dotSprite(COL.luz1);SP.dot2=dotSprite(COL.luz2);SP.dotOuro=dotSprite(COL.ouro);SP.dotWarm=dotSprite('#ffe2a0',256,.15);
   SP.ring1=ringSprite(COL.luz1);SP.ring2=ringSprite(COL.luz2);
   if(AS.palco==='lapa'){SP.pave=mips(makePave(TILE,14,'wave',1));SP.bk=makeBackdrop()}
-  await loadChars();
+  await loadChars();await loadFiguras();
   render(0);
 }
 window.renderFrame=t=>render(t);

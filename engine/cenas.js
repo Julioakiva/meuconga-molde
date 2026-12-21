@@ -112,7 +112,7 @@ CENAS.icones={
       g.save();g.translate(xs[i],y);const sf=lerp(.85,1,E.enter(pf))*(1+.06*bump(t,t0-.05,t0+.1,t0+.4));g.scale(sf,sf);g.globalAlpha=clamp(pf*2);
       rr(-130,-130,260,260,44);g.fillStyle='rgba(10,8,6,.55)';g.fill();g.strokeStyle=rgba(COL.luz2,.25+.35*clamp(p*2));g.lineWidth=3;g.stroke();
       if(p>0){g.globalCompositeOperation='lighter';g.globalAlpha=clamp(p*2)*(.35+.25*pulse(t,6));g.drawImage(SP.dot2,-150,-150,300,300);g.globalCompositeOperation='source-over';g.globalAlpha=clamp(p*2);
-        const si=E.pop(p);g.scale(si,si);drawIcon(ic.icone,190,t,COL.creme,COL.luz2)}
+        const si=E.pop(p);g.scale(si,si);if(ic.imagem&&FIG[ic.imagem])desenhaFigura(ic.imagem,236,t);else drawIcon(ic.icone,190,t,COL.creme,COL.luz2)}
       g.restore();
       if(p>0){const size=fitSize(ic.texto,700,n===3?290:420,42,24);g.save();g.globalAlpha=clamp(p*2);font(700,size);spacing(2);g.fillStyle=COL.lime;g.textAlign='center';g.textBaseline='middle';
         g.shadowColor='rgba(0,0,0,.8)';g.shadowBlur=14;g.fillText(ic.texto,xs[i],y+192);const tw=g.measureText(ic.texto).width;g.restore();spacing(0);claim('icone'+i,'text',xs[i]-tw/2,y+192-size*.6,tw,size*1.2);
@@ -142,7 +142,7 @@ CENAS.lados={
       g.save();g.translate(side*(1-E.enter(pf))*520,0);g.globalAlpha=clamp(pf*2);
       rr(x0,420,w,820,40);g.fillStyle='rgba(8,6,5,.6)';g.fill();g.strokeStyle=rgba(cor,.3+.35*clamp(p*2));g.lineWidth=4;g.stroke();
       if(d.titulo){const sz=fitSize(d.titulo,700,380,42,24);font(700,sz);spacing(3);g.fillStyle=cor;g.textAlign='center';g.textBaseline='middle';g.fillText(d.titulo,cx,510);const tw=g.measureText(d.titulo).width;spacing(0);claim('lado'+i+'t','text',cx-tw/2,510-sz*.6,tw,sz*1.2)}
-      if(p>0){g.save();g.globalAlpha=clamp(p*2);g.translate(cx,790);const si=E.pop(p);g.scale(si,si);drawIcon(d.icone||(side<0?'x':'escudo'),230,t,side<0?'#f3d9d2':COL.creme,cor);g.restore();
+      if(p>0){g.save();g.globalAlpha=clamp(p*2);g.translate(cx,790);const si=E.pop(p);g.scale(si,si);if(d.imagem)desenhaLado(d.imagem,t);else drawIcon(d.icone||(side<0?'x':'escudo'),230,t,side<0?'#f3d9d2':COL.creme,cor);g.restore();
         if(d.texto){const sz=fitSize(d.texto,800,390,84,34);g.save();g.globalAlpha=clamp(p*2);font(800,sz);spacing(-sz*.03);g.fillStyle=side<0?COL.creme:COL.ouro;g.shadowColor='rgba(0,0,0,.6)';g.shadowBlur=16;g.textAlign='center';g.textBaseline='middle';
           const yy=1090+(1-E.out(p))*40;g.fillText(d.texto,cx,yy);const tw=g.measureText(d.texto).width;g.restore();spacing(0);claim('lado'+i,'text',cx-tw/2,1090-sz*.55,tw,sz*1.1);
           if(d.riscar){const tr=tOr(d.t_risco,t0+.8);risco(t,tr,cx,tw,1090,Math.max(8,sz*.1))}}}
@@ -184,7 +184,7 @@ function render(t){
   const [fx,fy]=s.foco||[540,820],[sx,sy]=shake(t,s);
   const chao=C.chao?C.chao(t,s):{fy:1760,h:1300};
   g.save();g.translate(fx+sx,fy+sy);g.scale(k,k);g.translate(-fx,-fy);
-  palco(t,s,chao);C.draw(t,s,chao);
+  palco(t,s,chao);C.draw(t,s,chao);drawFiguras(t,s);
   g.restore();
   // brilho na troca de cena
   for(let j=1;j<SC.length;j++){const b=SC[j].t0;const f=bump(t,b-.1,b,b+.32);if(f>0){g.save();g.globalCompositeOperation='lighter';const rg=g.createRadialGradient(540,860,0,540,860,1200);

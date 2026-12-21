@@ -10,6 +10,15 @@ ICONES = ['caminho','escudo','fogo','balanca','corrente','vela','coracao','chave
 MARCA = {"*": "gold", "_": "lime", "~": "strike", "#": "red"}
 BPM = {"atabaque": 120, "samba": 100, "nenhuma": 120}
 ORDEM_JS = ["base", "legenda", "mundo", "personagem", "palcos", "icones", "cenas", "som", "ui"]
+FIGS = {}
+def usa_fig(nome):
+    """objeto real recortado (figuras/<nome>.webp): em ícones, lados e "figuras" das cenas"""
+    for ext in (".webp", ".png"):
+        p = os.path.join(RAIZ, "figuras", nome + ext)
+        if os.path.exists(p):
+            FIGS[nome] = p
+            return nome
+    erro(f"a imagem '{nome}' não existe em figuras/ (recorte com: python3 tools/personagem.py figuras ...)")
 
 def erro(msg):
     sys.exit("ERRO na receita: " + msg)
@@ -202,7 +211,9 @@ def main():
             its = []
             for j, x in enumerate(cr.get("itens", [])[:3]):
                 x = dict(x)
-                if x.get("icone") not in ICONES:
+                if x.get("imagem"):
+                    usa_fig(x["imagem"])
+                elif x.get("icone") not in ICONES:
                     erro(f"cena {i+1}: ícone '{x.get('icone')}' não existe (use: {', '.join(ICONES)})")
                 x["t"] = acha(x.get("quando", x.get("texto"))); its.append(x)
             s["itens"] = its
@@ -217,6 +228,8 @@ def main():
             for lado in ("esq", "dir"):
                 if cr.get(lado):
                     d = dict(cr[lado]); d["t"] = acha(d.get("quando", d.get("texto")))
+                    for nm in ([d["imagem"]] if isinstance(d.get("imagem"), str) else d.get("imagem") or []):
+                        usa_fig(nm)
                     if d.get("icone") and d["icone"] not in ICONES:
                         erro(f"cena {i+1}: ícone '{d['icone']}' não existe")
                     if d.get("riscar"):
@@ -232,6 +245,11 @@ def main():
             s["t_chamada"] = round(fim_voz + .2, 3)
             if s["saudacao"] and s["saudacao"][-1]["t"]:
                 bat.append(s["saudacao"][-1]["t"])
+        if cr.get("figuras"):
+            fs = []
+            for x in cr["figuras"][:3]:
+                x = item(x, "imagem"); usa_fig(x["imagem"]); x["t"] = acha(x.get("quando", x["imagem"])); fs.append(x)
+            s["figuras"] = fs
         s["batidas"] = [b for b in bat if b is not None]
         cenas.append(s); vo_at.append(round(va, 3)); t = t1
     if ab:  # a cena de abertura entra na frente de todas
@@ -271,7 +289,8 @@ def main():
     fontes = "".join(f"@font-face{{font-family:Sora;font-weight:{w};src:url({b64(os.path.join(RAIZ,'fontes',f'sora-latin-{w}-normal.woff2'),'font/woff2')}) format('woff2')}}\n" for w in (400, 600, 700, 800))
     assets = {"slug": slug, "titulo": rec.get("titulo", slug), "dur": dur, "bpm": bpm, "musica": musica, "palco": rec.get("palco", "terreiro"),
               "personagem": pers0, "cores": cores, "cenas": cenas, "caps": caps, "voAt": vo_at,
-              "vo": [b64(v["arquivo"], "audio/mpeg") for v in voz], "personagens": pers, "abertura": ab_asset}
+              "vo": [b64(v["arquivo"], "audio/mpeg") for v in voz], "personagens": pers, "abertura": ab_asset,
+              "figuras": {k: b64(v, "image/webp" if v.endswith(".webp") else "image/png") for k, v in FIGS.items()}}
     codigo = "\n".join(open(os.path.join(RAIZ, "engine", f + ".js"), encoding="utf-8").read() for f in ORDEM_JS)
     html = open(os.path.join(RAIZ, "engine", "pagina.html"), encoding="utf-8").read()
     titulo = rec.get("titulo", slug).replace("<", "")

@@ -40,3 +40,35 @@ function drawIcon(name,size,t,col=COL.creme,glow=COL.luz2){
   g.restore();
 }
 const ICON_NAMES=['caminho','escudo','fogo','balanca','corrente','vela','coracao','chave','porta','folha','olho','estrela','casa','atabaque','raio','gira','x','check','maos'];
+
+/* ---------- figuras: objetos reais recortados (figuras/<nome>.webp) ---------- */
+const FIG={};
+async function loadFiguras(){for(const [n,src] of Object.entries(AS.figuras||{}))FIG[n]=await loadImg(src)}
+function fumaca(t,x,y,k=1){ // fumaça subindo, calculada só pelo tempo
+  if(!SP.fum)SP.fum=dotSprite('#eef2ef',256,0);const base=g.globalAlpha;g.save();
+  for(let j=0;j<9;j++){const ph=((t*.32+j/9)%1+1)%1;const px=x+Math.sin(ph*5.5+j*1.7)*34*ph*k+Math.sin(t*1.3+j)*6*k,py=y-ph*360*k,r=(26+ph*110)*k;
+    g.globalAlpha=base*.3*Math.sin(Math.PI*Math.min(1,ph*1.25));g.drawImage(SP.fum,px-r,py-r,r*2,r*2)}
+  g.restore();
+}
+function desenhaFigura(nome,size,t){ // centrada na origem, cabendo num quadrado de "size"
+  const im=FIG[nome];if(!im)return null;const sc=size/Math.max(im.width,im.height),w=im.width*sc,h=im.height*sc;
+  if(/brasa|carvao/.test(nome)){const f=.55+.25*Math.sin(t*9)+.15*Math.sin(t*23+1);glowAt(SP.dotWarm,0,0,size*.8,f*g.globalAlpha)}
+  g.save();g.shadowColor='rgba(0,0,0,.55)';g.shadowBlur=26;g.shadowOffsetY=12;g.drawImage(im,-w/2,-h/2,w,h);g.restore();
+  if(/defumador/.test(nome))fumaca(t,0,-h*.36,size/300);
+  return {w,h};
+}
+function desenhaLado(im,t){ // 1 ou 2 objetos no lugar do ícone da cena "lados"
+  const L=Array.isArray(im)?im.slice(0,2):[im];if(L.length===1){desenhaFigura(L[0],330,t);return}
+  g.save();g.translate(-92,-24);desenhaFigura(L[0],235,t);g.restore();g.save();g.translate(92,44);desenhaFigura(L[1],235,t);g.restore();
+}
+function drawFiguras(t,s){ // "figuras" da cena: objetos que aparecem na palavra falada
+  const F=s.figuras;if(!F||!F.length)return;const n=F.length;
+  const lay={palavra:[1095,300],lista:[1155,210],icones:[1110,260],entidade:[1150,260],gancho:[1150,260]}[s.tipo]||[1110,280];
+  const xs=n===1?[540]:n===2?[330,750]:[215,540,865];
+  F.forEach((f,i)=>{const t0=tOr(f.t,s.t0+.3+i*.6);const p=prog(t,t0,t0+.45);if(p<=0)return;
+    const out=prog(t,s.t1-.25,s.t1),x=f.x!=null?f.x:xs[i],y=(f.y!=null?f.y:lay[0])+Math.sin(t*1.6+i*2)*6,size=f.tam||lay[1];
+    g.save();g.translate(x,y);g.globalAlpha=clamp(p*2)*(1-out);const si=E.pop(p);g.scale(si,si);const r=desenhaFigura(f.imagem,size,t);g.restore();
+    if(r&&p>.5&&out<.5)claim('fig'+i,'keep',x-r.w/2,y-r.h/2,r.w,r.h);
+    onda(t,t0,x,y,40,220,COL.luz2,.6,6);
+  });
+}
