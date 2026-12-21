@@ -24,7 +24,7 @@ function buildAudio(ac,out,T0,vo,mode){
   master.connect(comp);comp.connect(out);
   master.gain.setValueAtTime(.9,A(59.5));master.gain.linearRampToValueAtTime(0.0001,A(60));
   const rev=ac.createConvolver();rev.buffer=impulse(ac,2.2,2.6);const revOut=ac.createGain();revOut.gain.value=.42;rev.connect(revOut);revOut.connect(master);
-  const music=ac.createGain();music.connect(master);const sfx=ac.createGain();sfx.gain.value=.78;sfx.connect(master);
+  const music=ac.createGain();if(mode!=="semmusica")music.connect(master);else{surdo=caixa=tamb=pand=ago=choc=cuica=apito=()=>{}}const sfx=ac.createGain();sfx.gain.value=.78;sfx.connect(master);
   const send=(node,amt)=>{if(amt<=0)return;const s=ac.createGain();s.gain.value=amt;node.connect(s);s.connect(rev)};
   const pan=x=>{const p=ac.createStereoPanner();p.pan.value=x;p.connect(music);return p};
   // ---- a música abaixa (pouco) quando a voz fala ----
@@ -102,7 +102,7 @@ function buildAudio(ac,out,T0,vo,mode){
     const bv=lvl('baixo',t);if(bv>0){const ch=PROG[bar%8];if(i8===0)play(BN[ch][0],T,.62*bv,B.baixo);if(i8===4)play(BN[ch][1],T,.5*bv,B.baixo);if(i8===7&&bar%2===1)play(BN[ch][2],T,.4*bv,B.baixo)}
   }
   // ---- viradas, breques e acentos ----
-  const hitAll=(t,v)=>{surdo(A(t),v,true);tamb(A(t),.5*v);caixa(A(t),.45*v);nz(A(t),'highpass',4200,.5,.25*v,1.6,music,.3)};
+  const hitAll=(t,v)=>{if(mode==="semmusica")return;surdo(A(t),v,true);tamb(A(t),.5*v);caixa(A(t),.45*v);nz(A(t),'highpass',4200,.5,.25*v,1.6,music,.3)};
   // abertura: apito e o chapéu pousando no tempo 2
   apito(A(.04),.42,.16);
   for(let t=1.8;t<2.39;t+=SIX/2){const p=(t-1.8)/.6;caixa(A(t),.1+p*.3)}
