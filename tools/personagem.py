@@ -37,11 +37,11 @@ def recorta_fundo(img):
     if (a[..., 3] < 250).mean() > .05:  # já tem transparência
         return img.convert("RGBA")
     rgb = a[..., :3]; key = cor_do_fundo(rgb.astype(np.uint8)).astype(np.float32)
-    m = max(2, min(rgb.shape[:2]) // 50)
-    bg = fundo_por_linha(rgb, key, m)  # o fundo pode ter degradê (chão mais claro embaixo)
+    bg = fundo_suave(rgb, key)  # o fundo pode ter degradê, vinheta, chão mais claro
     dist = np.sqrt(((rgb - bg) ** 2).sum(-1))
     # mede quanto o fundo varia (na moldura da imagem) e corta logo acima disso:
     # assim o que é escuro ou parecido com o fundo (cabelo, faixa do chapéu) não fica transparente
+    m = max(2, min(rgb.shape[:2]) // 50)
     moldura = np.concatenate([dist[:m].ravel(), dist[-m:].ravel(), dist[:, :m].ravel(), dist[:, -m:].ravel()])
     t0 = float(np.clip(np.percentile(moldura, 99) + 8, 20, 60))
     a_dist = np.clip((dist - t0) / 40, 0, 1)
@@ -53,6 +53,9 @@ def recorta_fundo(img):
     # objeto colorido (foge da linha cinza<->fundo) ou fundo pouco colorido: vale a distância
     w = np.maximum(np.clip(perp / 25, 0, 1), np.clip((40 - nb) / 20, 0, 1))
     alpha = w * a_dist + (1 - w) * a_mix
+    # sombra no fundo (mesma cor, mais escura) não é objeto
+    sombra = (rgb.mean(-1) < bg.mean(-1) - 4) & (perp < 18) & (along > 0) & (alpha < .7)
+    alpha = np.where(sombra, 0, alpha)
     # buraco fechado (ex.: o defumador na frente da camisa): o que está cercado pelo personagem não é fundo
     mk = Image.fromarray(np.pad((alpha < .5).astype(np.uint8) * 255, 1, constant_values=255))
     ImageDraw.floodfill(mk, (0, 0), 128)
@@ -65,16 +68,34 @@ def recorta_fundo(img):
     out = np.dstack([np.clip(rgb2, 0, 255), alpha * 255]).astype(np.uint8)
     return Image.fromarray(out, "RGBA")
 
-def fundo_por_linha(rgb, key, m):
-    """Cor do fundo em cada linha, medida na borda esquerda ou direita (a mais parecida com o fundo:
-    fumaça ou braço encostando num lado não estraga a medida)."""
-    esq = np.median(rgb[:, :m], axis=1); dir_ = np.median(rgb[:, -m:], axis=1)
-    de = np.linalg.norm(esq - key, axis=-1); dd = np.linalg.norm(dir_ - key, axis=-1)
-    bg = np.where((de <= dd)[:, None], esq, dir_)
-    bg[np.minimum(de, dd) > 90] = key
-    k = 12; pad = np.pad(bg, ((k, k), (0, 0)), mode="edge"); ker = np.ones(2 * k + 1) / (2 * k + 1)
-    bg = np.stack([np.convolve(pad[:, c], ker, mode="valid") for c in range(3)], -1)
-    return bg[:, None, :].astype(np.float32)
+def _caixa(a, r, n=3):
+    """desfoque rápido (caixa repetida) num array 2D"""
+    for _ in range(n):
+        for ax in (0, 1):
+            b = np.moveaxis(a, ax, 0)
+            c = np.cumsum(np.pad(b, ((r + 1, r), (0, 0)), mode="edge"), axis=0)
+            a = np.moveaxis((c[2 * r + 1:] - c[:-2 * r - 1]) / (2 * r + 1), 0, ax)
+    return a
+
+def fundo_suave(rgb, key):
+    """Cor do fundo em cada ponto, como um campo suave: média só das áreas de fundo, bem desfocada
+    (preenche por baixo do objeto a partir do que está em volta)."""
+    H, W = rgb.shape[:2]
+    d0 = np.sqrt(((rgb - key) ** 2).sum(-1)); m = max(2, min(H, W) // 50)
+    mold = np.concatenate([d0[:m].ravel(), d0[-m:].ravel(), d0[:, :m].ravel(), d0[:, -m:].ravel()])
+    lim = float(np.clip(np.percentile(mold, 98) + 25, 40, 120))
+    mask = Image.fromarray(((d0 < lim) * 255).astype(np.uint8)).filter(ImageFilter.MinFilter(9))
+    mask = np.asarray(mask, np.float32) / 255
+    f = max(1, min(H, W) // 160); hs, ws = H // f, W // f
+    red = lambda x: x[:hs * f, :ws * f].reshape(hs, f, ws, f).mean((1, 3))
+    ms = red(mask); r = max(2, min(hs, ws) // 7)
+    den = _caixa(ms, r)
+    out = []
+    for c in range(3):
+        num = _caixa(red(rgb[..., c] * mask), r)
+        ch = np.where(den > .02, num / np.maximum(den, 1e-6), key[c]).astype(np.float32)
+        out.append(np.asarray(Image.fromarray(ch, "F").resize((W, H), Image.BILINEAR)))
+    return np.stack(out, -1)
 
 def figuras(a):
     """Recorta os objetos de uma imagem em grade (ex.: 4 objetos em 2x2 num fundo magenta) e salva cada um
