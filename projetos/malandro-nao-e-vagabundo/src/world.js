@@ -150,7 +150,7 @@ function footFlat(x,y,ang,left,len,a){ // no sistema atual de coordenadas
 }
 
 /* ---------- personagens ---------- */
-const ZE={bb:[328,125,1337,2496],fx:705,fy:2496,h:2371,hm:1.92}; // fx/fy = meio dos pés na imagem parada
+const ZE={bb:[328,125,1337,2496],bbc:[60,0,1500,2580],fx:705,fy:2496,h:2371,hm:1.92}; // fx/fy = meio dos pés na imagem parada
 const MED={bb:[272,4,758,1528],fx:515,fy:1528,h:1524,hm:1.74};
 const MEDC={...MED,bb:[150,-120,880,1528]}; // com o clipe C: espaço para o chapéu e para os braços
 const CLIP_RECT=[70.2,6.5,1417.7,2562.7]; // onde o quadro do clipe A cai sobre a imagem parada
@@ -171,8 +171,9 @@ function zeSrc(ctx,clipT,a=1,nome='clipA'){
 // desenha uma figura com luz de cena: st={x,y (pés na tela), s (px por metro), rot, a, clipT, warm, dark, rim, rimCol}
 function drawPerson(fig,st,srcFn){
   const k=st.s*fig.hm/fig.h;const bw=(fig.bb[2]-fig.bb[0])*k,bh=(fig.bb[3]-fig.bb[1])*k;
-  const bx=Math.floor(st.x+(fig.bb[0]-fig.fx)*k)-30,by=Math.floor(st.y+(fig.bb[1]-fig.fy)*k)-30;
-  const x0=Math.max(0,bx),y0=Math.max(0,by),x1=Math.min(W,bx+bw+60),y1=Math.min(H,by+bh+60);if(x1<=x0||y1<=y0)return;
+  const R=fig.bbc||fig.bb,rw=(R[2]-R[0])*k,rh=(R[3]-R[1])*k; // área de desenho: cabe o clipe inteiro (braço levantado)
+  const bx=Math.floor(st.x+(R[0]-fig.fx)*k)-30,by=Math.floor(st.y+(R[1]-fig.fy)*k)-30;
+  const x0=Math.max(0,bx),y0=Math.max(0,by),x1=Math.min(W,bx+rw+60),y1=Math.min(H,by+rh+60);if(x1<=x0||y1<=y0)return;
   const B=SP.fb,X=B.getContext('2d');X.setTransform(1,0,0,1,0,0);X.globalCompositeOperation='source-over';X.globalAlpha=1;X.clearRect(0,0,x1-x0,y1-y0);
   X.translate(-x0,-y0);X.translate(st.x,st.y);if(st.rot)X.rotate(st.rot);if(st.sx)X.scale(st.sx,1);X.scale(k,k);X.translate(-fig.fx,-fig.fy);
   srcFn(X);

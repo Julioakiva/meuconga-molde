@@ -117,7 +117,7 @@ function pin(p,t0,t,k){const a=E.pop(prog(t,t0,t0+.4));if(a<=0)return;g.save();g
   g.fillStyle='#fff1c4';g.shadowColor='#ffb028';g.shadowBlur=24;g.beginPath();g.arc(0,0,14,0,TAU);g.fill();g.restore()}
 
 /* ---------- 4: detalhe: sapato -> terno -> chapéu -> ginga ---------- */
-const CAM4=fillKF([[9.0,{cx:760,cy:1300,k:.74}],[10.3,{cx:750,cy:1150,k:.86},E.sine],[11.5,{cx:720,cy:930,k:1.12},E.move],[12.15,{cx:745,cy:880,k:1.1},E.sine],[12.6,{cx:770,cy:430,k:1.32},E.move],[13.05,{cx:770,cy:470,k:1.3},E.sine],[13.4,{cx:760,cy:1160,k:.66},E.move],[13.8,{cx:760,cy:1150,k:.67}]]);
+const CAM4=fillKF([[9.0,{cx:760,cy:1170,k:.66}],[10.3,{cx:750,cy:1110,k:.69},E.sine],[11.5,{cx:720,cy:930,k:1.12},E.move],[12.15,{cx:745,cy:880,k:1.1},E.sine],[12.6,{cx:770,cy:430,k:1.32},E.move],[13.05,{cx:770,cy:470,k:1.3},E.sine],[13.4,{cx:760,cy:1160,k:.66},E.move],[13.8,{cx:760,cy:1150,k:.67}]]);
 function shot4(t){
   const cam=objKF(CAM4,t);
   // câmera 3D equivalente à câmera 2D (pedestal): o chão de pedra fica embaixo dos sapatos de verdade
