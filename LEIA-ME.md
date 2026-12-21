@@ -16,10 +16,24 @@ Gera um vídeo vertical (1080×1920) com narração, legenda palavra por palavra
 4. Tudo fica em `entregas/<nome>/`:
    - `<nome>.mp4`: o vídeo para postar
    - `<nome>.html`: a página com o botão "Baixar MP4"
-   - `capa.jpg`: um quadro para capa
+   - `capa.jpg`: a capa com título (se a receita tiver o campo `capa`; senão, um quadro do vídeo)
    - `quadros.jpg`: a folha de conferência
 
 A narração fica guardada: se você só mudar o visual, ela não é gerada de novo.
+
+## Capa
+
+Com o campo `capa` na receita, a capa com título chamativo sai junto com o vídeo:
+```json
+"capa": {"linhas": ["EXU É O", "~DIABO?~", "_TE ENGANARAM_"], "rodape": "Entenda em *30 segundos*"}
+```
+Use de 2 a 4 linhas curtas. Marcações: `#vermelho#`, `~riscado~`, `_faixa verde_`, `*dourado*`. Opcionais: `selo` (padrão `UMBANDA`), `personagem`, `altura` e `x` da figura.
+
+Para gerar só a capa (2 segundos, sem narração):
+```
+./fazer.sh receitas/<nome>.json --capa
+```
+O título fica no meio da imagem, dentro do recorte 3:4 que o TikTok e o Instagram mostram no perfil.
 
 ## A receita
 
@@ -85,6 +99,10 @@ Cores prontas: `vermelho`, `noite`, `verde`, `azul`, `dourado`, `roxo`, `branco`
 ## O que precisa estar instalado
 
 Python 3 com `edge-tts`, `numpy` e `pillow`, Node 18+ com Playwright e Chromium, e ffmpeg. A narração usa a internet (voz pt-BR-AntonioNeural da Microsoft).
+
+## Projetos antigos
+
+`projetos/` guarda vídeos feitos antes do molde, com o código próprio de cada um (veja o LEIA-ME de cada pasta).
 
 ## Créditos e licenças
 

@@ -4,6 +4,7 @@
   "palco": "terreiro",
   "musica": "atabaque",
   "voz": {"velocidade": "-6%", "tom": "-8Hz"},
+  "capa": {"linhas": ["EXU É O", "~DIABO?~", "_TE ENGANARAM_"], "rodape": "Entenda em *30 segundos*"},
   "cenas": [
     {"tipo": "gancho", "fala": "Te ensinaram que Exu é o ~diabo?~ | Te enganaram.", "palavra": "DIABO?"},
     {"tipo": "lados", "fala": "Esse medo | nasceu do preconceito. | Na Umbanda, | Exu é *guardião*.",

@@ -3,12 +3,17 @@
 #   ./fazer.sh receitas/<nome>.json            -> vídeo completo (MP4 + página + folha de conferência + capa)
 #   ./fazer.sh receitas/<nome>.json --previa   -> só a folha de conferência (rápido, para revisar antes)
 #   ./fazer.sh receitas/<nome>.json --som      -> refaz só o som e junta com o vídeo já gerado
+#   ./fazer.sh receitas/<nome>.json --capa     -> só a capa com título (precisa do campo "capa" na receita)
 set -e
 cd "$(dirname "$0")"
 R="$1"; MODO="$2"
 [ -f "$R" ] || { echo "Uso: ./fazer.sh receitas/<nome>.json [--previa]"; exit 1; }
 N=$(basename "$R" .json); T=trabalho/$N; O=entregas/$N; mkdir -p "$T" "$O"
 INI=$(date +%s)
+if [ "$MODO" = "--capa" ]; then
+  grep -q '"capa"' "$R" || { echo "A receita não tem o campo \"capa\" (veja o LEIA-ME)."; exit 1; }
+  node tools/capa.js "$R" "$O/capa.jpg"; exit 0
+fi
 python3 -c "import edge_tts" 2>/dev/null || pip install -q edge-tts
 echo "1/5 narração"; python3 tools/voz.py "$R" "$T"
 echo "2/5 montagem"; python3 tools/montar.py "$R" "$T"
@@ -19,6 +24,7 @@ if [ "$MODO" = "--som" ] && [ -f "$T/video.mp4" ]; then
 fi
 echo "3/5 conferência"
 node tools/quadros.js "$T/index.html" "$O/quadros.jpg" "$O/capa.jpg"
+node tools/capa.js "$R" "$O/capa.jpg"
 if node tools/layout-check.mjs "$T/index.html" --every 0.1 > "$T/textos.txt" 2>&1; then echo "   textos: ok"; else echo "   ATENÇÃO, textos encostando:"; head -12 "$T/textos.txt"; fi
 if [ "$MODO" = "--previa" ]; then echo "Prévia pronta: $O/quadros.jpg  ($(( $(date +%s)-INI ))s)"; exit 0; fi
 echo "4/5 vídeo e som (alguns minutos)"
