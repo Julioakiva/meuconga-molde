@@ -85,3 +85,9 @@ Cores prontas: `vermelho`, `noite`, `verde`, `azul`, `dourado`, `roxo`, `branco`
 ## O que precisa estar instalado
 
 Python 3 com `edge-tts`, `numpy` e `pillow`, Node 18+ com Playwright e Chromium, e ffmpeg. A narração usa a internet (voz pt-BR-AntonioNeural da Microsoft).
+
+## Créditos e licenças
+
+- Fonte Sora (pasta `fontes/`): © The Sora Project Authors, licença SIL Open Font License 1.1. O texto está em `fontes/OFL.txt`.
+- `tools/layout-check.mjs`: adaptado de [motion-skills](https://github.com/iart-ai/motion-skills), © 2026 iart.ai, licença MIT. O aviso da licença está no começo do arquivo.
+- Contorno do Brasil (`engine/brasil.json`): Natural Earth, domínio público.
