@@ -35,7 +35,12 @@ def recorta_fundo(img):
         return img.convert("RGBA")
     rgb = a[..., :3]; key = cor_do_fundo(rgb.astype(np.uint8))
     dist = np.sqrt(((rgb - key) ** 2).sum(-1))
-    alpha = np.clip((dist - 60) / 70, 0, 1)
+    # mede quanto o fundo varia (na moldura da imagem) e corta logo acima disso:
+    # assim o que é escuro ou parecido com o fundo (cabelo, faixa do chapéu) não fica transparente
+    m = max(2, min(dist.shape) // 50)
+    moldura = np.concatenate([dist[:m].ravel(), dist[-m:].ravel(), dist[:, :m].ravel(), dist[:, -m:].ravel()])
+    t0 = float(np.clip(np.percentile(moldura, 99) + 8, 25, 60))
+    alpha = np.clip((dist - t0) / 40, 0, 1)
     # tira o "vazamento" da cor do fundo nas bordas
     kd = key - key.mean(); kd = kd / (np.linalg.norm(kd) + 1e-6)
     v = rgb - rgb.mean(-1, keepdims=True); s = np.clip((v * kd).sum(-1), 0, None)
