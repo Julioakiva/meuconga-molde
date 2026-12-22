@@ -134,3 +134,22 @@ Para abrir o vídeo com um áudio seu (vinheta, ponto, saudação) antes da narr
 - `max_segundos`: corta o áudio nesse tempo, abaixando o volume no fim.
 - `segurar_final` (no começo da receita): quantos segundos a tela final fica parada. Use para fechar em 60 s.
 - Atenção: se o áudio for música ou de outro criador, o TikTok pode silenciar o vídeo.
+
+## Visual de papel recortado (`"visual": "papel"`)
+
+Colagem animada quadro a quadro, sem luz verde nem raios, e sem precisar de vídeo do Gemini. Exemplo completo: `receitas/antes-de-dormir.json`.
+
+- Cada cena tem `"tipo": "papel"`, a `"cena"` (o desenho, em `engine/papel-cenas.js`) e a `"fala"`. As letras e os objetos batem na mesa no momento em que a voz diz a palavra.
+- `"legenda_fora"`: pedaços da fala (separados por `|`) que já aparecem escritos na cena e não precisam de legenda. Use `"tudo"` ou a lista de posições, como `[1, 4]`.
+- `"respiro"`: segundos de pausa depois da fala (padrão 0.35).
+- `"imagens"`: figuras usadas, da pasta `recortes/` (fundo transparente).
+- Cenas novas entram em `engine/papel-cenas.js`, usando as peças de `engine/papel.js` (papel, foto, letras, tira, mão, atabaque, celular, vela, casa...).
+
+## Música em arquivo
+
+Coloque o mp3 em `audios/` (essa pasta não vai para o GitHub) e aponte na receita: `"trilha_arquivo": "audios/nome.mp3"`, com um destes:
+
+- `"trilha_cena": 9`: a música entra no começo da cena 9 e fica até o fim. O atabaque do molde para quando ela entra.
+- `"trilha_fim": 55.2`: o segundo 55.2 da música cai no último quadro.
+
+A música abaixa sozinha quando a voz fala. `"trilha_ganho"` muda o volume (padrão 0.6).

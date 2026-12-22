@@ -1,0 +1,112 @@
+{
+  "titulo": "Voltou da gira? Não faça isso antes de dormir",
+  "visual": "papel",
+  "musica": "atabaque",
+  "voz": {
+    "velocidade": "-6%",
+    "tom": "-8Hz",
+    "nome": "pt-BR-AntonioNeural"
+  },
+  "segurar_final": 3.2,
+  "trilha_arquivo": "audios/fundo-casa.mp3",
+  "trilha_cena": 9,
+  "trilha_ganho": 0.95,
+  "imagens": [
+    "mulher",
+    "homem",
+    "chega",
+    "cochicha",
+    "celular",
+    "dorme"
+  ],
+  "cenas": [
+    {
+      "tipo": "papel",
+      "cena": "porta",
+      "fala": "Voltou da gira? | Não faça isso | antes de dormir.",
+      "legenda_fora": "tudo",
+      "respiro": 0.5
+    },
+    {
+      "tipo": "papel",
+      "cena": "quatro",
+      "fala": "São quatro erros | que derrubam o que | você foi buscar, | e o último quase todo mundo comete.",
+      "legenda_fora": "tudo"
+    },
+    {
+      "tipo": "papel",
+      "cena": "cama",
+      "fala": "Um: | deitar com a roupa da gira.",
+      "legenda_fora": "tudo",
+      "respiro": 1.0
+    },
+    {
+      "tipo": "papel",
+      "cena": "varal",
+      "fala": "Em muitas casas, | ela sai do corpo | na chegada | e vai lavar separada | da roupa da rua.",
+      "legenda_fora": [
+        4
+      ]
+    },
+    {
+      "tipo": "papel",
+      "cena": "mao",
+      "fala": "Dois: | deixar qualquer um | pôr a mão na sua cabeça. | Depois da gira, | a sua *coroa* | ainda tá sensível. | Nem cafuné.",
+      "legenda_fora": [
+        1,
+        7
+      ]
+    },
+    {
+      "tipo": "papel",
+      "cena": "recado",
+      "fala": "Três: | sair contando pra todo mundo | o que o *guia* falou. | Recado espalhado | perde a força.",
+      "legenda_fora": [
+        1
+      ]
+    },
+    {
+      "tipo": "papel",
+      "cena": "celular",
+      "fala": "E o quarto, | o mais difícil: | deitar rolando o *celular*. | Briga, | notícia ruim, | fofoca… | É muito peso | em cima de uma cabeça sensível.",
+      "legenda_fora": [
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "tipo": "papel",
+      "cena": "vela",
+      "fala": "Larga a tela, | agradece o seu guia | e dorme.",
+      "legenda_fora": "tudo",
+      "respiro": 0.7
+    },
+    {
+      "tipo": "papel",
+      "cena": "casas",
+      "fala": "Cada casa | tem o seu fundamento. | Na dúvida, pergunta pro seu dirigente.",
+      "legenda_fora": "tudo"
+    },
+    {
+      "tipo": "papel",
+      "cena": "atabaque",
+      "fala": "A gira não acaba | quando o atabaque para.",
+      "legenda_fora": "tudo",
+      "respiro": 1.0
+    },
+    {
+      "tipo": "papel",
+      "cena": "paz",
+      "fala": "Ela acaba | quando você | deita em paz.",
+      "legenda_fora": "tudo",
+      "respiro": 1.1
+    },
+    {
+      "tipo": "papel",
+      "cena": "axe",
+      "fala": "Foi na gira essa semana? | Comenta axé.",
+      "legenda_fora": "tudo"
+    }
+  ]
+}

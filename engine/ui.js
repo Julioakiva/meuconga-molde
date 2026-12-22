@@ -1,6 +1,7 @@
 /* ============ carregamento, prévia e gravação no navegador ============ */
 function loadImg(src){return new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=src})}
 async function init(){
+  if(AS.visual==='papel'){await PAPEL.init();render(0);return}
   await Promise.all([document.fonts.load('600 70px Sora'),document.fonts.load('800 70px Sora'),document.fonts.load('700 40px Sora')]);
   SP.fb=mk(W,H);SP.rimF=mk(W,H);SP.au1=mk(W/4+48,H/4+48);SP.au2=mk(W/4+48,H/4+48);SP.lightC=mk(W,H);
   SP.grain=makeGrain();SP.dot1=dotSprite(COL.luz1);SP.dot2=dotSprite(COL.luz2);SP.dotOuro=dotSprite(COL.ouro);SP.dotWarm=dotSprite('#ffe2a0',256,.15);

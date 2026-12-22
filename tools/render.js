@@ -6,8 +6,9 @@ const html=path.resolve(process.argv[2]),out=path.resolve(process.argv[3]),WK=+(
 await Promise.all(Array.from({length:WK},async(_,w)=>{
   const p=await b.newPage({viewport:{width:1080,height:1920}});p.on('pageerror',e=>console.log('ERRO na página:',e.message));
   await p.goto('file://'+html+'?render');await p.waitForFunction('window.READY',null,{timeout:900000});
-  N=await p.evaluate(()=>window.FRAMES);const a=Math.floor(N*w/WK),z=Math.floor(N*(w+1)/WK);
-  const ff=spawn('ffmpeg',['-v','error','-y','-f','image2pipe','-framerate','30','-c:v','mjpeg','-i','-','-c:v','libx264','-preset','medium','-crf','19','-maxrate','14M','-bufsize','28M','-pix_fmt','yuv420p','-r','30',path.join(dir,`seg${w}.mp4`)]);
+  N=await p.evaluate(()=>window.FRAMES);const leve=await p.evaluate(()=>window.ASSETS.visual==='papel'); // o grão do papel pesa: arquivo mais leve para subir pelo celular
+  const a=Math.floor(N*w/WK),z=Math.floor(N*(w+1)/WK);
+  const ff=spawn('ffmpeg',['-v','error','-y','-f','image2pipe','-framerate','30','-c:v','mjpeg','-i','-','-c:v','libx264','-preset','medium',...(leve?['-crf','23','-maxrate','8500k','-bufsize','17M']:['-crf','19','-maxrate','14M','-bufsize','28M']),'-pix_fmt','yuv420p','-r','30',path.join(dir,`seg${w}.mp4`)]);
   for(let f=a;f<z;f++){const d=await p.evaluate(t=>{renderFrame(t);return document.getElementById('c').toDataURL('image/jpeg',.94)},f/30);
     if(!ff.stdin.write(Buffer.from(d.split(',')[1],'base64')))await new Promise(r=>ff.stdin.once('drain',r));
     feitos++;const pc=Math.floor(feitos/N*10);if(pc>ult){ult=pc;console.log(`   vídeo ${pc*10}%  (${Math.round((Date.now()-t0)/1000)}s)`)}}

@@ -5,11 +5,11 @@ Uso: python3 tools/montar.py receitas/<nome>.json trabalho/<nome>"""
 import base64, difflib, json, math, os, re, subprocess, sys, unicodedata
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-TIPOS = ["gancho", "entidade", "palavra", "icones", "lista", "lados", "final"]
+TIPOS = ["gancho", "entidade", "palavra", "icones", "lista", "lados", "final", "papel"]
 ICONES = ['caminho','escudo','fogo','balanca','corrente','vela','coracao','chave','porta','folha','olho','estrela','casa','atabaque','raio','gira','x','check','maos']
 MARCA = {"*": "gold", "_": "lime", "~": "strike", "#": "red"}
 BPM = {"atabaque": 120, "samba": 100, "nenhuma": 120, "suspense": 80}
-ORDEM_JS = ["base", "legenda", "mundo", "personagem", "palcos", "icones", "cenas", "som", "ui"]
+ORDEM_JS = ["base", "legenda", "mundo", "personagem", "palcos", "icones", "cenas", "papel", "papel-cenas", "som", "ui"]
 FIGS = {}
 CENARIOS = {}
 def usa_cenario(nome):
@@ -157,8 +157,8 @@ def main():
         for tk, (s0, e0) in zip(toks, tempos):
             tk["t"] = round(va + s0, 3); tk["e"] = round(va + e0, 3)
         fim_voz = max(tk["e"] for tk in toks)
-        final = tipo == "final"
-        t1 = fim_voz + (segura_final if final else .35)
+        final = tipo == "final" or (tipo == "papel" and i == len(cenas_r) - 1)
+        t1 = fim_voz + (segura_final if final else float(cr.get("respiro", .35)))  # "respiro": pausa depois da fala
         t1 = max(t1, t + 1.6)
         if not final:
             t1 = math.ceil(t1 / q - 1e-6) * q
@@ -169,9 +169,10 @@ def main():
         if "cenario" in cr:
             s["cenario"] = cr["cenario"]; usa_cenario(cr["cenario"])
         # ---- legendas ----
-        for seg in segs:
+        fora = cr.get("legenda_fora", [])  # pedaços da fala que já aparecem escritos na cena: "tudo" ou a lista de posições (1, 2, 3...)
+        for n_seg, seg in enumerate(segs, 1):
             for parte in quebra_longos(seg):
-                caps.append({"scene": i, "fim": round(t1, 3), "words": [{"w": x["w"], "t": x["t"], "e": x["e"], "hl": x["hl"]} for x in parte]})
+                caps.append({"scene": i, "fim": round(t1, 3), **({"fora": True} if fora == "tudo" or n_seg in fora else {}), "words": [{"w": x["w"], "t": x["t"], "e": x["e"], "hl": x["hl"]} for x in parte]})
         # ---- momentos dos efeitos ----
         def acha(q_, depois=None, fim=False):
             if not q_:
@@ -186,7 +187,9 @@ def main():
             return {chave: x} if isinstance(x, str) else dict(x)
         hl1 = next((tk for tk in toks if tk["hl"]), None)
         bat = []
-        if tipo == "gancho":
+        if tipo == "papel":
+            s["cena"] = cr.get("cena") or erro(f"cena {i+1}: faltou a 'cena' de papel (veja engine/papel-cenas.js)")
+        elif tipo == "gancho":
             pal = cr.get("palavra") or (re.sub(r"[.,!;:…]", "", hl1["w"]).upper() if hl1 else None)
             s["palavra"] = pal
             s["riscar"] = cr.get("riscar", bool(hl1 and hl1["hl"] == "strike"))
@@ -306,7 +309,16 @@ def main():
     cores.update(rec.get("cores", {}))
 
     fontes = "".join(f"@font-face{{font-family:Sora;font-weight:{w};src:url({b64(os.path.join(RAIZ,'fontes',f'sora-latin-{w}-normal.woff2'),'font/woff2')}) format('woff2')}}\n" for w in (400, 600, 700, 800))
-    assets = {"slug": slug, "titulo": rec.get("titulo", slug), "dur": dur, "bpm": bpm, "musica": musica, "musica_audio": rec.get("musica_audio", musica), "trilha_ini": (round(dur - float(rec["trilha_fim"]), 3) if rec.get("trilha_fim") else None), "palco": rec.get("palco", "terreiro"),
+    if rec.get("visual") == "papel":
+        fontes += f"@font-face{{font-family:Anton;font-weight:400;src:url({b64(os.path.join(RAIZ,'fontes','anton-latin-400-normal.woff2'),'font/woff2')}) format('woff2')}}\n"
+    trilha_ini = round(dur - float(rec["trilha_fim"]), 3) if rec.get("trilha_fim") else cenas[int(rec["trilha_cena"]) - 1]["t0"] if rec.get("trilha_cena") else None
+    imagens = {}
+    for nome in rec.get("imagens", []):
+        p = os.path.join(RAIZ, "recortes", nome + ".webp")
+        if not os.path.exists(p):
+            erro(f"a imagem '{nome}' não existe em recortes/")
+        imagens[nome] = b64(p, "image/webp")
+    assets = {"slug": slug, "titulo": rec.get("titulo", slug), "dur": dur, "bpm": bpm, "musica": musica, "musica_audio": rec.get("musica_audio", musica), "trilha_ini": trilha_ini, "visual": rec.get("visual"), "imagens": imagens, "palco": rec.get("palco", "terreiro"),
               "personagem": pers0, "cores": cores, "cenas": cenas, "caps": caps, "voAt": vo_at,
               "vo": [b64(v["arquivo"], "audio/mpeg") for v in voz], "personagens": pers, "abertura": ab_asset,
               "figuras": {k: {"src": b64(v, "image/webp" if v.endswith(".webp") else "image/png"), "luz": eh_luz(v)} for k, v in FIGS.items()}, "cenarios": {k: b64(v, "image/webp") for k, v in CENARIOS.items()}}
