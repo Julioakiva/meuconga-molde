@@ -22,9 +22,7 @@
       "fala": "Segundo a tradição, | em Niterói, | em *mil novecentos e oito*.",
       "palavra": "1908",
       "quando": "novecentos",
-      "fundo_figura": {
-        "imagem": "circulo"
-      }
+      "cenario": "sala"
     },
     {
       "tipo": "palavra",
@@ -34,7 +32,8 @@
           "texto": "VOZ ESTRANHA",
           "quando": "estranha"
         }
-      ]
+      ],
+      "cenario": "sala"
     },
     {
       "tipo": "palavra",
@@ -44,7 +43,8 @@
           "texto": "QUEM ERA?",
           "quando": "quem"
         }
-      ]
+      ],
+      "cenario": "sala"
     },
     {
       "tipo": "icones",
@@ -65,7 +65,8 @@
           "texto": "SEM EXPLICAÇÃO",
           "quando": "explicava"
         }
-      ]
+      ],
+      "cenario": "quarto"
     },
     {
       "tipo": "palavra",
@@ -79,7 +80,8 @@
           "texto": "CENTRO ESPÍRITA",
           "quando": "centro"
         }
-      ]
+      ],
+      "cenario": "rua"
     },
     {
       "tipo": "palavra",
@@ -93,7 +95,8 @@
           "texto": "DEIXADOS DE FORA",
           "quando": "fora"
         }
-      ]
+      ],
+      "cenario": "salao"
     },
     {
       "tipo": "palavra",
@@ -103,16 +106,20 @@
           "texto": "UMA RELIGIÃO",
           "quando": "religião"
         }
-      ]
+      ],
+      "cenario": "salao"
     },
     {
-      "tipo": "gancho",
+      "tipo": "entidade",
       "fala": "Era o *Caboclo* das *Sete Encruzilhadas*.",
-      "palavra": "CABOCLO",
-      "quando": "caboclo",
-      "fundo_figura": {
-        "imagem": "circulo"
-      }
+      "cenario": "salao",
+      "clipe": "falando",
+      "rotulos": [
+        {
+          "texto": "CABOCLO",
+          "quando": "caboclo"
+        }
+      ]
     },
     {
       "tipo": "palavra",
@@ -127,7 +134,8 @@
           "quando": "fechados",
           "riscar": true
         }
-      ]
+      ],
+      "cenario": "rua"
     },
     {
       "tipo": "palavra",
@@ -137,7 +145,8 @@
           "texto": "NENHUM DOCUMENTO",
           "quando": "documento"
         }
-      ]
+      ],
+      "cenario": "sala"
     },
     {
       "tipo": "palavra",
@@ -147,7 +156,8 @@
           "texto": "MITO DE ORIGEM",
           "quando": "mito"
         }
-      ]
+      ],
+      "cenario": "sala"
     },
     {
       "tipo": "palavra",
@@ -157,7 +167,8 @@
           "texto": "DE BOCA EM BOCA",
           "quando": "boca"
         }
-      ]
+      ],
+      "cenario": "rua"
     },
     {
       "tipo": "final",
@@ -167,9 +178,7 @@
         "essa história pra você?"
       ],
       "chamada": "Conte nos comentários: quem te contou?",
-      "fundo_figura": {
-        "imagem": "circulo"
-      }
+      "cenario": "sala"
     }
   ],
   "segurar_final": 4.5

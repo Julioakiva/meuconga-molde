@@ -11,6 +11,12 @@ MARCA = {"*": "gold", "_": "lime", "~": "strike", "#": "red"}
 BPM = {"atabaque": 120, "samba": 100, "nenhuma": 120}
 ORDEM_JS = ["base", "legenda", "mundo", "personagem", "palcos", "icones", "cenas", "som", "ui"]
 FIGS = {}
+CENARIOS = {}
+def usa_cenario(nome):
+    p = os.path.join(RAIZ, "cenarios", nome + ".webp")
+    if not os.path.exists(p):
+        erro(f"o cenário '{nome}' não existe em cenarios/ (salve como cenarios/{nome}.webp)")
+    CENARIOS[nome] = p
 def eh_luz(p):
     from PIL import Image
     return Image.open(p).mode != "RGBA"  # sem transparência = objeto de luz em fundo preto
@@ -160,6 +166,8 @@ def main():
         for k in ("clipe", "clipe_vel", "clipe_modo", "clipe_inicio", "empurrao", "foco", "legenda_y", "fundo_personagem"):
             if k in cr:
                 s[k] = cr[k]
+        if "cenario" in cr:
+            s["cenario"] = cr["cenario"]; usa_cenario(cr["cenario"])
         # ---- legendas ----
         for seg in segs:
             for parte in quebra_longos(seg):
@@ -295,7 +303,7 @@ def main():
     assets = {"slug": slug, "titulo": rec.get("titulo", slug), "dur": dur, "bpm": bpm, "musica": musica, "palco": rec.get("palco", "terreiro"),
               "personagem": pers0, "cores": cores, "cenas": cenas, "caps": caps, "voAt": vo_at,
               "vo": [b64(v["arquivo"], "audio/mpeg") for v in voz], "personagens": pers, "abertura": ab_asset,
-              "figuras": {k: {"src": b64(v, "image/webp" if v.endswith(".webp") else "image/png"), "luz": eh_luz(v)} for k, v in FIGS.items()}}
+              "figuras": {k: {"src": b64(v, "image/webp" if v.endswith(".webp") else "image/png"), "luz": eh_luz(v)} for k, v in FIGS.items()}, "cenarios": {k: b64(v, "image/webp") for k, v in CENARIOS.items()}}
     codigo = "\n".join(open(os.path.join(RAIZ, "engine", f + ".js"), encoding="utf-8").read() for f in ORDEM_JS)
     html = open(os.path.join(RAIZ, "engine", "pagina.html"), encoding="utf-8").read()
     titulo = rec.get("titulo", slug).replace("<", "")

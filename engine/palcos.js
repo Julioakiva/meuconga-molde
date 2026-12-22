@@ -52,3 +52,15 @@ function acabamento(t){
   const vg=g.createRadialGradient(540,900,380,540,960,1250);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.55)');g.fillStyle=vg;g.fillRect(0,0,W,H);
   g.save();g.globalCompositeOperation='overlay';g.globalAlpha=.09;g.drawImage(SP.grain[Math.floor(t*FPS/2)%4],0,0,W,H);g.restore();
 }
+
+/* ---- cenário de fundo por cena (imagem cheia, com leve aproximação e sombra embaixo para a legenda) ---- */
+const CENIMG={};
+async function loadCenarios(){for(const [n,src] of Object.entries(AS.cenarios||{})){CENIMG[n]=await loadImg(src)}}
+function desenhaCenarioFundo(t,s){
+  const im=CENIMG[s.cenario];if(!im)return;
+  const z=1+.05*E.sine(prog(t,s.t0,s.t1));
+  const sc=Math.max(W/im.width,H/im.height)*z, w=im.width*sc, h=im.height*sc;
+  g.save();g.globalAlpha=E.out(prog(t,s.t0,s.t0+.5));g.drawImage(im,(W-w)/2,(H-h)/2,w,h);g.restore();
+  const gr=g.createLinearGradient(0,H*.62,0,H);gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(1,'rgba(0,0,0,.55)');
+  g.fillStyle=gr;g.fillRect(0,H*.62,W,H*.38);
+}
