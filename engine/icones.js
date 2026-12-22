@@ -69,11 +69,11 @@ function drawFundoFigura(t,s){ // imagem grande atrás do personagem (ex.: o cí
 }
 function drawFiguras(t,s){ // "figuras" da cena: objetos que aparecem na palavra falada
   const F=s.figuras;if(!F||!F.length)return;const n=F.length;
-  const lay={palavra:[1095,300],lista:[1155,210],icones:[1110,260],entidade:[1150,260],gancho:[1150,260]}[s.tipo]||[1110,280];
+  const lay={palavra:[1080,440],lista:[1080,380],icones:[1080,380],entidade:[1080,380],gancho:[1080,380]}[s.tipo]||[1080,440];
   const xs=n===1?[540]:n===2?[330,750]:[215,540,865];
   F.forEach((f,i)=>{const t0=tOr(f.t,s.t0+.3+i*.6);const p=prog(t,t0,t0+.45);if(p<=0)return;
-    const out=prog(t,s.t1-.25,s.t1),x=f.x!=null?f.x:xs[i],y=(f.y!=null?f.y:lay[0])+Math.sin(t*1.6+i*2)*6,size=f.tam||lay[1];
-    g.save();g.translate(x,y);g.globalAlpha=clamp(p*2)*(1-out);const si=E.pop(p);g.scale(si,si);const r=desenhaFigura(f.imagem,size,t);g.restore();
+    const out=prog(t,s.t1-.25,s.t1),x=f.x!=null?f.x:xs[i],y=(f.y!=null?f.y:lay[0])+Math.sin(t*1.6+i*2)*10,size=f.tam||(n===1?lay[1]:n===2?380:340);
+    g.save();g.translate(x,y);g.rotate(Math.sin(t*.9+i*1.3)*.02);g.globalAlpha=clamp(p*2)*(1-out);const si=E.pop(p),br=1+.012*Math.sin(t*2.2+i*1.7);g.scale(si*br,si*br);const r=desenhaFigura(f.imagem,size,t);g.restore();
     if(r&&p>.5&&out<.5)claim('fig'+i,'keep',x-r.w/2,y-r.h/2,r.w,r.h);
     onda(t,t0,x,y,40,220,COL.luz2,.6,6);
   });

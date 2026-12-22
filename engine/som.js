@@ -89,6 +89,13 @@ function buildAudio(ac,out,T0,vo,mode){
     const dr=ac.createGain();const lp=ac.createBiquadFilter();lp.type='lowpass';lp.Q.value=2;lp.frequency.value=260;lp.connect(dr);dr.connect(music);send(dr,.25);
     [[55,'sawtooth'],[55.35,'sawtooth'],[82.4,'sawtooth'],[110,'triangle']].forEach(([f,ty])=>{const o=ac.createOscillator();o.type=ty;o.frequency.value=f;o.connect(lp);o.start(A(0));o.stop(A(DUR))});
     dr.gain.setValueAtTime(0.0001,A(0));dr.gain.linearRampToValueAtTime(.06,A(1.5));dr.gain.setValueAtTime(.06,A(Math.max(1.6,tFinal-1)));dr.gain.linearRampToValueAtTime(.07,A(tFinal));dr.gain.linearRampToValueAtTime(.05,A(DUR-.8));dr.gain.linearRampToValueAtTime(0.0001,A(DUR));
+  } else if(estilo==='suspense'){
+    // trilha de suspense: grave contínuo, pulsos lentos e um toque agudo no começo (sintetizada, sem direitos)
+    const dr=ac.createGain();const lp=ac.createBiquadFilter();lp.type='lowpass';lp.Q.value=3;lp.frequency.value=300;lp.connect(dr);dr.connect(music);send(dr,.3);
+    [[55,'sawtooth'],[55.5,'sawtooth'],[41.2,'triangle'],[82.6,'sawtooth']].forEach(([f,ty])=>{const o=ac.createOscillator();o.type=ty;o.frequency.value=f;o.connect(lp);o.start(A(0));o.stop(A(DUR))});
+    dr.gain.setValueAtTime(0.0001,A(0));dr.gain.linearRampToValueAtTime(.05,A(2));dr.gain.linearRampToValueAtTime(.075,A(DUR*.5));dr.gain.linearRampToValueAtTime(.05,A(DUR-1.5));dr.gain.linearRampToValueAtTime(0.0001,A(DUR));
+    for(let tt=3;tt<DUR-2;tt+=4.5){tone(A(tt),'sine',62,38,.5,.09,.9,music)}
+    tone(A(.3),'sine',330,165,.9,.08,1.6,music,.3);
   } else if(estilo==='samba'){
     const B={surdo:pan(0),caixa:pan(.18),tamb:pan(-.32),pand:pan(.28),ago:pan(-.5),choc:pan(.45),cav:pan(-.2),baixo:pan(0)};
     send(B.caixa,.12);send(B.tamb,.15);send(B.cav,.2);send(B.ago,.2);
