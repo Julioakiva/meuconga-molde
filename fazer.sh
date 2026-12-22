@@ -10,15 +10,16 @@ R="$1"; MODO="$2"
 [ -f "$R" ] || { echo "Uso: ./fazer.sh receitas/<nome>.json [--previa]"; exit 1; }
 N=$(basename "$R" .json); T=trabalho/$N; O=entregas/$N; mkdir -p "$T" "$O"
 INI=$(date +%s)
-mixa() { # se a receita tem "trilha_arquivo", o mp3 vai por baixo da narração e termina junto com o vídeo
+mixa() { # se a receita tem "trilha_arquivo", o mp3 vai por baixo da narração; o último som dele termina junto com o vídeo
   AUD="$T/som.wav"
   TRI=$(python3 -c "import json,sys; print(json.load(open(sys.argv[1], encoding='utf-8')).get('trilha_arquivo',''))" "$R")
   [ -z "$TRI" ] && return 0
   DV=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$T/video.mp4")
   DT=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$TRI")
-  AT=$(python3 -c "import sys; print(max(0, round((float(sys.argv[1]) - float(sys.argv[2])) * 1000)))" "$DV" "$DT")
-  ffmpeg -v error -y -i "$T/som.wav" -i "$TRI" -filter_complex "[1:a]aformat=sample_rates=48000:channel_layouts=stereo,volume=eval=frame:volume='0.5*if(lt(t,1.5),t/1.5,1)*if(gte(t,$DT-9),1+1.2*(t-($DT-9))/9,1)',adelay=$AT|$AT[m];[0:a]asplit=2[v1][v2];[m][v2]sidechaincompress=threshold=0.03:ratio=6:attack=15:release=400[mc];[v1][mc]amix=inputs=2:weights='1 1':normalize=0:duration=longest[mix]" -map "[mix]" -c:a pcm_s16le "$T/mix.wav"
-  AUD="$T/mix.wav"; echo "   trilha: $TRI entra em ${AT} ms e termina junto com o vídeo"
+  TEND=$(ffmpeg -nostats -hide_banner -i "$TRI" -af silencedetect=noise=-35dB:d=0.25 -f null - 2>&1 | python3 -c "import sys,re; s=sys.stdin.read(); st=re.findall(r'silence_start: ([0-9.]+)',s); en=re.findall(r'silence_end: ([0-9.]+)',s); dt=float(sys.argv[1]); t=float(st[-1]) if st and len(st)==len(en) and abs(float(en[-1])-dt)<0.05 else dt; print(round(t,3))" "$DT")
+  AT=$(python3 -c "import sys; print(max(0, round((float(sys.argv[1]) - float(sys.argv[2])) * 1000)))" "$DV" "$TEND")
+  ffmpeg -v error -y -i "$T/som.wav" -i "$TRI" -filter_complex "[1:a]atrim=end=$TEND,aformat=sample_rates=48000:channel_layouts=stereo,volume=eval=frame:volume='0.6*if(lt(t,1.5),t/1.5,1)*if(gte(t,$TEND-9),1+1.2*(t-($TEND-9))/9,1)',adelay=$AT|$AT[m];[0:a]asplit=2[v1][v2];[m][v2]sidechaincompress=threshold=0.05:ratio=3:attack=15:release=400[mc];[v1][mc]amix=inputs=2:weights='1 1':normalize=0:duration=longest[mix]" -map "[mix]" -c:a pcm_f32le "$T/mix.wav"
+  AUD="$T/mix.wav"; echo "   trilha: $TRI, último som em ${TEND} s, entra em ${AT} ms"
 }
 if [ "$MODO" = "--capa" ]; then
   grep -q '"capa"' "$R" || { echo "A receita não tem o campo \"capa\" (veja o LEIA-ME)."; exit 1; }
