@@ -29,6 +29,17 @@ Com o campo `capa` na receita, a capa com título chamativo sai junto com o víd
 ```
 Use de 2 a 4 linhas curtas. Marcações: `#vermelho#`, `~riscado~`, `_faixa verde_`, `*dourado*`. Opcionais: `selo` (padrão `UMBANDA`), `personagem`, `altura` e `x` da figura.
 
+A capa tem quatro estilos. Escolha com `"estilo"` dentro de `capa` e varie de um vídeo para o outro, para o perfil não ficar todo igual:
+
+- `padrao`: título no alto, faixa verde e personagem no meio
+- `sombra`: cena de cinema; a pessoa está parada no cenário e a sombra dela é a da entidade
+- `colagem`: retrato de jornal, com a boca da entidade colada por cima (precisa do campo `rosto` no `info.json` dos personagens)
+- `cordel`: folheto de cordel, com a entidade em xilogravura
+
+Em `sombra` e `colagem`, `"pessoa"` escolhe o personagem humano (padrão: `rapaz`); em `sombra`, `"cenario"` escolhe o fundo (padrão: `salao`). Personagens muito escuros, como o Exu, ainda não ficam bons em `sombra` e `cordel`.
+
+Para testar um estilo sem mexer na receita: `node tools/capa.js receitas/<nome>.json teste.jpg cordel`
+
 Para gerar só a capa (2 segundos, sem narração):
 ```
 ./fazer.sh receitas/<nome>.json --capa

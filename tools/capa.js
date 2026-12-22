@@ -1,5 +1,5 @@
 // Capa com título chamativo (1080x1920), a partir do campo "capa" da receita.
-// Uso: node tools/capa.js receitas/<nome>.json saida.jpg
+// Uso: node tools/capa.js receitas/<nome>.json saida.jpg [estilo]
 // Sem o campo "capa" na receita, não faz nada (fica a capa tirada de um quadro do vídeo).
 //
 // Na receita:
@@ -8,15 +8,18 @@
 //     "rodape": "Entenda em *30 segundos*",                 // opcional
 //     "selo": "UMBANDA",                                    // opcional (padrão UMBANDA)
 //     "personagem": "exu", "altura": 1180, "x": 540         // opcionais
+//     "estilo": "sombra"                                    // opcional: padrao, sombra, colagem ou cordel (tools/capa-estilos.js)
 //   }
 // Marcações: #vermelho#  ~riscado~  _faixa verde_  *dourado*
 const {chromium}=require('playwright');const fs=require('fs');const path=require('path');
 const RAIZ=path.resolve(__dirname,'..');
-const [,,arqReceita,saida]=process.argv;
+const [,,arqReceita,saida,estiloArg]=process.argv;
 if(!arqReceita||!saida){console.log('Uso: node tools/capa.js receitas/<nome>.json saida.jpg');process.exit(1)}
 const R=JSON.parse(fs.readFileSync(arqReceita,'utf8'));const C=R.capa;
 if(!C){process.exit(0)}
 if(!Array.isArray(C.linhas)||!C.linhas.length){console.log('ERRO: "capa" precisa de "linhas" (lista de frases curtas).');process.exit(1)}
+const estilo=estiloArg||C.estilo||'padrao',ESTILOS=require('./capa-estilos');
+if(estilo!=='padrao'&&!ESTILOS[estilo]){console.log(`ERRO: estilo de capa "${estilo}" não existe (use: padrao, ${Object.keys(ESTILOS).join(', ')}).`);process.exit(1)}
 const pid=C.personagem||R.personagem;const pdir=path.join(RAIZ,'personagens',pid||'');
 if(!pid||!fs.existsSync(path.join(pdir,'imagem.webp'))){console.log(`ERRO: personagem "${pid}" não encontrado em personagens/.`);process.exit(1)}
 const info=JSON.parse(fs.readFileSync(path.join(pdir,'info.json'),'utf8'));
@@ -68,6 +71,9 @@ body{width:1080px;height:1920px;overflow:hidden;background:${P.fundo0};font-fami
 ${C.rodape?`<div class="rodape">${marca(C.rodape)}</div>`:''}
 </body></html>`;
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1920}});
+if(estilo!=='padrao'){let pg;try{pg=ESTILOS[estilo]({C,R})}catch(e){console.log('ERRO: '+e.message);process.exit(1)}
+  await p.setContent(pg);await p.waitForFunction(()=>window.PRONTO===true,null,{timeout:60000});const er=await p.evaluate(()=>window.ERRO);if(er){console.log('ERRO na capa: '+er);process.exit(1)}
+  await p.waitForTimeout(150);await p.screenshot({path:saida,type:'jpeg',quality:93});await b.close();console.log(`   capa (${estilo}): ${saida}`);return}
 await p.setContent(html);await p.evaluate(()=>document.fonts.ready);
 // cada linha no maior tamanho que cabe na largura (no máximo 140 px; a faixa verde até 112 px e 900 px de largura)
 const fim=await p.evaluate(()=>{document.querySelectorAll('.ln').forEach(el=>{const fx=!!el.querySelector('.faixa'),max=fx?112:140,lw=fx?900:980;el.style.fontSize=max+'px';
