@@ -306,7 +306,7 @@ def main():
     cores.update(rec.get("cores", {}))
 
     fontes = "".join(f"@font-face{{font-family:Sora;font-weight:{w};src:url({b64(os.path.join(RAIZ,'fontes',f'sora-latin-{w}-normal.woff2'),'font/woff2')}) format('woff2')}}\n" for w in (400, 600, 700, 800))
-    assets = {"slug": slug, "titulo": rec.get("titulo", slug), "dur": dur, "bpm": bpm, "musica": musica, "musica_audio": rec.get("musica_audio", musica), "palco": rec.get("palco", "terreiro"),
+    assets = {"slug": slug, "titulo": rec.get("titulo", slug), "dur": dur, "bpm": bpm, "musica": musica, "musica_audio": rec.get("musica_audio", musica), "trilha_ini": (round(dur - float(rec["trilha_fim"]), 3) if rec.get("trilha_fim") else None), "palco": rec.get("palco", "terreiro"),
               "personagem": pers0, "cores": cores, "cenas": cenas, "caps": caps, "voAt": vo_at,
               "vo": [b64(v["arquivo"], "audio/mpeg") for v in voz], "personagens": pers, "abertura": ab_asset,
               "figuras": {k: {"src": b64(v, "image/webp" if v.endswith(".webp") else "image/png"), "luz": eh_luz(v)} for k, v in FIGS.items()}, "cenarios": {k: b64(v, "image/webp") for k, v in CENARIOS.items()}}
