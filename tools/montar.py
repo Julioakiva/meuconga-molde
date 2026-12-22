@@ -263,6 +263,12 @@ def main():
             for x in cr["figuras"][:3]:
                 x = item(x, "imagem"); usa_fig(x["imagem"]); x["t"] = acha(x.get("quando", x["imagem"])); fs.append(x)
             s["figuras"] = fs
+        if cr.get("sfx"):
+            sf = []
+            for x in cr["sfx"]:
+                tq = acha(x["quando"]) if x.get("quando") else None
+                sf.append({"tipo": x["tipo"], "t": tq if tq is not None else s["t0"] + .2})
+            s["sfx"] = sf
         s["batidas"] = [b for b in bat if b is not None]
         cenas.append(s); vo_at.append(round(va, 3)); t = t1
     if ab:  # a cena de abertura entra na frente de todas

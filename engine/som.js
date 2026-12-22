@@ -39,6 +39,10 @@ function buildAudio(ac,out,T0,vo,mode){
   function riscoS(t,d,v){const s=ac.createBufferSource();s.buffer=noise;const fl=ac.createBiquadFilter();fl.type='bandpass';fl.Q.value=2.5;fl.frequency.setValueAtTime(1800,t);fl.frequency.linearRampToValueAtTime(3200,t+d);
     const gn=ac.createGain();gn.gain.setValueAtTime(0.0001,t);gn.gain.exponentialRampToValueAtTime(v,t+.02);gn.gain.setValueAtTime(v,t+d*.7);gn.gain.exponentialRampToValueAtTime(0.0001,t+d);s.connect(fl);fl.connect(gn);gn.connect(sfx);s.start(t,rnd());s.stop(t+d+.05)}
   function thud(t,v){tone(t,'sine',95,38,.18,v,.5,sfx,.1);nz(t,'lowpass',400,.7,v*.5,.12,sfx)}
+  function porta(t,v){const d=.9;const s=ac.createBufferSource();s.buffer=noise;const fl=ac.createBiquadFilter();fl.type='bandpass';fl.Q.value=6;fl.frequency.setValueAtTime(380,t);fl.frequency.exponentialRampToValueAtTime(1150,t+d);const gn=ac.createGain();gn.gain.setValueAtTime(0.0001,t);gn.gain.exponentialRampToValueAtTime(v,t+.15);gn.gain.exponentialRampToValueAtTime(0.0001,t+d);s.connect(fl);fl.connect(gn);gn.connect(sfx);s.start(t,rnd());s.stop(t+d+.05);thud(t+d,v*.8)}
+  function passos(t,v){thud(t,v*.7);thud(t+.42,v*.7)}
+  function murmurio(t,v){for(let i=0;i<6;i++){nz(t+i*.18+rnd()*.05,'bandpass',600+rnd()*500,1.2,v*.35,.22,sfx)}}
+  function vento(t,v){whoosh(t,1.6,v,200,1800)}
   const sub=(t,v,d=1.6)=>tone(t,'sine',62,36,d*.8,v,d,sfx);
   const crash=(t,v,d=1.8)=>nz(t,'highpass',3500,.5,v,d,sfx,.5);
   const tic=(t,v)=>{tone(t,'sine',1500,1300,.01,v,.04,sfx);nz(t,'bandpass',3500,1.5,v*.6,.02,sfx)};
@@ -137,6 +141,7 @@ function buildAudio(ac,out,T0,vo,mode){
     if(s.tipo==='lista')(s.itens||[]).forEach((it,i)=>ev(it.t,t=>{tic(A(t),.12);bell(A(t+.04),NOTES[i%6],.05);whoosh(A(t-.2),.3,.08,300,2500)}));
     if(s.tipo==='lados'){[s.esq,s.dir].forEach((d,i)=>d&&ev(d.t,t=>{whoosh(A(t-.25),.35,.12,300,2500);bell(A(t),i?1318.5:659.3,.06)}));if(s.esq&&s.esq.riscar)ev(s.esq.t_risco,t=>riscoS(A(t),.3,.2))}
     if(s.tipo==='final'){(s.saudacao||[]).forEach((w,i)=>ev(w.t,t=>bell(A(t),i?1568:1046.5,.05)));ev(s.voFim+.05,t=>hit(t,.9,1));ev(s.t_chamada,t=>{bell(A(t),1318.5,.06);bell(A(t+.18),1760,.05)})}
+    (s.sfx||[]).forEach(e=>ev(e.t,t=>{if(e.tipo==='porta')porta(A(t),.14);else if(e.tipo==='passos')passos(A(t),.12);else if(e.tipo==='murmurio')murmurio(A(t),.12);else if(e.tipo==='vento')vento(A(t),.12)}));
   });
   // brilho nas palavras destacadas da legenda (só onde não há outro efeito perto)
   let ni=0;CAPS.forEach(c=>c.words.forEach(w=>{if(w.hl&&!evs.some(e=>Math.abs(e-w.t)<.25)){bell(A(w.t),NOTES[ni++%NOTES.length],.035)}}));

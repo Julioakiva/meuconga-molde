@@ -1,0 +1,261 @@
+{
+  "titulo": "A voz que ninguém queria ouvir: a origem da Umbanda, segundo a tradição",
+  "personagem": "caboclo",
+  "palco": "terreiro",
+  "musica": "atabaque",
+  "voz": {
+    "velocidade": "-6%",
+    "tom": "-8Hz",
+    "nome": "pt-BR-AntonioNeural"
+  },
+  "capa": {
+    "linhas": [
+      "A VOZ QUE",
+      "~NINGUÉM~",
+      "_QUERIA OUVIR_"
+    ],
+    "rodape": "A história que a *Umbanda* conta"
+  },
+  "cenas": [
+    {
+      "tipo": "palavra",
+      "cenario": "sala",
+      "fala": "Segundo a tradição, | em Niterói, | em *mil novecentos e oito*. | Uma voz *estranha* | fala pela boca | de um rapaz. | Quem era essa *voz*?",
+      "palavras": [
+        {
+          "texto": "1908",
+          "quando": "novecentos"
+        },
+        {
+          "texto": "QUEM ERA?",
+          "quando": "quem"
+        }
+      ],
+      "figuras": [
+        {
+          "imagem": "rapaz",
+          "quando": "rapaz"
+        }
+      ],
+      "sfx": [
+        {
+          "tipo": "vento"
+        }
+      ]
+    },
+    {
+      "tipo": "palavra",
+      "cenario": "quarto",
+      "fala": "Segundo a tradição, | ele tinha *dezessete anos* | e uma paralisia | que nenhum médico explicava.",
+      "palavras": [
+        {
+          "texto": "PARALISIA",
+          "quando": "paralisia"
+        }
+      ],
+      "figuras": [
+        {
+          "imagem": "rapaz_doente",
+          "quando": "dezessete"
+        }
+      ],
+      "sfx": [
+        {
+          "tipo": "porta",
+          "quando": "Segundo"
+        }
+      ]
+    },
+    {
+      "tipo": "palavra",
+      "cenario": "sala",
+      "fala": "Um amigo do pai | o levou a um *centro espírita*. | Segundo a tradição, | ele se levantou | como tomado por uma *força estranha*.",
+      "palavras": [
+        {
+          "texto": "CENTRO ESPÍRITA",
+          "quando": "centro"
+        },
+        {
+          "texto": "FORÇA ESTRANHA",
+          "quando": "estranha"
+        }
+      ],
+      "figuras": [
+        {
+          "imagem": "homem_mesa",
+          "quando": "amigo"
+        },
+        {
+          "imagem": "homem_sentado2",
+          "quando": "levantou"
+        }
+      ],
+      "sfx": [
+        {
+          "tipo": "murmurio",
+          "quando": "amigo"
+        }
+      ]
+    },
+    {
+      "tipo": "palavra",
+      "cenario": "salao",
+      "fala": "Segundo a tradição, naquele tempo, | os espíritos de *negros e de indígenas* | eram *deixados de fora*.",
+      "palavras": [
+        {
+          "texto": "DEIXADOS DE FORA",
+          "quando": "fora"
+        }
+      ],
+      "figuras": [
+        {
+          "imagem": "pv_velho",
+          "quando": "negros"
+        },
+        {
+          "imagem": "pv_velha",
+          "quando": "indígenas"
+        }
+      ],
+      "sfx": [
+        {
+          "tipo": "murmurio",
+          "quando": "Segundo"
+        }
+      ]
+    },
+    {
+      "tipo": "entidade",
+      "cenario": "salao",
+      "clipe": "falando",
+      "fala": "Dizem que, naquele dia, | a voz anunciou | uma *religião* para eles. | Era o *Caboclo* das *Sete Encruzilhadas*.",
+      "rotulos": [
+        {
+          "texto": "CABOCLO",
+          "quando": "caboclo"
+        }
+      ],
+      "sfx": [
+        {
+          "tipo": "vento",
+          "quando": "Dizem"
+        }
+      ]
+    },
+    {
+      "tipo": "palavra",
+      "cenario": "rua",
+      "fala": "No dia 16, às 20 horas, | a sessão foi na casa da família, | em *Neves*.",
+      "palavras": [
+        {
+          "texto": "NEVES",
+          "quando": "Neves"
+        }
+      ],
+      "figuras": [
+        {
+          "imagem": "homem_chapeu",
+          "quando": "dia"
+        },
+        {
+          "imagem": "mulher_xale",
+          "quando": "casa"
+        },
+        {
+          "imagem": "moca_lampiao",
+          "quando": "Neves"
+        }
+      ],
+      "sfx": [
+        {
+          "tipo": "passos",
+          "quando": "dia"
+        },
+        {
+          "tipo": "porta",
+          "quando": "casa"
+        }
+      ]
+    },
+    {
+      "tipo": "entidade",
+      "cenario": "rua",
+      "clipe": "falando",
+      "fala": "Dizem que o nome explica tudo: | *não há caminhos fechados*.",
+      "rotulos": [
+        {
+          "texto": "CAMINHOS ABERTOS",
+          "quando": "caminhos"
+        }
+      ],
+      "sfx": [
+        {
+          "tipo": "vento",
+          "quando": "Dizem"
+        }
+      ]
+    },
+    {
+      "tipo": "palavra",
+      "cenario": "sala",
+      "fala": "E não se conhece *nenhum documento* | da época que registre esse dia.",
+      "palavras": [
+        {
+          "texto": "NENHUM DOCUMENTO",
+          "quando": "documento"
+        }
+      ],
+      "figuras": [
+        {
+          "imagem": "homem_sentado",
+          "quando": "documento"
+        }
+      ]
+    },
+    {
+      "tipo": "palavra",
+      "cenario": "salao",
+      "fala": "Estudiosos contam essa história com cuidado, | e ela foi organizada | por volta de *1975* ou depois. | A história passou | de *boca em boca*.",
+      "palavras": [
+        {
+          "texto": "COM CUIDADO",
+          "quando": "cuidado"
+        },
+        {
+          "texto": "1975",
+          "quando": "1975"
+        },
+        {
+          "texto": "BOCA EM BOCA",
+          "quando": "boca"
+        }
+      ],
+      "figuras": [
+        {
+          "imagem": "mulher_branco",
+          "quando": "Estudiosos"
+        },
+        {
+          "imagem": "homem_branco",
+          "quando": "passou"
+        }
+      ],
+      "sfx": [
+        {
+          "tipo": "murmurio",
+          "quando": "Estudiosos"
+        }
+      ]
+    },
+    {
+      "tipo": "final",
+      "cenario": "sala",
+      "fala": "E quem contou essa história pra *você*?",
+      "saudacao": [
+        "E quem contou",
+        "essa história pra você?"
+      ],
+      "chamada": "Conte nos comentários: quem te contou?"
+    }
+  ]
+}
