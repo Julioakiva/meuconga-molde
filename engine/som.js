@@ -48,7 +48,7 @@ function buildAudio(ac,out,T0,vo,mode){
   const tic=(t,v)=>{tone(t,'sine',1500,1300,.01,v,.04,sfx);nz(t,'bandpass',3500,1.5,v*.6,.02,sfx)};
   const NOTES=[1046.5,1174.7,1318.5,1568,1760,2093];
   // ---- estilo da trilha ----
-  const estilo=AS.musica||'atabaque';let hit=(t,v,cr=1)=>{thud(A(t),v);if(cr)crash(A(t),.2*v*cr)};
+  const estilo=AS.musica_audio||AS.musica||'atabaque';let hit=(t,v,cr=1)=>{thud(A(t),v);if(cr)crash(A(t),.2*v*cr)};
   const fin=SC[SC.length-1],tFinal=fin.tipo==='final'?fin.t0:DUR;const iAb=SC[0].tipo==='abertura'?1:0,tMeio=SC.length>iAb+1?SC[iAb+1].t0:DUR;
   if(estilo==='atabaque'){
     const bus={rum:pan(-.35),rumpi:pan(.05),le:pan(.38),agogo:pan(.55),palma:pan(-.15),xeq:pan(.25)};send(bus.rum,.2);send(bus.rumpi,.2);send(bus.le,.15);send(bus.agogo,.2);

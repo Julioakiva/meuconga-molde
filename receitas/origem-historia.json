@@ -265,5 +265,7 @@
       "verso": "O pisa firme caboclo vem trabalhar"
     }
   ],
-  "segurar_final": 4.0
+  "segurar_final": 4.0,
+  "trilha_arquivo": "audios/pisa-firme.mp3",
+  "musica_audio": "nenhuma"
 }
