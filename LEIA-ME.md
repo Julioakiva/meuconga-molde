@@ -147,14 +147,32 @@ Colagem animada quadro a quadro, sem luz verde nem raios, e sem precisar de víd
 
 ## Visual de massinha (`"visual": "barro"`)
 
-Bonecos e cenários de massa de modelar, desenhados por código e mexidos em quadros marcados, como filme de massinha. Um plano novo a cada 3 a 4 segundos, sempre fazendo o que a frase diz. Exemplos: `receitas/virada-ultimo-minuto.json`, `receitas/ze-comanda.json` e `receitas/vela-apagou.json`.
+Cenários de massa de modelar desenhados por código, com o **elenco próprio do canal** atuando dentro deles. Um plano novo a cada 3 a 4 segundos, sempre fazendo o que a frase diz. Exemplos: `receitas/virada-ultimo-minuto.json`, `receitas/ze-comanda.json` e `receitas/vela-apagou.json`.
 
 - `"pacote"`: qual conjunto de cenas usar (`virada`, `comanda` ou `vela`). Cada pacote é um arquivo `engine/barro-<nome>.js` com cores, luz e planos próprios, para um vídeo não ficar igual ao outro.
 - `"fontes"`: a letra dos títulos, da pasta `fontes/` (`lilita-one`, `bowlby-one`, `titan-one` ou `chango`).
 - `"ate"` numa cena: segundo exato em que ela termina. A Virada usa `60` para o portão abrir na meia-noite.
 - `./fazer.sh receitas/<nome>.json --previa` monta a **folha de cenas**: uma imagem parada por plano, com o segundo e a frase falada. É ela que se aprova antes de gerar o vídeo.
 - Para ver só alguns planos: `node tools/folha.js trabalho/<nome>/index.html teste.jpg --so 3,7`.
-- Os bonecos e a massa ficam em `engine/barro.js`; os objetos (portão, cadeado, vela, terreiro, casa...) em `engine/barro-coisas.js`.
+- A massa fica em `engine/barro.js`; os objetos (portão, cadeado, vela, terreiro, casa...) em `engine/barro-coisas.js`; os personagens, na pasta `elenco/`.
+
+### Elenco do canal (`elenco/`)
+
+Personagens 3D nossos, sempre os mesmos de um vídeo para o outro: Exu, Seu Zé, o preto velho, a mãe de santo, o dirigente, a moça da Virada, a dona da vela, o rapaz da comanda, a avó e os coadjuvantes. Eles respiram, piscam, dobram joelho e cotovelo, andam de verdade e o pano balança com o corpo. O movimento é contínuo, a 30 quadros por segundo.
+
+- Ver todo mundo numa imagem: `node tools/elenco.js folha.jpg`.
+- Dentro de um plano, cada personagem recebe uma lista de ações com o segundo em que começam e quanto duram:
+
+  ```js
+  ato(p,'e4',{n:'dona',x:540,y:1424,e:.80,faz:[
+    [0,  ['recua',{cara:'medo'}]],          // começa assustada
+    [.8, ['peito1',{cara:'fechado'}],.55],  // aos 0,8 s leva a mão ao peito
+    [2.0,['aponta',{cara:'sorri'}],.4]]});
+  ```
+
+  `n` é o personagem, `x` e `y` são o ponto dos pés, `e` é o tamanho. Os nomes ficam em `elenco/src/elenco.js`; os gestos e as caras, em `elenco/src/vida.js`; os objetos de mão (chave, vela, comanda, bengala, bandeja...), em `elenco/src/coisas3d.js`.
+- Mais de um personagem na mesma lista: um pode tocar o outro (mão no ombro, aperto de mão).
+- Mexeu em `elenco/src/`? Rode `./elenco/construir.sh` e monte de novo a página do vídeo.
 
 ## Música em arquivo
 

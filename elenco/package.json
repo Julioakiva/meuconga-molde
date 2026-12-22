@@ -1,0 +1,9 @@
+{
+  "name": "elenco-meuconga",
+  "private": true,
+  "description": "Personagens 3D do canal. Só é preciso instalar para mexer em src/.",
+  "dependencies": {
+    "esbuild": "0.28.2",
+    "three": "0.188.0"
+  }
+}
