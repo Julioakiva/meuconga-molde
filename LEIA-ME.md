@@ -177,6 +177,7 @@ Música inteira, com refrão que se repete:
 
 - `python3 tools/refrao.py audios/ponto.mp3 --modelo 10,11 --repete 12,13 14,15 --grava` corrige as palavras que o passo 2 perdeu nas repetições. Sem `--grava` ele só mostra a diferença. A primeira palavra de cada refrão é a que mais erra: confira.
 - Na receita, `cenas` pode ser uma lista de arquivos e `lembrancas` traz de volta, como cartas, momentos do próprio vídeo.
+- O `@meuconga` aparece numa etiqueta em toda carta. Para mudar, coloque `"arroba"` na receita; para mover ou destacar numa carta, use `etiqueta` na cena.
 - `receitas/ponto-ze-4-conselhos.json` é a versão de 33 segundos e `receitas/ponto-ze-inteiro.json` é a música toda, com o mesmo começo.
 
 `tools/estampa.py` transforma um personagem (imagem ou vídeo) em estampa de baralho.
