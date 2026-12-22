@@ -6,6 +6,7 @@ function clipTime(s,t){ // tempo dentro do clipe: toca uma vez e para no último
   const C=CH[s.pers||PERS];if(!s.clipe||!C||!C.clips[s.clipe]||!C.clips[s.clipe].fr.length)return 0;const n=C.clips[s.clipe].fr.length/24-.05;
   const u=Math.max(0,(t-s.t0)*(s.clipe_vel||1)+(s.clipe_inicio||0));if(s.clipe_modo==='vai-e-volta'){const p=u%(2*n);return p<n?p:2*n-p}return Math.min(u,n)}
 function figura(t,s,st){ // personagem da cena com a luz padrão do palco
+  if(s.sem_personagem)return null;
   const id=st.id||s.pers||PERS;if(!id||!CH[id])return null;const bt=pulse(t,6);
   // o rosto fica livre: o teste de textos acusa qualquer texto em cima dele
   if(st.rosto!==false&&(st.a==null||st.a>.5)){const [hx]=charPt(id,st,.5,0);claim('rosto','keep',st.x+(CH[id].fig.cx-CH[id].fig.fx)*st.h/CH[id].fig.h*.35-st.h*.1,st.y-st.h*1.0,st.h*.2,st.h*.2)}

@@ -18,9 +18,23 @@
   },
   "cenas": [
     {
+      "tipo": "gancho",
+      "cenario": "sala",
+      "palavra": "UMBANDA",
+      "quando": "Umbanda",
+      "fala": "Essa é a história, *segundo a tradição*, de como a *Umbanda* nasceu.",
+      "sfx": [
+        {
+          "tipo": "vento",
+          "quando": "nasceu"
+        }
+      ]
+    },
+    {
       "tipo": "palavra",
       "cenario": "sala",
-      "fala": "Segundo a tradição, em Niterói, em *mil novecentos e oito*, | uma voz falou pela boca de um rapaz. | Quem era essa *voz*?",
+      "sem_personagem": true,
+      "fala": "Em Niterói, em *mil novecentos e oito*, uma voz falou pela boca de um rapaz. Quem era essa *voz*?",
       "palavras": [
         {
           "texto": "1908",
@@ -38,16 +52,12 @@
           "y": 1110,
           "tam": 340
         }
-      ],
-      "sfx": [
-        {
-          "tipo": "vento"
-        }
       ]
     },
     {
       "tipo": "palavra",
       "cenario": "quarto",
+      "sem_personagem": true,
       "fala": "Conta-se que ele tinha *dezessete anos*. Tinha também uma paralisia que nenhum médico explicava.",
       "palavras": [
         {
@@ -73,12 +83,9 @@
     {
       "tipo": "palavra",
       "cenario": "sala",
+      "sem_personagem": true,
       "fala": "Um amigo do pai | o levou a um *centro espírita*. | Ali, ele se levantou | como tomado por uma *força estranha*.",
       "palavras": [
-        {
-          "texto": "CENTRO ESPÍRITA",
-          "quando": "centro"
-        },
         {
           "texto": "FORÇA ESTRANHA",
           "quando": "estranha"
@@ -104,6 +111,7 @@
     {
       "tipo": "palavra",
       "cenario": "salao",
+      "sem_personagem": true,
       "fala": "Naquele tempo, | dizem, os espíritos de *negros e de indígenas* | eram *deixados de fora*.",
       "palavras": [
         {
@@ -132,7 +140,7 @@
       "tipo": "entidade",
       "cenario": "salao",
       "clipe": "falando",
-      "fala": "Naquele dia, | a voz anunciou | uma *religião* para eles. | Era o *Caboclo* das *Sete Encruzilhadas*.",
+      "fala": "Naquele dia, a voz anunciou uma *religião* para eles. | Era o *Caboclo* das *Sete Encruzilhadas*.",
       "rotulos": [
         {
           "texto": "CABOCLO",
@@ -149,6 +157,7 @@
     {
       "tipo": "palavra",
       "cenario": "rua",
+      "sem_personagem": true,
       "fala": "No dia 16, às 20 horas, | a sessão foi na casa da família, | em *Neves*.",
       "palavras": [
         {
@@ -202,6 +211,7 @@
     {
       "tipo": "palavra",
       "cenario": "sala",
+      "sem_personagem": true,
       "fala": "E não se conhece *nenhum documento* | da época que registre esse dia.",
       "palavras": [
         {
@@ -219,7 +229,8 @@
     {
       "tipo": "palavra",
       "cenario": "salao",
-      "fala": "Estudiosos contam essa história com cuidado, | e ela foi organizada por volta de *1975* ou depois. | Ela passou de boca em boca.",
+      "sem_personagem": true,
+      "fala": "Estudiosos contam essa história com cuidado, | e ela foi organizada | por volta de *1975* ou depois. | Ela passou de boca em boca.",
       "palavras": [
         {
           "texto": "1975",
@@ -246,10 +257,10 @@
     {
       "tipo": "final",
       "cenario": "sala",
-      "fala": "E quem contou essa história pra *você*?",
+      "fala": "E quem te contou a história da *Umbanda*?",
       "saudacao": [
-        "E quem contou",
-        "essa história pra você?"
+        "E quem te contou",
+        "a história da Umbanda?"
       ],
       "chamada": "Conte nos comentários: quem te contou?"
     }
