@@ -334,7 +334,7 @@ def main():
     ordem = list(ORDEM_JS)
     if rec.get("visual") == "barro":
         pac = PACOTES.get(rec.get("pacote")) or erro(f"pacote '{rec.get('pacote')}' não existe (use: {', '.join(PACOTES)})")
-        k = ordem.index("som"); ordem[k:k] = ["barro", "barro-coisas", pac]
+        k = ordem.index("som"); ordem[k:k] = ["barro", "barro-som", "barro-coisas", pac]
         if "vivo:1" in open(os.path.join(RAIZ, "engine", pac + ".js"), encoding="utf-8").read(): ordem[k:k] = ["../elenco/elenco3d"]  # pacote com o elenco 3D
     codigo = "\n".join(open(os.path.join(RAIZ, "engine", f + ".js"), encoding="utf-8").read() for f in ordem)
     html = open(os.path.join(RAIZ, "engine", "pagina.html"), encoding="utf-8").read()

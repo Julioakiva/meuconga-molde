@@ -32,9 +32,9 @@ node tools/capa.js "$R" "$O/capa.jpg"
 if node tools/layout-check.mjs "$T/index.html" --every 0.1 > "$T/textos.txt" 2>&1; then echo "   textos: ok"; else echo "   ATENÇÃO, textos encostando:"; head -12 "$T/textos.txt"; fi
 if [ "$MODO" = "--previa" ]; then echo "Prévia pronta: $O/quadros.jpg  ($(( $(date +%s)-INI ))s)"; exit 0; fi
 echo "4/5 vídeo e som (alguns minutos)"
-node tools/audio.js "$T/index.html" "$T/som.wav" & PA=$!
-node tools/render.js "$T/index.html" "$T/video.mp4" 3
-wait $PA
+node tools/audio.js "$T/index.html" "$T/som.wav"
+PROC=3; grep -q '"visual": *"barro"' "$R" && PROC=4  # os estilos antigos ocupam mais memória
+node tools/render.js "$T/index.html" "$T/video.mp4" $PROC
 mixa
 echo "5/5 juntando"
 ffmpeg -v error -y -i "$T/video.mp4" -i "$AUD" -map 0:v -map 1:a -c:v copy -af loudnorm=I=-14:TP=-1.5:LRA=11 -c:a aac -b:a 256k -ar 48000 -movflags +faststart -shortest "$O/$N.mp4"
