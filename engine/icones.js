@@ -50,11 +50,22 @@ function fumaca(t,x,y,k=1){ // fumaça subindo, calculada só pelo tempo
     g.globalAlpha=base*.3*Math.sin(Math.PI*Math.min(1,ph*1.25));g.drawImage(SP.fum,px-r,py-r,r*2,r*2)}
   g.restore();
 }
+const ANIM_FIG=/^(rapaz|homem|mulher|moca|pv_)/; // pessoas ganham respiração e balanço da cabeça, por código
+function desenhaFiguraViva(im,w,h,t,seed){ // desenha em faixas horizontais: as de cima se movem mais (cabeça)
+  const N=48,hs=h/N,sh=im.height/N;
+  const br=1+.006*Math.sin(t*2.1+seed);
+  for(let k=0;k<N;k++){
+    const top=1-(k+.5)/N;
+    const dx=(Math.sin(t*1.1+seed)*top*top*.012+Math.sin(t*.6+seed*2)*top*.006)*w;
+    const y0=Math.floor(k*sh), hh=Math.min(Math.ceil(sh)+1, im.height-y0);
+    g.drawImage(im,0,y0,im.width,hh,-w/2+dx,(-h/2+k*hs)*br,w,hs*br+1);
+  }
+}
 function desenhaFigura(nome,size,t){ // centrada na origem, cabendo num quadrado de "size"
   const im=FIG[nome];if(!im)return null;const sc=size/Math.max(im.width,im.height),w=im.width*sc,h=im.height*sc;
   if(/brasa|carvao/.test(nome)){const f=.55+.25*Math.sin(t*9)+.15*Math.sin(t*23+1);glowAt(SP.dotWarm,0,0,size*.8,f*g.globalAlpha)}
   g.save();if(im.luz){g.globalCompositeOperation='screen';glowAt(SP.dot2,0,0,size*.6,.35*g.globalAlpha)}else{glowAt(SP.dot2,0,0,size*.55,.2*g.globalAlpha)}
-  g.drawImage(im,-w/2,-h/2,w,h);g.restore();
+  if(ANIM_FIG.test(nome))desenhaFiguraViva(im,w,h,t,nome.length*1.7);else g.drawImage(im,-w/2,-h/2,w,h);g.restore();
   if(/defumador/.test(nome))fumaca(t,0,-h*.36,size/300);
   return {w,h};
 }
