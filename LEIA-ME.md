@@ -174,3 +174,12 @@ Visual `baralho`: cada parte da letra é uma carta que vira na batida.
 4. `node tools/ponto.js receitas/<nome>.json` gera o vídeo com música, a versão sem som e a capa.
 
 `tools/estampa.py` transforma um personagem (imagem ou vídeo) em estampa de baralho.
+
+## Cuidados de fundamento e de imagem
+
+Conferir toda folha de cenas com estas perguntas antes de gerar:
+
+- Capa preta com vermelho é roupa de Exu. Nunca usar em personagem ruim, falso ou ameaçador.
+- Capuz e manto lembram roupa religiosa. Para "falso amigo", usar gente comum com máscara.
+- Pessoa negra com moeda, preço, corrente ou a palavra "vendido" lembra escravidão. Não usar.
+- A pergunta final precisa de pelo menos 3 segundos na tela, e o pedido de comentário, 2.
