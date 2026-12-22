@@ -1,0 +1,10 @@
+{
+  "slug": "ponto-ze-4-conselhos",
+  "visual": "baralho",
+  "cenas": "engine/baralho-conselhos.js",
+  "personagem": "ze",
+  "musica": "audios/ponto-ze-morro.mp3",
+  "letra": "audios/ponto-ze-morro.json",
+  "de": 0,
+  "ate": 33.4667
+}

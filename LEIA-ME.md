@@ -163,3 +163,14 @@ Nos dois primeiros vídeos medidos, a maior perda de público foi em 0:01. Por i
 3. a frase mais forte primeiro, sem "essa é a história de...".
 
 Para colocar uma abertura de uns 4 s na frente de um vídeo pronto, a partir da capa no estilo `sombra`: `node tools/abertura-sombra.js receitas/<nome>.json trabalho/<pasta> "SAIU DA BOCA|DESSE RAPAZ"`. A pasta precisa ter `voz.mp3` e `voz.json` com os tempos das palavras.
+
+## Vídeo de ponto (só música, sem narração)
+
+Visual `baralho`: cada parte da letra é uma carta que vira na batida.
+
+1. Coloque o mp3 e a letra (um verso por linha) em `audios/` (essa pasta não vai para o GitHub).
+2. `python3 tools/ouvir.py audios/ponto.mp3 audios/ponto.txt --ate 33.5` acha o segundo de cada palavra e as batidas.
+3. `node tools/ponto.js receitas/<nome>.json --folha 0,5,10` mostra as cenas paradas, sem gerar vídeo.
+4. `node tools/ponto.js receitas/<nome>.json` gera o vídeo com música, a versão sem som e a capa.
+
+`tools/estampa.py` transforma um personagem (imagem ou vídeo) em estampa de baralho.
