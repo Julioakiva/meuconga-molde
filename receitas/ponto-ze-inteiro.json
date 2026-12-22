@@ -1,0 +1,19 @@
+{
+ "slug": "ponto-ze-inteiro",
+ "visual": "baralho",
+ "cenas": [
+  "engine/baralho-conselhos.js",
+  "engine/baralho-despedida.js"
+ ],
+ "personagem": "ze",
+ "musica": "audios/ponto-ze-morro.mp3",
+ "letra": "audios/ponto-ze-inteiro.json",
+ "de": 0,
+ "ate": 80.2667,
+ "lembrancas": [
+  6.8,
+  8.9,
+  18.6,
+  28.2
+ ]
+}
