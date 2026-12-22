@@ -153,3 +153,13 @@ Coloque o mp3 em `audios/` (essa pasta não vai para o GitHub) e aponte na recei
 - `"trilha_fim": 55.2`: o segundo 55.2 da música cai no último quadro.
 
 A música abaixa sozinha quando a voz fala. `"trilha_ganho"` muda o volume (padrão 0.6).
+
+## A regra do primeiro segundo
+
+Nos dois primeiros vídeos medidos, a maior perda de público foi em 0:01. Por isso, todo vídeo abre com:
+
+1. o primeiro quadro claro e com o título escrito (o TikTok pode usar esse quadro como capa);
+2. alguma coisa se mexendo antes de 0,5 s;
+3. a frase mais forte primeiro, sem "essa é a história de...".
+
+Para colocar uma abertura de uns 4 s na frente de um vídeo pronto, a partir da capa no estilo `sombra`: `node tools/abertura-sombra.js receitas/<nome>.json trabalho/<pasta> "SAIU DA BOCA|DESSE RAPAZ"`. A pasta precisa ter `voz.mp3` e `voz.json` com os tempos das palavras.

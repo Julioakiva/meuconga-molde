@@ -153,3 +153,5 @@ module.exports={
     `<div class="t">${L.map((l,i)=>{const [w,m]=T[Math.min(i,2)];return `<div><span class="cabe" data-l="${w}" data-m="${m}"${i?folga(l):''}>${l}</span></div>`}).join('')}</div><div class="r"><span>${limpa(C.rodape||'')}</span><span>@meuconga</span></div>`,
     pagCordel,{entidade:E.src})},
 };
+// peças usadas também pela abertura (fora da lista de estilos)
+for(const [k,v] of Object.entries({util,fonte,webp,personagem,limpa,folga,esc}))Object.defineProperty(module.exports,'_'+k,{value:v}); // 'util'
