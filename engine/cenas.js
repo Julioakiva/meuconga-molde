@@ -187,6 +187,7 @@ function sceneAt(t){let i=0;while(i<SC.length-1&&t>=SC[i+1].t0)i++;return i}
 function shake(t,s){let dx=0,dy=0;(s.batidas||[]).forEach(b=>{const p=t-b;if(p>=0&&p<.4){const k=Math.exp(-p*12)*16;dx+=noise1(t*40+b)*k;dy+=noise1(t*37+b*3)*k}});return [dx,dy]}
 function render(t){
   if(AS.visual==='papel'){PAPEL.render(t);return}
+  if(AS.visual==='barro'){BARRO.render(t);return}
   LAYOUT=[];g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';g.filter='none';
   const i=sceneAt(t),s=SC[i],C=CENAS[s.tipo]||CENAS.palavra;
   const pin=1-E.out(prog(t,s.t0,s.t0+.45)),pout=i<SC.length-1?E.in(prog(t,s.t1-.22,s.t1)):0;

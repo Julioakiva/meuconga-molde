@@ -1,0 +1,64 @@
+{
+  "titulo": "Seu Zé abriu uma comanda no seu nome",
+  "visual": "barro",
+  "pacote": "comanda",
+  "fontes": [
+    "bowlby-one"
+  ],
+  "musica": "samba",
+  "segurar_final": 3.5,
+  "cenas": [
+    {
+      "tipo": "barro",
+      "fala": "*Seu Zé* abriu | uma *comanda* | no *seu nome.*",
+      "respiro": 0.12,
+      "legenda_fora": "tudo"
+    },
+    {
+      "tipo": "barro",
+      "fala": "São *cinco sinais* | de que ele | *anda com você.* | Cada um que for seu, | ele *risca.*",
+      "respiro": 0.22
+    },
+    {
+      "tipo": "barro",
+      "fala": "*Um.* | Você trata o *garçom* | e o *doutor* | do *mesmo jeito.*",
+      "respiro": 0.32
+    },
+    {
+      "tipo": "barro",
+      "fala": "*Dois.* | O bolso pode tá *vazio,* | mas a roupa | tá *passada.*",
+      "respiro": 0.32
+    },
+    {
+      "tipo": "barro",
+      "fala": "*Três.* | Todo mundo *desabafa* | com você. | E quase *ninguém* pergunta | como *você* tá.",
+      "respiro": 0.42
+    },
+    {
+      "tipo": "barro",
+      "fala": "*Quatro.* | Você já tirou | de onde *não tinha* | pra *ajudar* alguém.",
+      "respiro": 0.32
+    },
+    {
+      "tipo": "barro",
+      "fala": "*Cinco.* | Um dia você | *mudou de caminho* | sem saber por quê. | E depois descobriu | do que *escapou.*",
+      "respiro": 0.62
+    },
+    {
+      "tipo": "barro",
+      "fala": "Sinal não é *certeza.* | Quem confirma | é o *terreiro.*",
+      "respiro": 0.22
+    },
+    {
+      "tipo": "barro",
+      "fala": "E andar com Seu Zé | não é *largar de Deus.* | Na Umbanda, | *Deus é um só,* | e Seu Zé | vem pra *ajudar.*",
+      "respiro": 0.32
+    },
+    {
+      "tipo": "barro",
+      "fala": "Agora fecha a conta: | *quantos riscos* | deu na *sua* comanda?",
+      "respiro": 3.32,
+      "legenda_fora": "tudo"
+    }
+  ]
+}

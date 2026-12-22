@@ -1,0 +1,73 @@
+{
+  "titulo": "O último minuto de 2026",
+  "visual": "barro",
+  "pacote": "virada",
+  "fontes": [
+    "lilita-one"
+  ],
+  "musica": "atabaque",
+  "segurar_final": 3.5,
+  "cenas": [
+    {
+      "tipo": "barro",
+      "fala": "Falta *um minuto* | pra *2027.* | E o portão | ainda tá *trancado.*",
+      "respiro": 0.32
+    },
+    {
+      "tipo": "barro",
+      "fala": "Quem guarda essa passagem | é *Exu.* | Em muitos terreiros, | a casa dele fica | logo na *entrada.*",
+      "respiro": 0.22
+    },
+    {
+      "tipo": "barro",
+      "fala": "Você não precisa | de *vela,* | nem de *oferenda,* | nem de estar em *casa.* | Isso aqui é | só *respeito.* | Faz comigo.",
+      "respiro": 0.32
+    },
+    {
+      "tipo": "barro",
+      "fala": "*Primeiro* cadeado. | Pensa no que | mais *pesou* | esse ano. | E diz: | você não passa | desse portão.",
+      "respiro": 2.42,
+      "legenda_fora": [
+        6,
+        7
+      ]
+    },
+    {
+      "tipo": "barro",
+      "fala": "*Segundo* cadeado. | Fala o *nome* | de quem segurou | a sua mão. | E *agradece.*",
+      "respiro": 2.42,
+      "legenda_fora": [
+        5
+      ]
+    },
+    {
+      "tipo": "barro",
+      "fala": "O *último* | é com ele. | Repete: | Exu, com a sua licença, | eu quero passar.",
+      "respiro": 1.82,
+      "legenda_fora": [
+        4,
+        5
+      ]
+    },
+    {
+      "tipo": "barro",
+      "fala": "Agora *respira.*",
+      "respiro": 0.1,
+      "ate": 60.0
+    },
+    {
+      "tipo": "barro",
+      "fala": "*Laroiê, Exu!* | O portão *abriu.*",
+      "respiro": 0.32,
+      "legenda_fora": [
+        1
+      ]
+    },
+    {
+      "tipo": "barro",
+      "fala": "O que você vai *buscar* | do outro lado?",
+      "respiro": 3.32,
+      "legenda_fora": "tudo"
+    }
+  ]
+}

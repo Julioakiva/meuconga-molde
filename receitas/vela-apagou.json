@@ -1,0 +1,71 @@
+{
+  "titulo": "Sua vela apagou sozinha?",
+  "visual": "barro",
+  "pacote": "vela",
+  "fontes": [
+    "titan-one"
+  ],
+  "musica": "nenhuma",
+  "segurar_final": 3.5,
+  "cenas": [
+    {
+      "tipo": "barro",
+      "fala": "A vela *apagou.* | E *ninguém* soprou.",
+      "respiro": 0.32
+    },
+    {
+      "tipo": "barro",
+      "fala": "Antes de ter *medo,* | confere *três coisas.*",
+      "respiro": 0.22
+    },
+    {
+      "tipo": "barro",
+      "fala": "O *vento.* | *Janela* aberta, | *ventilador,* | *gente* passando.",
+      "respiro": 0.22
+    },
+    {
+      "tipo": "barro",
+      "fala": "O *pavio.* | Se ficou *curto,* | ele se *afoga* | na própria cera.",
+      "respiro": 0.22
+    },
+    {
+      "tipo": "barro",
+      "fala": "E *você.* | Acendeu com *pressa,* | com a cabeça | em *outro lugar?*",
+      "respiro": 0.32
+    },
+    {
+      "tipo": "barro",
+      "fala": "Não foi nada disso? | Aí *cada casa* | lê de um jeito.",
+      "respiro": 0.12
+    },
+    {
+      "tipo": "barro",
+      "fala": "Tem quem diga | que o ambiente | tá *pesado.* | E tem quem diga: | o *guia* ajuda | na parte mais *difícil,* | e o resto | é com *você.*",
+      "respiro": 0.32
+    },
+    {
+      "tipo": "barro",
+      "fala": "Então faz o *simples:* | *acende* de novo, | *longe* do vento, | e repete o seu pedido | *sem pressa.*",
+      "respiro": 0.22
+    },
+    {
+      "tipo": "barro",
+      "fala": "Se continuar apagando, | pergunta | no seu *terreiro.* | E *nunca* dorme | com vela *acesa.*",
+      "respiro": 0.42
+    },
+    {
+      "tipo": "barro",
+      "fala": "A chama *apagou.* | O seu *pedido,* não.",
+      "respiro": 0.72
+    },
+    {
+      "tipo": "barro",
+      "fala": "Agora me conta: | você acende vela | *dentro* ou *fora* de casa?",
+      "respiro": 3.32,
+      "legenda_fora": [
+        2,
+        3
+      ]
+    }
+  ]
+}

@@ -145,6 +145,17 @@ Colagem animada quadro a quadro, sem luz verde nem raios, e sem precisar de víd
 - `"imagens"`: figuras usadas, da pasta `recortes/` (fundo transparente).
 - Cenas novas entram em `engine/papel-cenas.js`, usando as peças de `engine/papel.js` (papel, foto, letras, tira, mão, atabaque, celular, vela, casa...).
 
+## Visual de massinha (`"visual": "barro"`)
+
+Bonecos e cenários de massa de modelar, desenhados por código e mexidos em quadros marcados, como filme de massinha. Um plano novo a cada 3 a 4 segundos, sempre fazendo o que a frase diz. Exemplos: `receitas/virada-ultimo-minuto.json`, `receitas/ze-comanda.json` e `receitas/vela-apagou.json`.
+
+- `"pacote"`: qual conjunto de cenas usar (`virada`, `comanda` ou `vela`). Cada pacote é um arquivo `engine/barro-<nome>.js` com cores, luz e planos próprios, para um vídeo não ficar igual ao outro.
+- `"fontes"`: a letra dos títulos, da pasta `fontes/` (`lilita-one`, `bowlby-one`, `titan-one` ou `chango`).
+- `"ate"` numa cena: segundo exato em que ela termina. A Virada usa `60` para o portão abrir na meia-noite.
+- `./fazer.sh receitas/<nome>.json --previa` monta a **folha de cenas**: uma imagem parada por plano, com o segundo e a frase falada. É ela que se aprova antes de gerar o vídeo.
+- Para ver só alguns planos: `node tools/folha.js trabalho/<nome>/index.html teste.jpg --so 3,7`.
+- Os bonecos e a massa ficam em `engine/barro.js`; os objetos (portão, cadeado, vela, terreiro, casa...) em `engine/barro-coisas.js`.
+
 ## Música em arquivo
 
 Coloque o mp3 em `audios/` (essa pasta não vai para o GitHub) e aponte na receita: `"trilha_arquivo": "audios/nome.mp3"`, com um destes:
@@ -190,4 +201,6 @@ Conferir toda folha de cenas com estas perguntas antes de gerar:
 - Capuz e manto lembram roupa religiosa. Para "falso amigo", usar gente comum com máscara.
 - Mãe de santo e gente do terreiro: roupa branca composta, com o ombro coberto.
 - Pessoa negra com moeda, preço, corrente ou a palavra "vendido" lembra escravidão. Não usar.
+- Barba branca em rosto negro: desenhar em tufos, passando do queixo. Uma faixa clara em volta da boca vira caricatura racista.
+- X vermelho só no que é mesmo proibido ou perigoso (dormir com vela acesa). Nunca em cima de vela, oferenda ou guia.
 - A pergunta final precisa de pelo menos 3 segundos na tela, e o pedido de comentário, 2.

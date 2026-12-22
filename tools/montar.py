@@ -5,11 +5,12 @@ Uso: python3 tools/montar.py receitas/<nome>.json trabalho/<nome>"""
 import base64, difflib, json, math, os, re, subprocess, sys, unicodedata
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-TIPOS = ["gancho", "entidade", "palavra", "icones", "lista", "lados", "final", "papel"]
+TIPOS = ["gancho", "entidade", "palavra", "icones", "lista", "lados", "final", "papel", "barro"]
 ICONES = ['caminho','escudo','fogo','balanca','corrente','vela','coracao','chave','porta','folha','olho','estrela','casa','atabaque','raio','gira','x','check','maos']
 MARCA = {"*": "gold", "_": "lime", "~": "strike", "#": "red"}
 BPM = {"atabaque": 120, "samba": 100, "nenhuma": 120, "suspense": 80}
 ORDEM_JS = ["base", "legenda", "mundo", "personagem", "palcos", "icones", "cenas", "papel", "papel-cenas", "som", "ui"]
+PACOTES = {"virada": "barro-virada", "comanda": "barro-comanda", "vela": "barro-vela"}  # "visual": "barro" + "pacote": quais cenas usar
 FIGS = {}
 CENARIOS = {}
 def usa_cenario(nome):
@@ -157,11 +158,15 @@ def main():
         for tk, (s0, e0) in zip(toks, tempos):
             tk["t"] = round(va + s0, 3); tk["e"] = round(va + e0, 3)
         fim_voz = max(tk["e"] for tk in toks)
-        final = tipo == "final" or (tipo == "papel" and i == len(cenas_r) - 1)
+        final = tipo == "final" or (tipo in ("papel", "barro") and i == len(cenas_r) - 1)
         t1 = fim_voz + (segura_final if final else float(cr.get("respiro", .35)))  # "respiro": pausa depois da fala
         t1 = max(t1, t + 1.6)
         if not final:
             t1 = math.ceil(t1 / q - 1e-6) * q
+        if cr.get("ate"):  # segura a cena até este segundo exato do vídeo (ex.: a meia-noite no segundo 60)
+            if t1 > float(cr["ate"]) + 1e-6:
+                erro(f"cena {i+1}: a fala acaba depois do segundo {cr['ate']}")
+            t1 = float(cr["ate"])
         s = {"idx": i, "tipo": tipo, "t0": round(t, 3), "t1": round(t1, 3), "voAt": round(va, 3), "voFim": round(fim_voz, 3), "pers": cr.get("personagem", pers0)}
         for k in ("clipe", "clipe_vel", "clipe_modo", "clipe_inicio", "empurrao", "foco", "legenda_y", "fundo_personagem", "sem_personagem", "pers_pos", "verso"):
             if k in cr:
@@ -309,6 +314,10 @@ def main():
     cores.update(rec.get("cores", {}))
 
     fontes = "".join(f"@font-face{{font-family:Sora;font-weight:{w};src:url({b64(os.path.join(RAIZ,'fontes',f'sora-latin-{w}-normal.woff2'),'font/woff2')}) format('woff2')}}\n" for w in (400, 600, 700, 800))
+    if rec.get("visual") == "barro":
+        for nome in rec.get("fontes", ["lilita-one"]):
+            fam = " ".join(x.capitalize() for x in nome.split("-"))
+            fontes += f"@font-face{{font-family:'{fam}';font-weight:400;src:url({b64(os.path.join(RAIZ,'fontes',nome+'-latin-400-normal.woff2'),'font/woff2')}) format('woff2')}}\n"
     if rec.get("visual") == "papel":
         fontes += f"@font-face{{font-family:Anton;font-weight:400;src:url({b64(os.path.join(RAIZ,'fontes','anton-latin-400-normal.woff2'),'font/woff2')}) format('woff2')}}\n"
     trilha_ini = round(dur - float(rec["trilha_fim"]), 3) if rec.get("trilha_fim") else cenas[int(rec["trilha_cena"]) - 1]["t0"] if rec.get("trilha_cena") else None
@@ -318,11 +327,15 @@ def main():
         if not os.path.exists(p):
             erro(f"a imagem '{nome}' não existe em recortes/")
         imagens[nome] = b64(p, "image/webp")
-    assets = {"slug": slug, "titulo": rec.get("titulo", slug), "dur": dur, "bpm": bpm, "musica": musica, "musica_audio": rec.get("musica_audio", musica), "trilha_ini": trilha_ini, "visual": rec.get("visual"), "imagens": imagens, "palco": rec.get("palco", "terreiro"),
+    assets = {"slug": slug, "titulo": rec.get("titulo", slug), "dur": dur, "bpm": bpm, "musica": musica, "musica_audio": rec.get("musica_audio", musica), "trilha_ini": trilha_ini, "visual": rec.get("visual"), "pacote": rec.get("pacote"), "imagens": imagens, "palco": rec.get("palco", "terreiro"),
               "personagem": pers0, "cores": cores, "cenas": cenas, "caps": caps, "voAt": vo_at,
               "vo": [b64(v["arquivo"], "audio/mpeg") for v in voz], "personagens": pers, "abertura": ab_asset,
               "figuras": {k: {"src": b64(v, "image/webp" if v.endswith(".webp") else "image/png"), "luz": eh_luz(v)} for k, v in FIGS.items()}, "cenarios": {k: b64(v, "image/webp") for k, v in CENARIOS.items()}}
-    codigo = "\n".join(open(os.path.join(RAIZ, "engine", f + ".js"), encoding="utf-8").read() for f in ORDEM_JS)
+    ordem = list(ORDEM_JS)
+    if rec.get("visual") == "barro":
+        pac = PACOTES.get(rec.get("pacote")) or erro(f"pacote '{rec.get('pacote')}' não existe (use: {', '.join(PACOTES)})")
+        k = ordem.index("som"); ordem[k:k] = ["barro", "barro-coisas", pac]
+    codigo = "\n".join(open(os.path.join(RAIZ, "engine", f + ".js"), encoding="utf-8").read() for f in ordem)
     html = open(os.path.join(RAIZ, "engine", "pagina.html"), encoding="utf-8").read()
     titulo = rec.get("titulo", slug).replace("<", "")
     html = html.replace("/*__TITULO__*/", titulo).replace("/*__FONTES__*/", fontes)

@@ -25,7 +25,9 @@ if [ "$MODO" = "--som" ] && [ -f "$T/video.mp4" ]; then
   cp "$T/index.html" "$O/$N.html"; echo "PRONTO (só o som) em $(( $(date +%s)-INI ))s: $O/$N.mp4"; exit 0
 fi
 echo "3/5 conferência"
-node tools/quadros.js "$T/index.html" "$O/quadros.jpg" "$O/capa.jpg"
+if grep -q '"visual": *"barro"' "$R"; then  # uma imagem por cena, com a frase falada
+  node tools/folha.js "$T/index.html" "$O/quadros.jpg" "$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['titulo'])" "$R")" --capa "$O/capa.jpg"
+else node tools/quadros.js "$T/index.html" "$O/quadros.jpg" "$O/capa.jpg"; fi
 node tools/capa.js "$R" "$O/capa.jpg"
 if node tools/layout-check.mjs "$T/index.html" --every 0.1 > "$T/textos.txt" 2>&1; then echo "   textos: ok"; else echo "   ATENÇÃO, textos encostando:"; head -12 "$T/textos.txt"; fi
 if [ "$MODO" = "--previa" ]; then echo "Prévia pronta: $O/quadros.jpg  ($(( $(date +%s)-INI ))s)"; exit 0; fi
