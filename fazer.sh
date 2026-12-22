@@ -17,7 +17,7 @@ mixa() { # se a receita tem "trilha_arquivo", o mp3 vai por baixo da narração 
   DV=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$T/video.mp4")
   DT=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$TRI")
   AT=$(python3 -c "import sys; print(max(0, round((float(sys.argv[1]) - float(sys.argv[2])) * 1000)))" "$DV" "$DT")
-  ffmpeg -v error -y -i "$T/som.wav" -i "$TRI" -filter_complex "[1:a]aformat=sample_rates=48000:channel_layouts=stereo,volume=eval=frame:volume='0.5*if(lt(t,1.5),t/1.5,1)*if(gte(t,$DT-9),1+0.6*(t-($DT-9))/9,1)',adelay=$AT|$AT[m];[0:a]asplit=2[v1][v2];[m][v2]sidechaincompress=threshold=0.03:ratio=6:attack=15:release=400[mc];[v1][mc]amix=inputs=2:weights='1 1':normalize=0:duration=longest[mix]" -map "[mix]" -c:a pcm_s16le "$T/mix.wav"
+  ffmpeg -v error -y -i "$T/som.wav" -i "$TRI" -filter_complex "[1:a]aformat=sample_rates=48000:channel_layouts=stereo,volume=eval=frame:volume='0.5*if(lt(t,1.5),t/1.5,1)*if(gte(t,$DT-9),1+1.2*(t-($DT-9))/9,1)',adelay=$AT|$AT[m];[0:a]asplit=2[v1][v2];[m][v2]sidechaincompress=threshold=0.03:ratio=6:attack=15:release=400[mc];[v1][mc]amix=inputs=2:weights='1 1':normalize=0:duration=longest[mix]" -map "[mix]" -c:a pcm_s16le "$T/mix.wav"
   AUD="$T/mix.wav"; echo "   trilha: $TRI entra em ${AT} ms e termina junto com o vídeo"
 }
 if [ "$MODO" = "--capa" ]; then
