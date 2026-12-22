@@ -93,11 +93,11 @@ function buildAudio(ac,out,T0,vo,mode){
     // trilha de suspense: grave contínuo, pulsos lentos e um toque agudo no começo (sintetizada, sem direitos)
     const dr=ac.createGain();const lp=ac.createBiquadFilter();lp.type='lowpass';lp.Q.value=3;lp.frequency.value=300;lp.connect(dr);dr.connect(music);send(dr,.3);
     [[55,'sawtooth'],[55.5,'sawtooth'],[41.2,'triangle'],[82.6,'sawtooth']].forEach(([f,ty])=>{const o=ac.createOscillator();o.type=ty;o.frequency.value=f;o.connect(lp);o.start(A(0));o.stop(A(DUR))});
-    dr.gain.setValueAtTime(0.0001,A(0));dr.gain.linearRampToValueAtTime(.36,A(2));dr.gain.linearRampToValueAtTime(.45,A(DUR*.5));dr.gain.linearRampToValueAtTime(.36,A(DUR-1.5));dr.gain.linearRampToValueAtTime(0.0001,A(DUR));
+    dr.gain.setValueAtTime(0.0001,A(0));dr.gain.linearRampToValueAtTime(.36,A(2));dr.gain.linearRampToValueAtTime(.45,A(DUR*.5));dr.gain.linearRampToValueAtTime(.36,A(DUR-9));dr.gain.linearRampToValueAtTime(.7,A(DUR-.5));dr.gain.linearRampToValueAtTime(0.0001,A(DUR));
     const mg=ac.createGain();const mlp=ac.createBiquadFilter();mlp.type='lowpass';mlp.frequency.value=900;mlp.connect(mg);mg.connect(music);send(mg,.2);
     const mo=ac.createOscillator();mo.type='sawtooth';mo.frequency.value=220;mo.connect(mlp);mo.start(A(0));mo.stop(A(DUR));
     const lfo=ac.createOscillator();lfo.frequency.value=5.5;const lg=ac.createGain();lg.gain.value=.09;lfo.connect(lg);lg.connect(mg.gain);lfo.start(A(0));lfo.stop(A(DUR));
-    mg.gain.setValueAtTime(0.0001,A(0));mg.gain.linearRampToValueAtTime(.09,A(3));mg.gain.linearRampToValueAtTime(.09,A(DUR-2));mg.gain.linearRampToValueAtTime(0.0001,A(DUR));
+    mg.gain.setValueAtTime(0.0001,A(0));mg.gain.linearRampToValueAtTime(.09,A(3));mg.gain.linearRampToValueAtTime(.09,A(DUR-9));mg.gain.linearRampToValueAtTime(.2,A(DUR-.5));mg.gain.linearRampToValueAtTime(0.0001,A(DUR));
     for(let tt=1.5;tt<DUR-1;tt+=3){tone(A(tt),'sine',70,40,.4,.16,.7,music)}
     tone(A(.3),'sine',330,165,.9,.08,1.6,music,.3);
   } else if(estilo==='samba'){

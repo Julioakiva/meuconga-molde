@@ -163,7 +163,7 @@ def main():
         if not final:
             t1 = math.ceil(t1 / q - 1e-6) * q
         s = {"idx": i, "tipo": tipo, "t0": round(t, 3), "t1": round(t1, 3), "voAt": round(va, 3), "voFim": round(fim_voz, 3), "pers": cr.get("personagem", pers0)}
-        for k in ("clipe", "clipe_vel", "clipe_modo", "clipe_inicio", "empurrao", "foco", "legenda_y", "fundo_personagem", "sem_personagem"):
+        for k in ("clipe", "clipe_vel", "clipe_modo", "clipe_inicio", "empurrao", "foco", "legenda_y", "fundo_personagem", "sem_personagem", "pers_pos", "verso"):
             if k in cr:
                 s[k] = cr[k]
         if "cenario" in cr:

@@ -33,7 +33,6 @@
     {
       "tipo": "palavra",
       "cenario": "sala",
-      "sem_personagem": true,
       "fala": "Em Niterói, em *mil novecentos e oito*, uma voz falou pela boca de um rapaz. Quem era essa *voz*?",
       "palavras": [
         {
@@ -45,14 +44,14 @@
           "quando": "quem"
         }
       ],
-      "figuras": [
-        {
-          "imagem": "rapaz",
-          "quando": "rapaz",
-          "y": 1110,
-          "tam": 340
-        }
-      ]
+      "personagem": "rapaz",
+      "clipe": "vivo",
+      "fundo_personagem": false,
+      "pers_pos": {
+        "x": 540,
+        "y": 1277,
+        "h": 335
+      }
     },
     {
       "tipo": "palavra",
@@ -262,7 +261,9 @@
         "E quem te contou",
         "a história da Umbanda?"
       ],
-      "chamada": "Conte nos comentários: quem te contou?"
+      "chamada": "Conte nos comentários: quem te contou?",
+      "verso": "O pisa firme caboclo vem trabalhar"
     }
-  ]
+  ],
+  "segurar_final": 4.0
 }

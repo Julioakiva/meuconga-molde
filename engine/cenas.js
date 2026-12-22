@@ -5,6 +5,10 @@ const tOr=(x,d)=>x==null?d:x;
 function clipTime(s,t){ // tempo dentro do clipe: toca uma vez e para no último quadro (ou vai e volta)
   const C=CH[s.pers||PERS];if(!s.clipe||!C||!C.clips[s.clipe]||!C.clips[s.clipe].fr.length)return 0;const n=C.clips[s.clipe].fr.length/24-.05;
   const u=Math.max(0,(t-s.t0)*(s.clipe_vel||1)+(s.clipe_inicio||0));if(s.clipe_modo==='vai-e-volta'){const p=u%(2*n);return p<n?p:2*n-p}return Math.min(u,n)}
+function personagemCena(t,s){ // personagem pequeno da cena (ex.: o rapaz animado) na posição de s.pers_pos; entra com fade de .6 s
+  if(!s.pers_pos||s.sem_personagem)return;
+  figura(t,s,Object.assign({a:E.out(prog(t,s.t0,s.t0+.6))},s.pers_pos));
+}
 function figura(t,s,st){ // personagem da cena com a luz padrão do palco
   if(s.sem_personagem)return null;
   const id=st.id||s.pers||PERS;if(!id||!CH[id])return null;const bt=pulse(t,6);
@@ -90,7 +94,7 @@ CENAS.entidade={
 /* ---- PALAVRA: sequência de até 4 palavras gigantes; cada uma entra quando é falada (pode ser riscada) ---- */
 CENAS.palavra={
   draw(t,s){
-    fundoPersonagem(t,s);
+    fundoPersonagem(t,s);personagemCena(t,s);
     const y=760,P=s.palavras||[];raios(t,540,y,16,700,.16*E.out(prog(t,s.t0,s.t0+.8)));
     P.forEach((p,i)=>{const ta=i===0?Math.min(tOr(p.t,s.t0+.3),s.t0+.5):tOr(p.t,s.t0+.5+i*1.2);const nx=P[i+1];const tx=nx?tOr(nx.t,ta+1.2)-.18:1e9;
       const fall=prog(t,tx,tx+.4);if(t<ta||fall>=1)return;const last=!nx;
@@ -170,6 +174,10 @@ CENAS.final={
       rr(-pw/2,-ph/2,pw,ph,Math.min(ph/2,60));g.fillStyle=COL.ink;g.shadowColor='rgba(0,0,0,.4)';g.shadowBlur=36;g.shadowOffsetY=12;g.fill();g.shadowBlur=0;g.shadowOffsetY=0;
       g.save();g.clip();const shx=lerp(-pw,pw,prog(t,tc+.5,tc+1.3));const sg=g.createLinearGradient(shx-120,0,shx+120,0);sg.addColorStop(0,'rgba(255,255,255,0)');sg.addColorStop(.5,'rgba(255,255,255,.25)');sg.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=sg;g.fillRect(-pw/2,-ph/2,pw,ph);g.restore();
       g.fillStyle=COL.lime;g.textAlign='center';g.textBaseline='middle';linhas.forEach((l,k)=>g.fillText(l,0,3+(k-(linhas.length-1)/2)*sz*1.25));claim('chamada','text',-pw/2,-ph/2,pw,ph);g.restore()}
+    if(s.verso){const tv=s.t1-2.6,vp=prog(t,tv,tv+.6);if(vp>0){const vl=s.verso.split(' '),h2=Math.ceil(vl.length/2),l1=vl.slice(0,h2).join(' '),l2=vl.slice(h2).join(' ');
+      g.save();g.globalAlpha=vp;font(800,58);g.fillStyle=COL.ouro;g.textAlign='center';g.textBaseline='middle';g.shadowColor='rgba(0,0,0,.7)';g.shadowBlur=24;
+      const y1=1700,y2=1772;g.fillText(l1,540,y1);g.fillText(l2,540,y2);
+      const tw=Math.max(g.measureText(l1).width,g.measureText(l2).width);claim('verso','text',540-tw/2,y1-40,tw,y2-y1+80);g.restore()}}
     const ap=prog(t,tc+.35,tc+.8);if(ap>0){g.save();g.globalAlpha=ap;font(800,56);g.fillStyle=COL.creme;g.textAlign='center';g.textBaseline='middle';const y=1590+Math.sin(t*3)*4;g.fillText('siga @meuconga',540,y);const tw=g.measureText('siga @meuconga').width;claim('siga','text',540-tw/2,y-34,tw,68);g.restore()}
   }
 };
