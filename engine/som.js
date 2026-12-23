@@ -57,7 +57,7 @@ function buildAudio(ac,out,T0,vo,mode){
   const fin=SC[SC.length-1],tFinal=fin.tipo==='final'?fin.t0:DUR;const iAb=SC[0].tipo==='abertura'?1:0,tMeio=SC.length>iAb+1?SC[iAb+1].t0:DUR;
   const MAPA=AS.visual==='barro'&&BARRO.trilha()||null,trecho=t=>{let m=-1;(MAPA||[]).forEach((x,i)=>{if(t>=x[0]-1e-6)m=i});return m<0?null:{modo:MAPA[m][1],u:(t-MAPA[m][0])/((MAPA[m+1]?MAPA[m+1][0]:DUR)-MAPA[m][0])}}; // pacote do visual "barro": como a música toca em cada trecho
   (MAPA||[]).forEach((x,i)=>{if(x[2]&&MAPA[i+1]){music.gain.setValueAtTime(i&&MAPA[i-1][2]||base,A(x[0]));music.gain.linearRampToValueAtTime(x[2],A(MAPA[i+1][0]-.01))}}); // 3º valor: volume a que a música chega no fim do trecho
-  if(estilo==='atabaque'){
+  if(estilo==='atabaque'||estilo==='sinos'){const SINO=estilo==='sinos';
     const bus={rum:pan(-.35),rumpi:pan(.05),le:pan(.38),agogo:pan(.55),palma:pan(-.15),xeq:pan(.25)};sendM(bus.rum,.2);sendM(bus.rumpi,.2);sendM(bus.le,.15);sendM(bus.agogo,.2);
     const MODES=[[1,1],[1.59,.55],[2.14,.35],[2.65,.22],[2.92,.16],[3.5,.08]];
     const membrane=adia(membrane_);function membrane_(t,f0,v,dcy,bright,dest,drop=1.06){
@@ -82,6 +82,13 @@ function buildAudio(ac,out,T0,vo,mode){
     const FA=AS.trilha_ini?AS.trilha_ini-.1:DUR-.6; // com música em arquivo, o atabaque para quando ela entra
     for(let k=0;k*st<FA;k++){const t=k*st,i=k%16,bar=Math.floor(k/16),T=A(t),m=trecho(t),modo=m&&m.modo,festa=modo==='festa';
       if(modo==='nada')continue;
+      if(SINO){ // caixinha de música em lá maior; no modo 'caixinha' ela toca sozinha
+        const AR=[[440,659.3,554.4,659.3,740,659.3,554.4,493.9],[587.3,880,740,880,987.8,880,740,659.3],[440,659.3,554.4,880,740,659.3,554.4,659.3],[493.9,740,659.3,830.6,880,830.6,659.3,554.4]][bar%4];
+        if(k%2===0){const f=AR[i/2]*2,q=i%8===0?1:.72;[[1,1,.85],[2,.18,.5],[4.02,.12,.22]].forEach(([m,a,d])=>tone(T,'sine',f*m,f*m,0,.042*q*a,d,bus.agogo,.35))}
+        if(modo==='caixinha'){xeq(T,i%4===0?.02:.008);continue}}
+      if(modo==='congo'){ // levada de encruzilhada: palmas na clave, grave firme
+        if([0,3,6,10,12].includes(i))palma(T,i===0?.44:.34);if(i===0||i===7||i===8)drum('rum',T,'B',i===7?.5:.95);if(i===6||i===14)drum('rum',T,'O',.62);if(i===4||i===12)drum('rumpi',T,'O',.6);if(i===2||i===10||i===15)drum('rumpi',T,'S',.36);if(i%2===0)drum('le',T,i%4===2?'O':'M',i%4===2?.42:.28);
+        if([0,4,6,10,14].includes(i))agogo(T,i===0||i===6?0:1,.06);xeq(T,i%4===0?.05:.024);continue}
       if(modo==='conta'){const u=m.u;if(i%8===0){drum('rum',T,'B',.7+.5*u);if(u>.3)drum('rumpi',T,'O',.9*u);agogo(T,(k/8)%2?0:1,.05+.05*u)}if(i%8===4)drum('rum',T,'O',.2+.6*u);if(u>.35&&i%4===2)drum('le',T,'O',.1+.5*u);if(u>.66&&i%2===1)drum('rumpi',T,'S',.12+.4*u);xeq(T,(i%4===0?.03:.012)*(1+1.4*u));continue} // contagem: uma batida por segundo, crescendo
       if(modo==='rufo'){const u=m.u;if(u>.92)continue;drum(k%2?'rumpi':'rum',T,'O',.35+.75*u);drum('le',T+st/2,'S',.15+.65*u);if(u>.5)drum('rumpi',T+st/2,'O',.7*u);if(i%8===0)drum('rum',T,'B',1.1);continue} // rufo que cresce até o próximo trecho
       if(!m&&t>=rollIni&&t<tFinal){if(k%2===0||t>tFinal-.5){const p=(t-rollIni)/1.0;drum(k%2?'rumpi':'rum',T,'S',.3+p*.55)}continue}
@@ -98,8 +105,20 @@ function buildAudio(ac,out,T0,vo,mode){
     }
     // drone grave por baixo de tudo
     const dr=ac.createGain();const lp=ac.createBiquadFilter();lp.type='lowpass';lp.Q.value=2;lp.frequency.value=260;lp.connect(dr);dr.connect(music);sendM(dr,.25);
-    [[55,'sawtooth'],[55.35,'sawtooth'],[82.4,'sawtooth'],[110,'triangle']].forEach(([f,ty])=>{const o=ac.createOscillator();o.type=ty;o.frequency.value=f;o.connect(lp);o.start(A(0));o.stop(A(DUR))});
+    (SINO?[[110,'triangle'],[164.8,'triangle'],[220,'triangle'],[277.2,'triangle']]:[[55,'sawtooth'],[55.35,'sawtooth'],[82.4,'sawtooth'],[110,'triangle']]).forEach(([f,ty])=>{const o=ac.createOscillator();o.type=ty;o.frequency.value=f;o.connect(lp);o.start(A(0));o.stop(A(DUR))});
     dr.gain.setValueAtTime(0.0001,A(0));dr.gain.linearRampToValueAtTime(.06,A(1.5));if(AS.trilha_ini){dr.gain.setValueAtTime(.06,A(FA-.8));dr.gain.linearRampToValueAtTime(0.0001,A(FA))}else{dr.gain.setValueAtTime(.06,A(Math.max(1.6,tFinal-1)));dr.gain.linearRampToValueAtTime(.07,A(tFinal));dr.gain.linearRampToValueAtTime(.05,A(DUR-.8));dr.gain.linearRampToValueAtTime(0.0001,A(DUR))}
+  } else if(estilo==='baiao'){
+    // baião de zabumba, triângulo e viola, em ré (quarta aumentada e sétima menor, o jeito nordestino). Modos: leve (só triângulo e viola) | toque | festa | nada
+    const B={zab:pan(0),bac:pan(.12),tri:pan(.42),vio:pan(-.25),baixo:pan(-.05),mar:pan(-.45)};sendM(B.vio,.22);sendM(B.tri,.12);sendM(B.bac,.12);
+    const zab=adia((t,v,ab)=>{const o=ac.createOscillator(),gn=ac.createGain();o.type='sine';o.frequency.setValueAtTime(ab?104:92,t);o.frequency.exponentialRampToValueAtTime(ab?58:64,t+.06);env(gn,t,v,.003,ab?.42:.16);o.connect(gn);gn.connect(B.zab);o.start(t);o.stop(t+.6);nz_(t,'lowpass',320,.7,v*.4,.04,B.zab)});
+    const bac=(t,v)=>{nz(t,'bandpass',1900,1.4,v*.7,.035,B.bac);tone(t,'triangle',360,300,.02,v*.3,.04,B.bac)},tri=(t,v,ab)=>{[4310,6480,8720].forEach((f,i)=>tone(t,'sine',f,f,0,v*[1,.6,.35][i],ab?.34:.05,B.tri))},mar=(t,v)=>nz(t,'highpass',4600,.6,v,.05,B.mar,0,.012),palmaB=(t,v)=>[0,.011,.021].forEach(d=>nz(t+d,'bandpass',1150+rnd()*600,1.2,v*(d?.5:.8),.045,B.bac));
+    const cord={},corda=(f,d,b)=>{const k=f+'_'+d;return cord[k]||(cord[k]=ksNote(ac,f,d,b,.9975))},toca=adia((t,f,d,b,v,dest)=>{const s=ac.createBufferSource();s.buffer=corda(f,d,b);const gn=ac.createGain();gn.gain.value=v;s.connect(gn);gn.connect(dest);s.start(t)});
+    const A4=440,Bb=493.88,C5=523.25,D5=587.33,E4=329.63,F4=369.99,G4=415.3,D4=293.66,RIFF=[[[0,A4],[2,Bb],[3,A4],[4,F4],[6,G4],[7,A4]],[[0,Bb],[2,C5],[3,Bb],[4,A4],[6,F4],[7,E4]],[[0,D5],[2,C5],[3,Bb],[4,A4],[6,G4],[7,F4]],[[0,E4],[2,F4],[3,A4],[4,D4]]],SIX=BEAT/4,FA=DUR-.7;
+    hit=(t,v,cr=1)=>{zab(A(t),1.1*v,1);if(cr)crash(A(t),.16*v*cr)};
+    for(let k=0;k*SIX<FA;k++){const t=k*SIX,T=A(t)+(rnd()-.5)*.006,i=k%8,bar=Math.floor(k/8),z=trecho(t),modo=z&&z.modo;if(modo==='nada')continue;const cheio=modo!=='leve';
+      tri(T,(i%4===2?.030:i%4===0?.018:.012)*(cheio?1:.8),i%4===2);RIFF[bar%4].forEach(([q,f])=>{if(q===i){toca(T,f,1.1,.62,.40,B.vio);toca(T+.012,f*2,.8,.7,.13,B.vio)}});if(i===0||i===3)toca(T,i?110:146.83,1.3,.4,.34,B.baixo);
+      if(!cheio)continue;if(i===0||i===3)zab(T,i?.78:.98,1);if(i===6)zab(T,.5,0);if(i===4||i===7)bac(T,i===4?.42:.28);mar(T,i%2===0?.045:.022);if(modo==='festa'&&(i===2||i===6))palmaB(T,.40)}
+    [[DUR-.6,1]].forEach(([t,v])=>{zab(A(t),v,1);[D4,F4,A4,D5].forEach((f,i)=>toca(A(t)+i*.018,f,1.2,.6,.36,B.vio))});
   } else if(estilo==='suspense'){
     const FD=AS.trilha_ini||DUR; // com a trilha do arquivo, o drone para quando o mp3 entra
     // trilha de suspense: grave contínuo, pulsos lentos e um toque agudo no começo (sintetizada, sem direitos)

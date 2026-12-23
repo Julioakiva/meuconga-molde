@@ -147,10 +147,10 @@ Colagem animada quadro a quadro, sem luz verde nem raios, e sem precisar de víd
 
 ## Visual de massinha (`"visual": "barro"`)
 
-Cenários de massa de modelar desenhados por código, com o **elenco próprio do canal** atuando dentro deles. Um plano novo a cada 3 a 4 segundos, sempre fazendo o que a frase diz. Exemplos: `receitas/virada-ultimo-minuto.json`, `receitas/ze-comanda.json`, `receitas/vela-apagou.json` e `receitas/kao-kabecile.json`.
+Cenários de massa de modelar desenhados por código, com o **elenco próprio do canal** atuando dentro deles. Um plano novo a cada 3 a 4 segundos, sempre fazendo o que a frase diz. Exemplos: `receitas/virada-ultimo-minuto.json`, `receitas/ze-comanda.json`, `receitas/vela-apagou.json` e `receitas/kao-kabecile.json`. Curtos: `receitas/natal-umbanda.json`, `receitas/oke-aro.json`, `receitas/laroie.json` e `receitas/seu-ze-pernambuco.json`.
 
-- `"pacote"`: qual conjunto de cenas usar (`virada`, `comanda`, `vela` ou `kao`). Cada pacote é um arquivo `engine/barro-<nome>.js` com cores, luz e planos próprios, para um vídeo não ficar igual ao outro.
-- `"fontes"`: a letra dos títulos, da pasta `fontes/` (`lilita-one`, `bowlby-one`, `titan-one` ou `chango`).
+- `"pacote"`: qual conjunto de cenas usar (`virada`, `comanda`, `vela`, `kao`, `natal`, `oke`, `laroie` ou `zepe`). Cada pacote é um arquivo `engine/barro-<nome>.js` com cores, luz e planos próprios, para um vídeo não ficar igual ao outro.
+- `"fontes"`: a letra dos títulos, da pasta `fontes/` (`lilita-one`, `bowlby-one`, `titan-one`, `chango`, `caprasimo`, `rammetto-one`, `ranchers` ou `rye`).
 - `"ate"` numa cena: segundo exato em que ela termina. A Virada usa `60` para o portão abrir na meia-noite.
 - `./fazer.sh receitas/<nome>.json --previa` monta a **folha de cenas**: uma imagem parada por plano, com o segundo e a frase falada. É ela que se aprova antes de gerar o vídeo.
 - Para ver só alguns planos: `node tools/folha.js trabalho/<nome>/index.html teste.jpg --so 3,7`.
@@ -174,12 +174,34 @@ Personagens 3D nossos, sempre os mesmos de um vídeo para o outro: Exu, Seu Zé,
 - Mais de um personagem na mesma lista: um pode tocar o outro (mão no ombro, aperto de mão).
 - Mexeu em `elenco/src/`? Rode `./elenco/construir.sh` e monte de novo a página do vídeo.
 
+### Vídeo curto (até 30 segundos)
+
+Serve para testar um tema. Se ele passar de 500 visualizações sem tráfego, vira um vídeo de 1 minuto com novidade (uma parte 2, não o curto esticado).
+
+- Tamanho: de 6 a 7 falas, uns 8 a 11 planos, 22 a 30 segundos. A última pergunta segura uns 5 segundos na tela, com as respostas prontas para copiar (`1 TOCA`, `2 DOA`...).
+- Cada curto tem uma ideia de cenário só dele, para não ficar tudo igual: `natal` = janelas da mesma casa; `oke` = mata e uma lenda contada em aldeia; `laroie` = encruzilhada e cartas; `zepe` = gravura de cordel em papel colorido com o personagem 3D na frente.
+- Como o título já escreve a fala, tire essa parte da legenda com `"legenda_fora"`: `"tudo"` ou a lista dos pedaços (`[1,3]`).
+- Dá para fazer quatro juntos: monte e confira todos parados, depois grave um atrás do outro.
+- Vídeo que diz o dia ("Hoje é quinta") só pode ser postado naquele dia.
+
+### Peças prontas para qualquer pacote (`engine/barro-pecas.js`)
+
+`const {onda,jan,balao}=PECAS;` traz: `titulo` (letra que se ajusta à largura), `balao` de fala, `aneis` de som, `chuva` (folhas, penas, papel picado), `poeirao`, `clarao`, `treme` (câmera treme), `mola` (vai e balança até parar), `onda` e `jan` (sobe e desce no tempo certo), `W` (segundo em que uma palavra é dita), `estrela`, `pomba` e `espada` (espada-de-são-jorge).
+
+- `letreiro` e `placa` entram numa fila e são desenhados por último: ignoram o giro e o tamanho de `C.em`. Use a posição na tela. Para escrever dentro de um objeto que gira (carta, cartaz), use `chapado(...,{conta:false})`.
+- Peça lisa, com cara de papel impresso: `{r:[3],alt:[0]}`. Com vários raios e `alt:[0]` ela sai preta.
+- Metade de um personagem e metade de outro: `g.save();g.beginPath();g.rect(...);g.clip();ato(...);g.restore()`, uma vez para cada lado (exemplo: `meio` em `barro-zepe.js`).
+- Personagem andando com o cenário passando: `cam=Wk.raiz(v)[0]*e*.86`, o personagem em `x:250-cam` e o chão deslocado em `-cam` (cena 6 de `barro-zepe.js`).
+- Objeto na mão: `mao:{e:['mala',{esc:.72}]}`.
+
 ### Sons, capa e conserto rápido
 
 - Cada movimento tem o seu som, feito por código (sem arquivo e sem direito autoral). Os tipos ficam em `engine/barro-som.js`: cadeado, corrente, chave, passo, arrasto, respiração, portão, fogos, palmas, vento, ventilador, fósforo, chama que acende e apaga, cera, trovão, batida do coração...
 - No pacote, `sons(P)` lista o que toca: `[segundo,'tipo',volume]`. Use os mesmos tempos do movimento (`fala(...)`, começo da cena), para som e imagem não se separarem.
 - `trilha` diz como o atabaque toca em cada trecho. Ex.: `[[0,'pulso'],[6,'toque'],[52,'conta',1.1],[58,'rufo',1.35],[60,'festa']]` = coração, toque, contagem que cresce, rufo e festa.
 - No samba os trechos são outros: `leve` (só surdo e tamborim), `cheio`, `doce` (cavaquinho, baixo e chocalho, para parte de sentimento), `nada` (silêncio, para destacar um som) e `festa` (com palmas). `trilha` também pode ser uma função, `P=>[[P[7].t0,'doce'],…]`, para seguir os cortes das cenas.
+- Dois ritmos novos em `"musica"`: `sinos` (atabaque com caixinha de música; o modo `caixinha` deixa só ela) e `baiao` (zabumba, triângulo e viola; modos `leve`, `toque`, `festa` e `nada`). No atabaque, o modo `congo` é a levada de encruzilhada.
+- Efeitos novos: `arco`, `solta`, `zunido`, `crava`, `asa`, `grito` (flecha e pássaro), `carimbo`, `selo`, `caixa` (carta e correio), `veneziana`, `prensa` (carimbo de gravura) e `maraca`.
 - Na `trilha`, não comece o modo `toque` no segundo 0 (o tambor cairia antes do começo e o som não sai): use `[0,'nada'],[.15,'toque']`.
 - Ao prender um título numa palavra com `fala(cena,'palavra')`, evite palavras curtas como "é": o acento é ignorado e ele acha o primeiro "e" da frase, então o título entra cedo demais. Prenda numa palavra maior.
 - O pacote `kao` tem peças que servem em outros vídeos: `pedreira`, `oxe` (machado de dois lados), `balanca` com gente em cima dos pratos, `coroa`, `fogueira`, `mapa` da África, `balao` de fala, `folhinha` da semana e `espelho`.
@@ -189,7 +211,9 @@ Personagens 3D nossos, sempre os mesmos de um vídeo para o outro: Exu, Seu Zé,
 - Na tela de publicar, o TikTok mostra só o meio da capa: da altura 305 até a 1612. Deixe o título inteiro, com acento, entre 340 e 1570, senão ele aparece cortado.
 - `capa` no pacote é uma cena só para a capa. Para ver: `node tools/folha.js trabalho/<nome>/index.html --capa capa.jpg`. Com `sombra:{ft,fb,fv}` dentro dela dá para clarear o topo, o pé e as bordas só na capa.
 - Mudou uma cena só? Refaça apenas ela: `node tools/render.js trabalho/<nome>/index.html trabalho/<nome>/video.mp4 4 --cenas 5` e depois `./fazer.sh receitas/<nome>.json --som`.
-- Versão sem o atabaque (só voz e efeitos), para pôr um toque do TikTok por cima: `node tools/audio.js trabalho/<nome>/index.html saida.wav semtrilha`.
+- Versão sem o atabaque (só voz e efeitos), para pôr um toque do TikTok por cima: `node tools/audio.js trabalho/<nome>/index.html saida.wav semtrilha`. Sem a última palavra sai tudo junto; com `music` no lugar dela sai só o fundo, **sem a voz** (serve para medir, não para postar).
+- Acento alto (Ê, Ô) já saiu cortado na fonte `rammetto-one`. O molde agora mede a letra e reserva o espaço. Com essa fonte, deixe mais folga entre as duas linhas do título.
+- Efeito em cima do primeiro título (tremor, folhas, anéis) entra depois de 0,2 s: o primeiro quadro tem de estar limpo.
 
 ### Conferir antes de postar
 
@@ -235,6 +259,12 @@ Música inteira, com refrão que se repete:
 - `receitas/ponto-ze-4-conselhos.json` é a versão de 33 segundos e `receitas/ponto-ze-inteiro.json` é a música toda, com o mesmo começo.
 
 `tools/estampa.py` transforma um personagem (imagem ou vídeo) em estampa de baralho.
+
+## Post
+
+- Texto do post com até 5 hashtags e a pergunta no fim.
+- O primeiro comentário é escrito pelo próprio canal assim que o vídeo entra no ar, com as respostas prontas para a pessoa copiar. Não dependa de fixar comentário: nem toda conta tem essa opção.
+- O TikTok não troca o horário de um vídeo já programado: apague e programe de novo.
 
 ## Cuidados de fundamento e de imagem
 

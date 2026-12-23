@@ -1,0 +1,56 @@
+{
+ "titulo": "Você fala Laroiê. Sabe o que está dizendo?",
+ "visual": "barro",
+ "pacote": "laroie",
+ "fontes": [
+  "ranchers"
+ ],
+ "musica": "atabaque",
+ "segurar_final": 3.4,
+ "cenas": [
+  {
+   "tipo": "barro",
+   "fala": "Você fala *Laroiê.* | Mas *sabe* | o que está *dizendo?*",
+   "respiro": 0.3,
+   "legenda_fora": "tudo"
+  },
+  {
+   "tipo": "barro",
+   "fala": "Uma tradução *conhecida* é: | *salve, mensageiro.*",
+   "respiro": 0.3,
+   "legenda_fora": "tudo"
+  },
+  {
+   "tipo": "barro",
+   "fala": "É *Exu* | quem leva o *recado* | entre a gente | e os *Orixás.*",
+   "respiro": 0.3,
+   "legenda_fora": [
+    2,
+    4
+   ]
+  },
+  {
+   "tipo": "barro",
+   "fala": "Por isso, | em *muita casa,* | ele é saudado *primeiro.*",
+   "respiro": 0.3,
+   "legenda_fora": [
+    3
+   ]
+  },
+  {
+   "tipo": "barro",
+   "fala": "E a *resposta?* | *Exu é Mojubá,* | que é sinal de *respeito.*",
+   "respiro": 0.3,
+   "legenda_fora": [
+    1,
+    2
+   ]
+  },
+  {
+   "tipo": "barro",
+   "fala": "Você escreve | com *i* | ou com *y?*",
+   "respiro": 0.3,
+   "legenda_fora": "tudo"
+  }
+ ]
+}

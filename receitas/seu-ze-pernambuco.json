@@ -1,0 +1,56 @@
+{
+ "titulo": "Seu Zé não nasceu no Rio",
+ "visual": "barro",
+ "pacote": "zepe",
+ "fontes": [
+  "rye"
+ ],
+ "musica": "baiao",
+ "segurar_final": 3.4,
+ "cenas": [
+  {
+   "tipo": "barro",
+   "fala": "*Seu Zé* | *não nasceu* | no *Rio.*",
+   "respiro": 0.3,
+   "legenda_fora": "tudo"
+  },
+  {
+   "tipo": "barro",
+   "fala": "Segundo a *tradição,* | ele veio de *Pernambuco,* | da *Jurema.*",
+   "respiro": 0.3,
+   "legenda_fora": [
+    1,
+    2
+   ]
+  },
+  {
+   "tipo": "barro",
+   "fala": "Lá, | ele é *mestre.*",
+   "respiro": 0.3,
+   "legenda_fora": "tudo"
+  },
+  {
+   "tipo": "barro",
+   "fala": "Só *depois* | chegou na | *Umbanda do Rio* | e virou o malandro | de *terno branco.*",
+   "respiro": 0.3,
+   "legenda_fora": [
+    1
+   ]
+  },
+  {
+   "tipo": "barro",
+   "fala": "Tem gente | que diz até | que são *dois Zés* | *diferentes.*",
+   "respiro": 0.3,
+   "legenda_fora": [
+    3,
+    4
+   ]
+  },
+  {
+   "tipo": "barro",
+   "fala": "Pra *você,* | é *um só* | ou são *dois?*",
+   "respiro": 0.3,
+   "legenda_fora": "tudo"
+  }
+ ]
+}

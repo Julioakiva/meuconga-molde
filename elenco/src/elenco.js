@@ -28,3 +28,16 @@ ELENCO.zeC={...ELENCO.ze,chapeu:null};
 ELENCO.senhor={mand:94,nar:1.12,boch:.95,esc:.96,pele:'#c48c60',velho:1,cabelo:'careca',corC:'#a39c90',corSob:'#8f887c',barba:'cheia',iris:'#5a4632',roupa:'camisa',cor:'#7f8a78',botao:'#4a4a40',calca:'#5a5348',manga:'longa',pe:'sapato',sapato:'#4a3a2c'};
 // o rapaz do Kaô: roupa branca de terreiro e a guia marrom de Xangô
 ELENCO.amigoB={...ELENCO.amigo,roupa:'camisa',cor:'#fffaf0',cor2:'#fffaf0',botao:'#d9ccb4',manga:'media',calca:'#f1e8d4',pe:'sandalia',sapato:'#8a5a34',guias:[['#6b3a1c','#6b3a1c','#ffffff']]};
+// ---------- curtos de 24/12 ----------
+// Natal: a filha de santo na janela (blusa branca, saia vermelha, guia branca) e quem toca o atabaque
+ELENCO.vizN={...ELENCO.viz,cor:'#fff8ea',corS:'#b8322c',barra:'#fff1d6',guias:[['#ffffff','#ffffff','#7fc4e0']]};
+ELENCO.ogan={...ELENCO.pessoa5,roupa:'bata',cor:'#fffaf0',decote:556,hem:232,manga:'media',guias:[['#ffffff','#5fb0dc']]};
+// Okê Arô: o rapaz da mata (guia verde) e os caçadores do conto, de bata colorida
+ELENCO.filhoO={...ELENCO.filho,cor:'#f08a2a',guias:[['#2f8f4a','#2f8f4a','#ffffff']]};
+ELENCO.cac1={...ELENCO.amigo,roupa:'bata',cor:'#8c4a8e',cor2:'#8c4a8e',decote:556,hem:226,manga:'media',calca:'#4a2f2a',pe:'sandalia',sapato:'#6b3a1c'};
+ELENCO.cac2={mand:100,nar:1.12,pele:'#6b4028',cabelo:'curto',corC:'#17100d',barba:'cheia',iris:'#3a1c10',roupa:'bata',cor:'#d1622a',decote:556,hem:226,manga:'media',calca:'#4a2f2a',pe:'sandalia',sapato:'#6b3a1c'};
+ELENCO.cac3={mand:92,nar:1.1,pele:'#5f3822',cabelo:'careca',corC:'#17100d',barba:'cavanhaque',iris:'#3a1c10',roupa:'bata',cor:'#2f7f8c',decote:556,hem:226,manga:'media',calca:'#4a2f2a',pe:'sandalia',sapato:'#6b3a1c'};
+// Laroiê: a moça da encruzilhada (blusa clara, guia vermelha e preta)
+ELENCO.moca={...ELENCO.amiga,nar:.98,mand:91,pele:'#a4643d',corC:'#1c110c',iris:'#4a2614',cor:'#fff4e0',calca:'#33304a',cinto:'#1c1214',sapato:'#c01d1a',brinco:1,guias:[['#c01d1a','#1c1214']]};
+// Seu Zé mestre, na Jurema de Pernambuco: chapéu de palha, camisa simples, sandália
+ELENCO.zeM={mand:93,nar:1.02,quei:1.1,pele:'#8a5533',cabelo:'curto',corC:'#120c0a',barba:'bigode',barbaFeita:1,chapeu:'palha',fita:'#c01d1a',iris:'#3a1c10',roupa:'camisa',cor:'#fbf3df',cor2:'#fbf3df',botao:'#c9a878',manga:'media',mangaL:1.05,calca:'#c79a62',pe:'sandalia',sapato:'#7a4a28',faixa:'#c01d1a',olhoAberto:.88};

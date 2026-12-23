@@ -66,6 +66,22 @@ const SOM_BARRO=({ac,sfx,amb,tone,nz,whoosh,bell,thud,sub,crash,send,noise,rnd,a
     trovao:(t,v,{d=1.5}={})=>{const V=[[0,.0001],[d*.3,1],[d*.48,.55],[d*.66,.85],[d,.0001]];sopro(t,'lowpass',.9,[[0,80],[d*.35,170],[d*.6,110],[d,70]],V.map(([a,k])=>[a,1.5*v*k]),sfx,.2);sopro(t,'bandpass',1.2,[[0,220],[d*.4,380],[d,200]],V.map(([a,k])=>[a,.30*v*k]),sfx,.25)},
     aviso:(t,v)=>[[0,1174.7],[.11,1568]].forEach(([x,f])=>{tone(t+x,'sine',f,f,0,.11*v,.16,sfx,.2);tone(t+x,'triangle',f*2,f*2,0,.025*v,.07,sfx)}), // mensagem no celular
     xis:(t,v)=>[0,.10].forEach((x,i)=>{sopro(t+x,'bandpass',1.8,[[0,i?2600:1700],[.09,i?1500:3000]],[[0,.0001],[.012,.42*v],[.07,.34*v],[.09,.0001]],sfx);nz(t+x+.08,'lowpass',700,.7,.30*v,.05,sfx)}),
+    // --- arco, flecha e bicho grande (Okê Arô) ---
+    arco:(t,v,{d=.8}={})=>{sopro(t,'bandpass',3,[[0,260],[d,520]],[[0,.0001],[d*.3,.20*v],[d*.95,.34*v],[d,.0001]],sfx);const n=Math.round(d*13);for(let i=0;i<n;i++)nz(t+d*i/n+rnd()*.02,'bandpass',500+500*i/n+rnd()*200,4,.22*v*(.4+.6*i/n),.022,sfx)}, // corda que estica e range
+    solta:(t,v)=>{tone(t,'triangle',196,176,.05,.42*v,.34,sfx,.15);tone(t,'sine',392,360,.05,.16*v,.20,sfx);nz(t,'bandpass',2300,1,.40*v,.025,sfx);whoosh(t,.22,.30*v,1200,6200)}, // a corda estala e a flecha sai
+    zunido:(t,v,{d=.3,x=0}={})=>sopro(t,'bandpass',2.4,[[0,2200],[d*.4,4800],[d,1500]],[[0,.0001],[d*.35,.34*v],[d,.0001]],lado(x,sfx),.1),
+    crava:(t,v)=>{nz(t,'bandpass',1300,1,.50*v,.03,sfx);tone(t,'triangle',240,120,.03,.42*v,.09,sfx,.1);for(let i=0;i<7;i++)tone(t+.03+i*.028,'triangle',168,160,.01,.13*v*(1-i/7),.024,sfx)}, // bate na madeira e treme
+    asa:(t,v,{d=.42}={})=>{sopro(t,'lowpass',.8,[[0,240],[d*.45,900],[d,200]],[[0,.0001],[d*.4,.80*v],[d,.0001]],sfx,.1);tone(t+d*.35,'sine',88,50,.12,.30*v,.16,sfx)}, // batida de asa pesada
+    grito:(t,v)=>{sopro(t,'bandpass',9,[[0,900],[.10,1750],[.42,1300],[.72,700]],[[0,.0001],[.05,1.3*v],[.40,.9*v],[.72,.0001]],sfx,.35);tone(t+.02,'sawtooth',760,430,.55,.035*v,.55,sfx,.35)},
+    // --- carta e carimbo (Laroiê) ---
+    carimbo:(t,v)=>{thud(t,.60*v);nz(t,'bandpass',1500,.9,.40*v,.045,sfx);nz(t+.10,'highpass',3000,.7,.08*v,.06,sfx)},
+    selo:(t,v)=>{for(let i=0;i<5;i++)nz(t+i*.014,'bandpass',1500+rnd()*2400,2,v*(.36-.05*i),.014,sfx);tone(t,'triangle',300,170,.03,.20*v,.06,sfx)}, // lacre que quebra
+    caixa:(t,v)=>{nz(t,'lowpass',900,.8,.42*v,.05,sfx);metal(t+.02,.40*v,.55,1.2);tone(t,'triangle',210,130,.03,.28*v,.09,sfx)}, // tampa da caixa de correio
+    // --- Natal ---
+    veneziana:(t,v)=>{sopro(t,'bandpass',5,[[0,420],[.22,760]],[[0,.0001],[.08,.22*v],[.22,.0001]],sfx,.1);nz(t+.24,'lowpass',900,.7,.55*v,.05,sfx,.1);tone(t+.24,'triangle',190,110,.03,.36*v,.09,sfx);nz(t+.31,'lowpass',700,.7,.26*v,.04,sfx)}, // abre e bate na parede
+    // --- cordel e estrada (Seu Zé) ---
+    prensa:(t,v)=>{nz(t,'lowpass',700,.7,.55*v,.07,sfx);tone(t,'sine',120,60,.06,.42*v,.14,sfx);sopro(t+.05,'bandpass',1.4,[[0,900],[.16,2100]],[[0,.0001],[.03,.16*v],[.16,.0001]],sfx)}, // matriz de madeira batendo no papel
+    maraca:(t,v,{n=4,d=.6}={})=>{for(let i=0;i<n;i++){const x=t+d*i/n;nz(x,'highpass',4200,.7,.24*v,.07,sfx,.1,.02);nz(x+.03,'bandpass',6200,1,.12*v,.05,sfx)}},
     // --- ambiente (baixa quando a voz fala) ---
     vento:(t,v,{d=2,x=0}={})=>{const n=Math.max(2,Math.round(d/.55)),F=[],V=[[0,.0001]];for(let i=0;i<=n;i++)F.push([d*i/n,340+430*rnd()]);for(let i=1;i<n;i++)V.push([d*i/n,.5+.5*rnd()]);V.push([d,.0001]);const p=lado(x,amb);sopro(t,'bandpass',.8,F,V.map(([a,k])=>[a,.50*v*k]),p,.15);sopro(t,'bandpass',14,F.map(([a,f])=>[a,f*1.9]),V.map(([a,k])=>[a,.42*v*k]),p,.3)}, // sopro e assobio na fresta
     helice:(t,v,{d=1}={})=>{sopro(t,'lowpass',.7,[[0,560],[d,600]],[[0,.0001],[.1,.34*v],[d-.1,.34*v],[d,.0001]],amb);const n=Math.round(d*15);for(let i=0;i<n;i++)nz(t+i/15,'bandpass',430,1,.24*v,.035,amb);[98,196].forEach(f=>pad(t,f,0,.05*v,.1,d,amb))}, // ventilador

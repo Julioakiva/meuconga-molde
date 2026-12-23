@@ -8,9 +8,10 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TIPOS = ["gancho", "entidade", "palavra", "icones", "lista", "lados", "final", "papel", "barro"]
 ICONES = ['caminho','escudo','fogo','balanca','corrente','vela','coracao','chave','porta','folha','olho','estrela','casa','atabaque','raio','gira','x','check','maos']
 MARCA = {"*": "gold", "_": "lime", "~": "strike", "#": "red"}
-BPM = {"atabaque": 120, "samba": 100, "nenhuma": 120, "suspense": 80}
+BPM = {"atabaque": 120, "sinos": 120, "samba": 100, "baiao": 100, "nenhuma": 120, "suspense": 80}
 ORDEM_JS = ["base", "legenda", "mundo", "personagem", "palcos", "icones", "cenas", "papel", "papel-cenas", "som", "ui"]
-PACOTES = {"virada": "barro-virada", "comanda": "barro-comanda", "vela": "barro-vela", "kao": "barro-kao"}  # "visual": "barro" + "pacote": quais cenas usar
+PACOTES = {"virada": "barro-virada", "comanda": "barro-comanda", "vela": "barro-vela", "kao": "barro-kao",
+           "natal": "barro-natal", "oke": "barro-oke", "laroie": "barro-laroie", "zepe": "barro-zepe"}  # "visual": "barro" + "pacote": quais cenas usar
 FIGS = {}
 CENARIOS = {}
 def usa_cenario(nome):
@@ -334,7 +335,7 @@ def main():
     ordem = list(ORDEM_JS)
     if rec.get("visual") == "barro":
         pac = PACOTES.get(rec.get("pacote")) or erro(f"pacote '{rec.get('pacote')}' não existe (use: {', '.join(PACOTES)})")
-        k = ordem.index("som"); ordem[k:k] = ["barro", "barro-som", "barro-coisas", pac]
+        k = ordem.index("som"); ordem[k:k] = ["barro", "barro-som", "barro-coisas", "barro-pecas", pac]
         if "vivo:1" in open(os.path.join(RAIZ, "engine", pac + ".js"), encoding="utf-8").read(): ordem[k:k] = ["../elenco/elenco3d"]  # pacote com o elenco 3D
     codigo = "\n".join(open(os.path.join(RAIZ, "engine", f + ".js"), encoding="utf-8").read() for f in ordem)
     html = open(os.path.join(RAIZ, "engine", "pagina.html"), encoding="utf-8").read()

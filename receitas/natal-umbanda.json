@@ -1,0 +1,71 @@
+{
+ "titulo": "Umbandista comemora Natal?",
+ "visual": "barro",
+ "pacote": "natal",
+ "fontes": [
+  "caprasimo"
+ ],
+ "musica": "sinos",
+ "segurar_final": 3.2,
+ "cenas": [
+  {
+   "tipo": "barro",
+   "fala": "*Umbandista* | comemora *Natal?*",
+   "respiro": 0.3,
+   "legenda_fora": "tudo"
+  },
+  {
+   "tipo": "barro",
+   "fala": "Em *muita casa,* | *sim.*",
+   "respiro": 0.3,
+   "legenda_fora": "tudo"
+  },
+  {
+   "tipo": "barro",
+   "fala": "Na *Umbanda,* | *Oxalá* costuma ser | ligado a *Jesus.*",
+   "respiro": 0.3,
+   "legenda_fora": [
+    1
+   ]
+  },
+  {
+   "tipo": "barro",
+   "fala": "Tem terreiro | que bate *atabaque* | do dia *24 pro 25.*",
+   "respiro": 0.3,
+   "legenda_fora": [
+    1,
+    2
+   ]
+  },
+  {
+   "tipo": "barro",
+   "fala": "Tem terreiro | que faz *doação* | pra quem *precisa.*",
+   "respiro": 0.3,
+   "legenda_fora": [
+    1,
+    2
+   ]
+  },
+  {
+   "tipo": "barro",
+   "fala": "E tem terreiro | que só *volta* | depois do *Ano Novo.*",
+   "respiro": 0.3,
+   "legenda_fora": [
+    2,
+    3
+   ]
+  },
+  {
+   "tipo": "barro",
+   "fala": "*Cada casa* | tem seu *jeito.*",
+   "respiro": 0.3,
+   "legenda_fora": "tudo"
+  },
+  {
+   "tipo": "barro",
+   "fala": "Na *sua,* | *como é?*",
+   "respiro": 0.3,
+   "legenda_fora": "tudo"
+  }
+ ]
+}

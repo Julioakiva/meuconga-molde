@@ -1,0 +1,65 @@
+{
+ "titulo": "Okê Arô! Você sabe quem está chamando?",
+ "visual": "barro",
+ "pacote": "oke",
+ "fontes": [
+  "rammetto-one"
+ ],
+ "musica": "atabaque",
+ "segurar_final": 3.4,
+ "cenas": [
+  {
+   "tipo": "barro",
+   "fala": "*Okê Arô!* | Você sabe *quem* | está *chamando?*",
+   "respiro": 0.3,
+   "legenda_fora": "tudo"
+  },
+  {
+   "tipo": "barro",
+   "fala": "*Oxóssi,* | o caçador | de *uma flecha só.*",
+   "respiro": 0.3,
+   "legenda_fora": [
+    1,
+    3
+   ]
+  },
+  {
+   "tipo": "barro",
+   "fala": "Conta a *tradição* | que um pássaro *enorme* | atrapalhou | a festa do *rei.*",
+   "respiro": 0.3,
+   "legenda_fora": [
+    2
+   ]
+  },
+  {
+   "tipo": "barro",
+   "fala": "Os outros caçadores | tinham *muitas* flechas. | E *erraram todas.*",
+   "respiro": 0.3,
+   "legenda_fora": [
+    2,
+    3
+   ]
+  },
+  {
+   "tipo": "barro",
+   "fala": "Ele só tinha *uma.* | E *acertou.*",
+   "respiro": 0.3,
+   "legenda_fora": "tudo"
+  },
+  {
+   "tipo": "barro",
+   "fala": "Hoje é *quinta,* | dia dele | em *muitas casas.*",
+   "respiro": 0.3,
+   "legenda_fora": [
+    2,
+    3
+   ]
+  },
+  {
+   "tipo": "barro",
+   "fala": "Qual é o *alvo* | da *sua* flecha?",
+   "respiro": 0.3,
+   "legenda_fora": "tudo"
+  }
+ ]
+}
