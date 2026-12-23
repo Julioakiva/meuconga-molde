@@ -179,7 +179,8 @@ Personagens 3D nossos, sempre os mesmos de um vídeo para o outro: Exu, Seu Zé,
 - Cada movimento tem o seu som, feito por código (sem arquivo e sem direito autoral). Os tipos ficam em `engine/barro-som.js`: cadeado, corrente, chave, passo, arrasto, respiração, portão, fogos, palmas...
 - No pacote, `sons(P)` lista o que toca: `[segundo,'tipo',volume]`. Use os mesmos tempos do movimento (`fala(...)`, começo da cena), para som e imagem não se separarem.
 - `trilha` diz como o atabaque toca em cada trecho. Ex.: `[[0,'pulso'],[6,'toque'],[52,'conta',1.1],[58,'rufo',1.35],[60,'festa']]` = coração, toque, contagem que cresce, rufo e festa.
-- `capa` no pacote é uma cena só para a capa. Para ver: `node tools/folha.js trabalho/<nome>/index.html --capa capa.jpg`.
+- No samba os trechos são outros: `leve` (só surdo e tamborim), `cheio`, `doce` (cavaquinho, baixo e chocalho, para parte de sentimento), `nada` (silêncio, para destacar um som) e `festa` (com palmas). `trilha` também pode ser uma função, `P=>[[P[7].t0,'doce'],…]`, para seguir os cortes das cenas.
+- `capa` no pacote é uma cena só para a capa. Para ver: `node tools/folha.js trabalho/<nome>/index.html --capa capa.jpg`. Com `sombra:{ft,fb,fv}` dentro dela dá para clarear o topo, o pé e as bordas só na capa.
 - Mudou uma cena só? Refaça apenas ela: `node tools/render.js trabalho/<nome>/index.html trabalho/<nome>/video.mp4 4 --cenas 5` e depois `./fazer.sh receitas/<nome>.json --som`.
 - Versão sem o atabaque (só voz e efeitos), para pôr um toque do TikTok por cima: `node tools/audio.js trabalho/<nome>/index.html saida.wav semtrilha`.
 

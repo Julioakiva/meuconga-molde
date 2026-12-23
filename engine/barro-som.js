@@ -1,13 +1,18 @@
 /* ============ sons do visual "barro": cada movimento tem o seu som. Tudo sintetizado: sem arquivo e sem direito autoral. ============
    O pacote de cenas diz o que toca:
      sons(P)  -> [[segundo,'tipo',volume,opções],…]   P = lista de cenas com t0 e t1;  opção calado:1 = só toca se ninguém estiver falando
-     trilha   -> [[segundo,'pulso|toque|nada|conta|rufo|festa'],…]   como o atabaque toca em cada trecho; um 3º número faz a música subir até esse volume no fim do trecho */
+     trilha   -> [[segundo,'pulso|toque|nada|conta|rufo|festa'],…]   como o atabaque toca em cada trecho; um 3º número faz a música subir até esse volume no fim do trecho
+                 (no samba: 'leve|cheio|doce|nada|festa'); pode ser uma função, para usar os tempos das cenas */
 const SOM_BARRO=({ac,sfx,amb,tone,nz,whoosh,bell,thud,sub,crash,send,noise,rnd,adia})=>{
   const ponto=(par,L,t,exp)=>L.forEach(([x,v],i)=>i?par[exp?'exponentialRampToValueAtTime':'linearRampToValueAtTime'](v,t+x):par.setValueAtTime(v,t+x));
   // ruído contínuo com filtro que anda: arrastar, respirar, tremer
   const sopro=adia((t,tipo,q,freq,vol,dest,rv=0)=>{const s=ac.createBufferSource();s.buffer=noise;s.loop=true;const fl=ac.createBiquadFilter();fl.type=tipo;fl.Q.value=q;ponto(fl.frequency,freq,t,true);const gn=ac.createGain();ponto(gn.gain,vol,t,false);s.connect(fl);fl.connect(gn);gn.connect(dest);send(gn,rv);s.start(t,rnd()*1.2);s.stop(t+vol[vol.length-1][0]+.03)});
   const lado=(x,dest)=>{const p=ac.createStereoPanner();p.pan.value=clamp(x,-1,1);p.connect(dest);return p};
   const metal=(t,v,f=1,dc=1,dest=sfx)=>{[[2090,1,.10],[3370,.7,.08],[4730,.42,.055],[6910,.22,.035]].forEach(([h,a,d])=>tone(t,'sine',h*f,h*f,0,.16*v*a,d*dc,dest,.12));nz(t,'bandpass',5200*f,1.2,.20*v,.014,dest)};
+  const pad=adia((t,f,c,v,a,d,dest)=>{const o=ac.createOscillator(),gn=ac.createGain();o.type='triangle';o.frequency.value=f;o.detune.value=c;ponto(gn.gain,[[0,.0001],[a,v],[d*.6,.75*v],[d,.0001]],t,false);o.connect(gn);gn.connect(dest);send(gn,.4);o.start(t);o.stop(t+d+.05)});
+  // assobio de boca: tom puro com vibrato e um sopro junto
+  const silva=adia((t,f0,f1,d,v,dest)=>{const o=ac.createOscillator(),l=ac.createOscillator(),lg=ac.createGain(),gn=ac.createGain();o.type='sine';o.frequency.setValueAtTime(f0*.965,t);o.frequency.exponentialRampToValueAtTime(f0,t+.035);o.frequency.exponentialRampToValueAtTime(f1,t+d);l.frequency.value=5.6;ponto(lg.gain,[[0,0],[.10,0],[.22,f0*.008]],t,false);l.connect(lg);lg.connect(o.frequency);ponto(gn.gain,[[0,.0001],[.03,v],[Math.max(.04,d-.05),.8*v],[d+.03,.0001]],t,false);o.connect(gn);
+    const s=ac.createBufferSource(),fl=ac.createBiquadFilter(),sg=ac.createGain();s.buffer=noise;s.loop=true;fl.type='bandpass';fl.Q.value=9;fl.frequency.value=f0;sg.gain.value=.30;s.connect(fl);fl.connect(sg);sg.connect(gn);gn.connect(dest);send(gn,.3);[o,l].forEach(q=>{q.start(t);q.stop(t+d+.08)});s.start(t,rnd());s.stop(t+d+.08)});
   const S={
     // --- cadeado, chave e portão ---
     corrente:(t,v,{n=5,d=.26}={})=>{for(let i=0;i<n;i++)metal(t+d*i/n+rnd()*.03,v*(.5+.5*rnd())*(1-.35*i/n),.72+.5*rnd(),.8);nz(t,'bandpass',900,.9,.22*v,.05,sfx);tone(t,'triangle',190,140,.04,.18*v,.07,sfx)},
@@ -33,10 +38,25 @@ const SOM_BARRO=({ac,sfx,amb,tone,nz,whoosh,bell,thud,sub,crash,send,noise,rnd,a
     letra:(t,v)=>{thud(t,.30*v);nz(t,'bandpass',1300,.9,.22*v,.05,sfx)},
     estalo:(t,v,{f=1}={})=>{tone(t,'sine',330*f,720*f,.05,.20*v,.10,sfx,.05);nz(t,'bandpass',1900,1,.16*v,.03,sfx);tone(t+.05,'triangle',520*f,410*f,.03,.10*v,.06,sfx)},
     some:(t,v)=>whoosh(t,.42,.07*v,2200,500),
-    certo:(t,v)=>{bell(t,1318.5,.06*v);bell(t+.09,1760,.06*v)},
+    certo:(t,v,{f=1}={})=>{bell(t,1318.5*f,.06*v);bell(t+.09,1760*f,.06*v)},
     brilho:(t,v)=>[1568,1975.5,2637,3136].forEach((f,i)=>bell(t+i*.05,f,.03*v)),
     tique:(t,v,{f=1}={})=>{tone(t,'sine',1900*f,1500*f,.012,.16*v,.035,sfx,.15);nz(t,'bandpass',3300*f,2,.20*v,.014,sfx,.1);tone(t,'triangle',420*f,380*f,.01,.10*v,.03,sfx)},
+    // --- papel, bar e rua (Seu Zé) ---
+    folha:(t,v,{d=.24}={})=>{whoosh(t,d,.20*v,800,5200);nz(t+d*.85,'lowpass',520,.7,.26*v,.06,sfx)},
+    risco:(t,v,{d=.28}={})=>{sopro(t,'bandpass',2,[[0,1500],[d,3300]],[[0,.0001],[.025,.42*v],[d*.8,.36*v],[d,.0001]],sfx);const n=Math.round(d*70);for(let i=0;i<n;i++)nz(t+d*i/n,'bandpass',2200+rnd()*2200,3,.13*v*(.5+.5*rnd()),.010,sfx);tone(t+d,'triangle',250,150,.03,.16*v,.05,sfx);nz(t+d,'bandpass',1500,1,.14*v,.02,sfx)}, // lápis no papel, com a batida no fim
+    escreve:(t,v,{d=.8}={})=>{for(let x=0,i=0;x<d-.05;i++){const q=.06+rnd()*.075,c=i%2;sopro(t+x,'bandpass',2.2,[[0,c?2700:1700],[q,c?1800:3000]],[[0,.0001],[.012,(.20+.12*rnd())*v],[q*.8,.18*v],[q,.0001]],sfx);x+=q+rnd()*.03}},
+    copo:(t,v,{f=1}={})=>[[2350,1,.30],[3890,.5,.18],[6120,.22,.09]].forEach(([h,a,d])=>tone(t,'sine',h*f,h*f,0,.05*v*a,d,sfx,.25)),
+    piscada:(t,v)=>{tone(t,'sine',1568,2637,.05,.10*v,.12,sfx,.3);bell(t+.05,2637,.04*v)},
+    bengala:(t,v)=>{tone(t,'triangle',520,300,.02,.30*v,.06,sfx,.1);nz(t,'bandpass',1800,1.6,.30*v,.02,sfx);tone(t,'sine',140,80,.04,.20*v,.07,sfx)},
+    vapor:(t,v,{d=.8}={})=>sopro(t,'highpass',.7,[[0,2800],[d,5200]],[[0,.0001],[.04,.16*v],[d*.4,.09*v],[d,.0001]],sfx,.1),
+    asas:(t,v,{d=1.4}={})=>{const n=Math.round(d*24);for(let i=0;i<n;i++)nz(t+i/24,'bandpass',800+500*Math.sin(i*.5)**2,1.4,.12*v*Math.sin(Math.PI*(i+.5)/n),.016,sfx)},
+    quebra:(t,v)=>{nz(t,'lowpass',650,.7,.34*v,.06,sfx);for(let i=0;i<8;i++)nz(t+i*.02+rnd()*.012,'bandpass',900+rnd()*1900,1.3,v*(.34-.035*i),.016+.02*rnd(),sfx)}, // pão partido
+    arvore:(t,v,{d=.34}={})=>{for(let i=0;i<6;i++)nz(t+d*.75*(i/6)**1.4+rnd()*.012,'bandpass',600+rnd()*1100,2,.46*v*(.6+.4*rnd()),.03,sfx,.15);sopro(t,'bandpass',.9,[[0,1000],[d,300]],[[0,.0001],[d*.85,.46*v],[d+.05,.0001]],sfx,.1); // estala, cai e bate
+      thud(t+d,1.05*v);sub(t+d,.75*v,1.4);nz(t+d,'lowpass',800,.6,.75*v,.30,sfx,.3);sopro(t+d,'highpass',.6,[[0,2400],[1,1700]],[[0,.0001],[.03,.22*v],[.3,.10*v],[1,.0001]],sfx,.2)},
+    luz:(t,v,{d=3}={})=>[146.8,220,293.7,370,440,587.3].forEach((f,i)=>[-4,4].forEach(c=>pad(t,f,c,(i?.034:.05)*v,.35+.07*i,d,amb))), // acorde aberto e macio, em ré (tom do samba)
+    assobio:(t,v,{notas=[]}={})=>{const p=lado(-.15,amb);notas.forEach(([x,f,d,f1])=>silva(t+x,f,f1||f,d,.16*v,p))},
     // --- ambiente (baixa quando a voz fala) ---
+    grilo:(t,v,{d=3,x=-.5}={})=>{const p=lado(x,amb);for(let a=.05;a<d-.2;a+=.60+rnd()*.12)for(let i=0;i<4;i++)tone(t+a+i*.046,'sine',4300,4300,0,.030*v,.028,p,.15)},
     crepita:(t,v,{d=2}={})=>{const n=Math.round(d*11);for(let i=0;i<n;i++)nz(t+rnd()*d,'bandpass',1800+rnd()*3600,1.6,v*(.04+.14*rnd()**3),.006+.012*rnd(),amb)},
     fogo:(t,v,{x=540}={})=>{const p=lado((x-540)/620,amb);tone(t-.42,'sine',500,1700,.38,.03*v,.42,p);tone(t,'sine',130,42,.25,.55*v,.5,p,.3);nz(t,'lowpass',1100,.6,.60*v,.35,p,.4);nz(t,'highpass',2500,.5,.10*v,.5,p,.4,.02);for(let i=0;i<16;i++)nz(t+.22+rnd()*.85,'highpass',3500+rnd()*2500,.8,v*(.05+.10*rnd()),.012+rnd()*.02,p,.15)},
     palmas:(t,v,{d=3}={})=>{const n=Math.round(d*26);for(let i=0;i<n;i++){const u=i/n;nz(t+d*u+rnd()*.05,'bandpass',900+rnd()*1000,1.2,v*(.07+.09*rnd())*Math.min(1,u*8)*(1-u)**.6,.045+.03*rnd(),lado(rnd()*1.6-.8,amb),.25)}},

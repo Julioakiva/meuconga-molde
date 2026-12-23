@@ -124,7 +124,7 @@ function buildAudio(ac,out,T0,vo,mode){
     function ago(t,hi,v){const f=hi?1150:860;[[1,1,.32],[2.71,.3,.16],[4.9,.1,.09]].forEach(([m,a,d])=>tone(t,'sine',f*m,f*m,0,v*a,d,B.ago))}
     function choc(t,v){nz(t,'highpass',6800,.6,v,.055,B.choc,0,.018)}
     function apito(t,dur,v){const o=ac.createOscillator();o.type='sine';o.frequency.value=3050;const am=ac.createGain();const lfo=ac.createOscillator();lfo.type='square';lfo.frequency.value=27;const lg=ac.createGain();lg.gain.value=.45;
-      lfo.connect(lg);lg.connect(am.gain);am.gain.value=.55;const gn=ac.createGain();env(gn,t,v,.01,dur);o.connect(am);am.connect(gn);gn.connect(sfx);send(gn,.25);o.start(t);o.stop(t+dur+.05);lfo.start(t);lfo.stop(t+dur+.05)}
+      lfo.connect(lg);lg.connect(am.gain);am.gain.value=.55;const gn=ac.createGain();env(gn,t,v,.01,dur);o.connect(am);am.connect(gn);gn.connect(mode==='semtrilha'?music:sfx);sendM(gn,.25);o.start(t);o.stop(t+dur+.05);lfo.start(t);lfo.stop(t+dur+.05)}
     const CH=[[293.66,369.99,493.88,587.33],[311.13,369.99,440,493.88],[293.66,392,493.88,659.26],[277.18,392,440,659.26]];
     const BASS=[[73.42,110],[61.74,92.5],[82.41,123.47],[55,82.41]];
     const notes={};const nb=(f,d,br,dm)=>{const k=f+'_'+d;if(!notes[k])notes[k]=ksNote(ac,f,d,br,dm);return notes[k]};
@@ -135,10 +135,13 @@ function buildAudio(ac,out,T0,vo,mode){
     const PROG=[0,0,1,1,2,3,0,3],SIX=BEAT/4,END=DUR-.8,breq=tFinal-BEAT*2;
     const AGP=[[0,1],[2,1],[3,0],[5,0],[6,1],[8,1],[10,0],[11,0],[13,1],[14,0]],TAMB=[0,2,3,5,7,8,10,11,13,15],CAVP=[[0,.55,1],[2,1,0],[3,.6,1],[5,.95,0],[7,.7,1]];
     hit=(t,v,cr=1)=>{surdo(A(t),v,true);tamb(A(t),.5*v);caixa(A(t),.45*v);if(cr)nz(A(t),'highpass',4200,.5,.25*v*cr,1.6,music,.3)};
+    const palmaS=(t,v)=>[0,.011,.021].forEach(d=>nz(t+d,'bandpass',1150+rnd()*600,1.2,v*(d?.5:.8),.045,B.tamb));
     apito(A(.04),.42,.14);
-    for(let k=0;k*SIX<END-.001;k++){const t=k*SIX,T=A(t),i8=k%8,i16=k%16,bar=Math.floor(k/8);const hum=()=>(rnd()-.5)*.006;
-      if(t>=breq&&t<tFinal)continue; // breque antes do final
-      const full=t>=tMeio,lv=full?1:.5;
+    for(let k=0;k*SIX<END-.001;k++){const t=k*SIX,T=A(t),i8=k%8,i16=k%16,bar=Math.floor(k/8);const hum=()=>(rnd()-.5)*.006,z=trecho(t),modo=z&&z.modo;
+      if(t>=breq&&t<tFinal||modo==='nada')continue; // breque antes do final, ou parada pedida pelo pacote
+      if(modo==='doce'){const ch=[0,0,2,2][bar%4];if(i8===0||i8===3||i8===6)play(STRUM[ch][i8===3?1:0][0],T+hum(),i8?.24:.34,B.cav);if(i8===0)play(BN[ch][0],T,.56,B.baixo);if(i8===4){play(BN[ch][1],T,.44,B.baixo);surdo(T,.36,true)}if(k%2===0)choc(T+hum(),k%4===2?.07:.035);continue} // só cavaquinho, baixo e chocalho: parte de sentimento
+      if(modo==='festa'&&[0,3,6,10,13].includes(i16))palmaS(T+hum(),.34);
+      const full=z?modo!=='leve':t>=tMeio,lv=full?1:.5;
       if(i8===0)surdo(T,.55,false);if(i8===4)surdo(T,.95,true);if(i8===6&&bar%2===1)surdo(T,.35,false);
       if(TAMB.includes(i16))tamb(T+hum(),(i16%8===0?.38:.3)*lv);
       if(!full)continue;
