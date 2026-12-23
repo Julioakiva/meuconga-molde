@@ -8,7 +8,7 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TIPOS = ["gancho", "entidade", "palavra", "icones", "lista", "lados", "final", "papel", "barro"]
 ICONES = ['caminho','escudo','fogo','balanca','corrente','vela','coracao','chave','porta','folha','olho','estrela','casa','atabaque','raio','gira','x','check','maos']
 MARCA = {"*": "gold", "_": "lime", "~": "strike", "#": "red"}
-BPM = {"atabaque": 120, "sinos": 120, "samba": 100, "baiao": 100, "nenhuma": 120, "suspense": 80}
+BPM = {"atabaque": 120, "sinos": 120, "natal": 120, "samba": 100, "baiao": 100, "nenhuma": 120, "suspense": 80}
 ORDEM_JS = ["base", "legenda", "mundo", "personagem", "palcos", "icones", "cenas", "papel", "papel-cenas", "som", "ui"]
 PACOTES = {"virada": "barro-virada", "comanda": "barro-comanda", "vela": "barro-vela", "kao": "barro-kao",
            "natal": "barro-natal", "oke": "barro-oke", "laroie": "barro-laroie", "zepe": "barro-zepe"}  # "visual": "barro" + "pacote": quais cenas usar

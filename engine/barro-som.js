@@ -39,7 +39,7 @@ const SOM_BARRO=({ac,sfx,amb,tone,nz,whoosh,bell,thud,sub,crash,send,noise,rnd,a
     estalo:(t,v,{f=1}={})=>{tone(t,'sine',330*f,720*f,.05,.20*v,.10,sfx,.05);nz(t,'bandpass',1900,1,.16*v,.03,sfx);tone(t+.05,'triangle',520*f,410*f,.03,.10*v,.06,sfx)},
     some:(t,v)=>whoosh(t,.42,.07*v,2200,500),
     certo:(t,v,{f=1}={})=>{bell(t,1318.5*f,.06*v);bell(t+.09,1760*f,.06*v)},
-    brilho:(t,v)=>[1568,1975.5,2637,3136].forEach((f,i)=>bell(t+i*.05,f,.03*v)),
+    brilho:(t,v,{f:k=1}={})=>[1568,1975.5,2637,3136].forEach((f,i)=>bell(t+i*.05,f*k,.03*v)), // f afina com a música: 1.4983 combina com ré, 1.1225 com lá
     tique:(t,v,{f=1}={})=>{tone(t,'sine',1900*f,1500*f,.012,.16*v,.035,sfx,.15);nz(t,'bandpass',3300*f,2,.20*v,.014,sfx,.1);tone(t,'triangle',420*f,380*f,.01,.10*v,.03,sfx)},
     // --- papel, bar e rua (Seu Zé) ---
     folha:(t,v,{d=.24}={})=>{whoosh(t,d,.20*v,800,5200);nz(t+d*.85,'lowpass',520,.7,.26*v,.06,sfx)},
@@ -64,7 +64,7 @@ const SOM_BARRO=({ac,sfx,amb,tone,nz,whoosh,bell,thud,sub,crash,send,noise,rnd,a
     borbulha:(t,v,{d=1.2,n=9}={})=>{for(let i=0;i<n;i++){const f=170+rnd()*190;tone(t+d*(i+rnd()*.7)/n,'sine',f,f*(1.7+rnd()*.6),.05,.24*v*(.6+.4*rnd()),.06,sfx,.08)}},
     coracao:(t,v)=>[[0,1],[.17,.72]].forEach(([x,a])=>{tone(t+x,'sine',92,48,.07,.62*v*a,.13,sfx);nz(t+x,'lowpass',240,.8,.42*v*a,.06,sfx)}),
     trovao:(t,v,{d=1.5}={})=>{const V=[[0,.0001],[d*.3,1],[d*.48,.55],[d*.66,.85],[d,.0001]];sopro(t,'lowpass',.9,[[0,80],[d*.35,170],[d*.6,110],[d,70]],V.map(([a,k])=>[a,1.5*v*k]),sfx,.2);sopro(t,'bandpass',1.2,[[0,220],[d*.4,380],[d,200]],V.map(([a,k])=>[a,.30*v*k]),sfx,.25)},
-    aviso:(t,v)=>[[0,1174.7],[.11,1568]].forEach(([x,f])=>{tone(t+x,'sine',f,f,0,.11*v,.16,sfx,.2);tone(t+x,'triangle',f*2,f*2,0,.025*v,.07,sfx)}), // mensagem no celular
+    aviso:(t,v,{b=1568}={})=>[[0,1174.7],[.11,b]].forEach(([x,f])=>{tone(t+x,'sine',f,f,0,.11*v,.16,sfx,.2);tone(t+x,'triangle',f*2,f*2,0,.025*v,.07,sfx)}), // mensagem no celular
     xis:(t,v)=>[0,.10].forEach((x,i)=>{sopro(t+x,'bandpass',1.8,[[0,i?2600:1700],[.09,i?1500:3000]],[[0,.0001],[.012,.42*v],[.07,.34*v],[.09,.0001]],sfx);nz(t+x+.08,'lowpass',700,.7,.30*v,.05,sfx)}),
     // --- arco, flecha e bicho grande (Okê Arô) ---
     arco:(t,v,{d=.8}={})=>{sopro(t,'bandpass',3,[[0,260],[d,520]],[[0,.0001],[d*.3,.20*v],[d*.95,.34*v],[d,.0001]],sfx);const n=Math.round(d*13);for(let i=0;i<n;i++)nz(t+d*i/n+rnd()*.02,'bandpass',500+500*i/n+rnd()*200,4,.22*v*(.4+.6*i/n),.022,sfx)}, // corda que estica e range

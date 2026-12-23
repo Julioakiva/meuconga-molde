@@ -40,7 +40,7 @@ function buildAudio(ac,out,T0,vo,mode){
   // ---- efeitos ----
   const whoosh=adia(whoosh_);function whoosh_(t,d,v,f0=300,f1=3800){const s=ac.createBufferSource();s.buffer=noise;const fl=ac.createBiquadFilter();fl.type='bandpass';fl.Q.value=1.1;fl.frequency.setValueAtTime(f0,t);fl.frequency.exponentialRampToValueAtTime(f1,t+d);
     const gn=ac.createGain();gn.gain.setValueAtTime(0.0001,t);gn.gain.exponentialRampToValueAtTime(v,t+d*.75);gn.gain.exponentialRampToValueAtTime(0.0001,t+d+.1);s.connect(fl);fl.connect(gn);gn.connect(sfx);send(gn,.25);s.start(t,rnd());s.stop(t+d+.2)}
-  function bell(t,f,v){[[1,1,1.2],[2.76,.45,.6],[5.4,.2,.3]].forEach(([m,a,d])=>tone(t,'sine',f*m,f*m,0,v*a,d,sfx,.35))}
+  function bell(t,f,v){[[1,1,1.2],[2.76,.45,.6],[5.4,.2,.3]].forEach(([m,a,d])=>f*m<2e4&&tone(t,'sine',f*m,f*m,0,v*a,d,sfx,.35))}
   const riscoS=adia(riscoS_);function riscoS_(t,d,v){const s=ac.createBufferSource();s.buffer=noise;const fl=ac.createBiquadFilter();fl.type='bandpass';fl.Q.value=2.5;fl.frequency.setValueAtTime(1800,t);fl.frequency.linearRampToValueAtTime(3200,t+d);
     const gn=ac.createGain();gn.gain.setValueAtTime(0.0001,t);gn.gain.exponentialRampToValueAtTime(v,t+.02);gn.gain.setValueAtTime(v,t+d*.7);gn.gain.exponentialRampToValueAtTime(0.0001,t+d);s.connect(fl);fl.connect(gn);gn.connect(sfx);s.start(t,rnd());s.stop(t+d+.05)}
   function thud(t,v){tone(t,'sine',95,38,.18,v,.5,sfx,.1);nz(t,'lowpass',400,.7,v*.5,.12,sfx)}
@@ -57,7 +57,7 @@ function buildAudio(ac,out,T0,vo,mode){
   const fin=SC[SC.length-1],tFinal=fin.tipo==='final'?fin.t0:DUR;const iAb=SC[0].tipo==='abertura'?1:0,tMeio=SC.length>iAb+1?SC[iAb+1].t0:DUR;
   const MAPA=AS.visual==='barro'&&BARRO.trilha()||null,trecho=t=>{let m=-1;(MAPA||[]).forEach((x,i)=>{if(t>=x[0]-1e-6)m=i});return m<0?null:{modo:MAPA[m][1],u:(t-MAPA[m][0])/((MAPA[m+1]?MAPA[m+1][0]:DUR)-MAPA[m][0])}}; // pacote do visual "barro": como a música toca em cada trecho
   (MAPA||[]).forEach((x,i)=>{if(x[2]&&MAPA[i+1]){music.gain.setValueAtTime(i&&MAPA[i-1][2]||base,A(x[0]));music.gain.linearRampToValueAtTime(x[2],A(MAPA[i+1][0]-.01))}}); // 3º valor: volume a que a música chega no fim do trecho
-  if(estilo==='atabaque'||estilo==='sinos'){const SINO=estilo==='sinos';
+  if(estilo==='atabaque'||estilo==='sinos'||estilo==='natal'){const SINO=estilo==='sinos',NOEL=estilo==='natal';
     const bus={rum:pan(-.35),rumpi:pan(.05),le:pan(.38),agogo:pan(.55),palma:pan(-.15),xeq:pan(.25)};sendM(bus.rum,.2);sendM(bus.rumpi,.2);sendM(bus.le,.15);sendM(bus.agogo,.2);
     const MODES=[[1,1],[1.59,.55],[2.14,.35],[2.65,.22],[2.92,.16],[3.5,.08]];
     const membrane=adia(membrane_);function membrane_(t,f0,v,dcy,bright,dest,drop=1.06){
@@ -71,7 +71,7 @@ function buildAudio(ac,out,T0,vo,mode){
       s.connect(fl);fl.connect(gn);gn.connect(dest);s.start(t,rnd()*1.5);s.stop(t+.1)}
     function drum(name,t,kind,v){const F={rum:150,rumpi:205,le:285}[name],d=bus[name];t+=(rnd()-.5)*.012;v*=.9+rnd()*.2;
       if(kind==='B')membrane(t,F*.62,v*1.1,.55,.05,d,1.12);if(kind==='O')membrane(t,F,v,.42,.25,d);if(kind==='S')membrane(t,F*1.03,v*.8,.12,1,d,1.02);if(kind==='M')membrane(t,F*1.05,v*.55,.06,.45,d,1.0)}
-    const agogo=adia(agogo_);function agogo_(t,hi,v){const f=hi?1120:840;[[1,1,.35],[2.71,.35,.18],[4.9,.12,.1]].forEach(([m,a,d])=>{const o=ac.createOscillator(),gn=ac.createGain();o.type='sine';o.frequency.value=f*m;
+    const agogo=adia(agogo_);function agogo_(t,hi,v){if(NOEL)v*=.55;const f=NOEL?(hi?1174.7:880):hi?1120:840;[[1,1,.35],[2.71,.35,.18],[4.9,.12,.1]].forEach(([m,a,d])=>{const o=ac.createOscillator(),gn=ac.createGain();o.type='sine';o.frequency.value=f*m;
       gn.gain.setValueAtTime(0.0001,t);gn.gain.exponentialRampToValueAtTime(v*a,t+.002);gn.gain.exponentialRampToValueAtTime(0.0001,t+d);o.connect(gn);gn.connect(bus.agogo);o.start(t);o.stop(t+d+.05)})}
     const palma=adia(palma_);function palma_(t,v){for(let i=0;i<4;i++){const tt=t+i*.006+rnd()*.004;const s=ac.createBufferSource();s.buffer=noise;const fl=ac.createBiquadFilter();fl.type='bandpass';fl.frequency.value=1100+rnd()*500;fl.Q.value=1.1;
       const gn=ac.createGain();gn.gain.setValueAtTime(0.0001,tt);gn.gain.exponentialRampToValueAtTime(v*(i==3?1:.5),tt+.001);gn.gain.exponentialRampToValueAtTime(0.0001,tt+(i==3?.09:.012));s.connect(fl);fl.connect(gn);gn.connect(bus.palma);s.start(tt,rnd()*1.5);s.stop(tt+.15)}}
@@ -80,12 +80,34 @@ function buildAudio(ac,out,T0,vo,mode){
     hit=(t,v,cr=1)=>{drum('rum',A(t),'B',1.1*v);sub(A(t),.7*v,1.8);if(cr)crash(A(t),.22*v*cr)};
     const st=.125,AG=[[0,1],[2,1],[4,0],[6,0],[8,1],[10,1],[11,0],[13,0]];const rollIni=tFinal-1.0;
     const FA=AS.trilha_ini?AS.trilha_ini-.1:DUR-.6; // com música em arquivo, o atabaque para quando ela entra
+    // "Noite Feliz" (Franz Gruber, 1818, domínio público), em ré maior: caixinha de música, sopro macio, violão e guizos.
+    // A "valsa" é o ritmo original, sem tambor; as outras partes estão em 4 tempos, para o toque do atabaque encaixar.
+    // Quem diz qual parte toca e quando é o pacote: na trilha, trilha.canto=[[segundo,'parte'],…].
+    let guizo=()=>{};
+    if(NOEL){const CX=pan(.06),VI=pan(-.30),FL=pan(-.08),GZ=pan(.32),hz=n=>440*Math.pow(2,(n-69)/12);sendM(CX,.34);sendM(VI,.16);sendM(FL,.30);sendM(GZ,.12);
+      const caixa=(t,n,v,d)=>[[1,1,d],[2,.20,d*.55],[3.01,.07,d*.3],[4.02,.12,.22]].forEach(([m,a,dc])=>tone(A(t),'sine',hz(n)*m,hz(n)*m,0,v*a,dc,CX));
+      const flauta=adia((t,n,d,v)=>{const gn=ac.createGain(),lp=ac.createBiquadFilter(),vb=ac.createOscillator(),vg=ac.createGain();lp.type='lowpass';lp.frequency.value=2300;vb.frequency.value=5.1;vg.gain.setValueAtTime(0,t);vg.gain.linearRampToValueAtTime(hz(n)*.0035,t+.45);vb.connect(vg);
+        gn.gain.setValueAtTime(0.0001,t);gn.gain.linearRampToValueAtTime(v,t+.05);gn.gain.setValueAtTime(v,t+Math.max(.06,d-.12));gn.gain.linearRampToValueAtTime(0.0001,t+d+.06);[['triangle',1],['sine',.6]].forEach(([ty,a])=>{const o=ac.createOscillator(),og=ac.createGain();o.type=ty;o.frequency.value=hz(n);vg.connect(o.frequency);og.gain.value=a;o.connect(og);og.connect(lp);o.start(t);o.stop(t+d+.1)});lp.connect(gn);gn.connect(FL);vb.start(t);vb.stop(t+d+.1)});
+      const CD={},violao=adia((t,n,v)=>{const s=ac.createBufferSource();s.buffer=CD[n]||(CD[n]=ksNote(ac,hz(n),1.3,.38,.9965));const gn=ac.createGain();gn.gain.setValueAtTime(v,t);gn.gain.setTargetAtTime(0,t+.50,.20);s.connect(gn);gn.connect(VI);s.start(t)});
+      guizo=adia((t,v)=>[[5200,8,.09],[6700,10,.11],[8300,11,.08],[9900,10,.06]].forEach(([f,q,d],i)=>nz_(t+i*.006+rnd()*.007,'bandpass',f*(1+(rnd()-.5)*.05),q,.20*v*(1-.14*i),d,GZ,.10)));
+      const AC={D4:[50,57,62,66,69,66,62,57],D3:[50,57,62,66,62,57],A4:[45,52,57,61,67,61,57,52]};
+      const PARTES={valsa:{n:[[0,.75,81],[.75,.25,83],[1,.5,81],[1.5,1.5,78]],h:[[0,'D3'],[1.5,'D3']]},       // noite feliz, no ritmo original
+        feliz:{n:[[0,.75,81],[.75,.25,83],[1,1,81],[2,2,78]],h:[[0,'D4'],[2,'D4']]},                            // noite feliz
+        senhor:{n:[[0,1,88],[1,1,88],[2,2,85],[4,1,86],[5,1,86],[6,2,81]],h:[[0,'A4'],[2,'A4'],[4,'D4'],[6,'D4']]}, // ó Senhor, Deus de amor
+        paz:{n:[[0,.5,86],[.5,.5,81],[1,1,78],[2,.75,81],[2.75,.25,79],[3,1,76],[4,1.2,74],[5,.25,78,.55],[5.25,.25,81,.55],[5.5,.5,86,.6],[6,.5,88,.6],[6.5,.5,85,.55],[7,.5,81,.5],[7.5,.5,79,.45]],h:[[0,'D4'],[2,'A4'],[4,'D4'],[6,'A4']]}, // dorme em paz, ó Jesus + volta
+        fim:{n:[[0,.75,81],[.75,.25,83],[1,1,81],[2,1.6,78]],h:[[0,'D4'],[2,'D4']],acorde:[2,[62,66,69,74,78]]}};  // noite feliz, para terminar e emendar com o começo
+      ((MAPA&&MAPA.canto)||[[0,'feliz'],[4,'senhor'],[12,'paz']]).forEach(([t0,nome])=>{const pt=PARTES[nome],ok=t=>{const m=trecho(t);return t<DUR-.3&&!(m&&m.modo==='nada')};
+        pt.n.forEach(([a,d,n,q=1])=>{const t=t0+a;if(!ok(t))return;caixa(t,n,.150*q,d>=1?1.7:.72);if(q===1&&d>=.5)caixa(t+.012,n+12,.020,.5);flauta(A(t),n,d,.034*q)});
+        pt.h.forEach(([a,c])=>AC[c].forEach((n,i)=>{const t=t0+a+i*.25;if(ok(t))violao(A(t)+rnd()*.008,n,i===0?.30:.17+.03*rnd())}));
+        if(pt.acorde)pt.acorde[1].forEach((n,i)=>{const t=t0+pt.acorde[0]+i*.035;if(ok(t)){violao(A(t),n,.22);caixa(t,n+12,.045,1.3)}})})}
     for(let k=0;k*st<FA;k++){const t=k*st,i=k%16,bar=Math.floor(k/16),T=A(t),m=trecho(t),modo=m&&m.modo,festa=modo==='festa';
       if(modo==='nada')continue;
       if(SINO){ // caixinha de música em lá maior; no modo 'caixinha' ela toca sozinha
         const AR=[[440,659.3,554.4,659.3,740,659.3,554.4,493.9],[587.3,880,740,880,987.8,880,740,659.3],[440,659.3,554.4,880,740,659.3,554.4,659.3],[493.9,740,659.3,830.6,880,830.6,659.3,554.4]][bar%4];
         if(k%2===0){const f=AR[i/2]*2,q=i%8===0?1:.72;[[1,1,.85],[2,.18,.5],[4.02,.12,.22]].forEach(([m,a,d])=>tone(T,'sine',f*m,f*m,0,.042*q*a,d,bus.agogo,.35))}
         if(modo==='caixinha'){xeq(T,i%4===0?.02:.008);continue}}
+      if(NOEL){if(k%2===0)guizo(T,i%4===0?1:.5);if(modo==='caixinha')continue;
+        if(modo==='leve'){xeq(T,i%4===0?.03:.014);if(i===0||i===8)drum('rum',T,'B',i?.26:.42);if(i===6||i===14)drum('rumpi',T,'M',.30);if(i%4===2)drum('le',T,'M',.20);continue}}
       if(modo==='congo'){ // levada de encruzilhada: palmas na clave, grave firme
         if([0,3,6,10,12].includes(i))palma(T,i===0?.44:.34);if(i===0||i===7||i===8)drum('rum',T,'B',i===7?.5:.95);if(i===6||i===14)drum('rum',T,'O',.62);if(i===4||i===12)drum('rumpi',T,'O',.6);if(i===2||i===10||i===15)drum('rumpi',T,'S',.36);if(i%2===0)drum('le',T,i%4===2?'O':'M',i%4===2?.42:.28);
         if([0,4,6,10,14].includes(i))agogo(T,i===0||i===6?0:1,.06);xeq(T,i%4===0?.05:.024);continue}
@@ -105,7 +127,7 @@ function buildAudio(ac,out,T0,vo,mode){
     }
     // drone grave por baixo de tudo
     const dr=ac.createGain();const lp=ac.createBiquadFilter();lp.type='lowpass';lp.Q.value=2;lp.frequency.value=260;lp.connect(dr);dr.connect(music);sendM(dr,.25);
-    (SINO?[[110,'triangle'],[164.8,'triangle'],[220,'triangle'],[277.2,'triangle']]:[[55,'sawtooth'],[55.35,'sawtooth'],[82.4,'sawtooth'],[110,'triangle']]).forEach(([f,ty])=>{const o=ac.createOscillator();o.type=ty;o.frequency.value=f;o.connect(lp);o.start(A(0));o.stop(A(DUR))});
+    (NOEL?[[146.8,'triangle'],[220,'triangle'],[293.7,'triangle']]:SINO?[[110,'triangle'],[164.8,'triangle'],[220,'triangle'],[277.2,'triangle']]:[[55,'sawtooth'],[55.35,'sawtooth'],[82.4,'sawtooth'],[110,'triangle']]).forEach(([f,ty])=>{const o=ac.createOscillator();o.type=ty;o.frequency.value=f;o.connect(lp);o.start(A(0));o.stop(A(DUR))});
     dr.gain.setValueAtTime(0.0001,A(0));dr.gain.linearRampToValueAtTime(.06,A(1.5));if(AS.trilha_ini){dr.gain.setValueAtTime(.06,A(FA-.8));dr.gain.linearRampToValueAtTime(0.0001,A(FA))}else{dr.gain.setValueAtTime(.06,A(Math.max(1.6,tFinal-1)));dr.gain.linearRampToValueAtTime(.07,A(tFinal));dr.gain.linearRampToValueAtTime(.05,A(DUR-.8));dr.gain.linearRampToValueAtTime(0.0001,A(DUR))}
   } else if(estilo==='baiao'){
     // baião de zabumba, triângulo e viola, em ré (quarta aumentada e sétima menor, o jeito nordestino). Modos: leve (só triângulo e viola) | toque | festa | nada

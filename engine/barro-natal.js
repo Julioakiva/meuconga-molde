@@ -86,15 +86,17 @@ const casarao=(p,v,t)=>{K.luz=FORA;C.parede(MURO,{id:'fachN'});const JW=356,JH=2
 /* ---------- capa ---------- */
 const capa={sombra:{topo:'60,8,12',ft:.25,base:'40,6,10',fb:.45,fv:.18},f(p,t){g.save();g.translate(540,1000);g.scale(1.10,1.10);g.translate(-540,-1010);janela({ab:1,fn(){K.luz=DENTRO;salaN();brilho(720,900,560,'#ffe2a0',.7);conga(290,1352,1.0,0);arvoreN(792,1372,1.02,1.2);ato(p,'capaN',{n:EU,x:540,y:1720,e:1.10,larg:440,faz:[[0,['pensa',{cara:'duvida',cab:[-.02,.10,.14],olhar:[.35,-.35]}]]],op:{sem:10,semPisca:1}},{sombra:0})}});g.restore();L('UMBANDISTA',1192,150,CREME,900);L('COMEMORA',1338,140,CREME,820);L('NATAL?',1494,176,OURO,760)}};
 /* ---------- música e sons ---------- */
-const trilha=P=>[[0,'caixinha'],[P[1].t0,'nada'],[fala(1,'sim')-.05,'toque'],[P[2].t0,'caixinha'],[P[3].t0-.02,'toque'],[P[4].t0,'caixinha'],[P[6].t0,'toque'],[P[7].t0,'caixinha'],[fala(7,'é')+.45,'festa']];
+// a pergunta vem com "Noite Feliz" em caixinha de música; no "sim!" ela vira toque de terreiro; na cena do terreiro fechado o tambor cala
+const trilha=P=>{const S=fala(1,'sim')-.12,o=[[0,'caixinha'],[P[1].t0,'nada'],[S,'toque'],[P[2].t0,'leve'],[P[3].t0-.02,'toque'],[P[4].t0,'leve'],[P[5].t0,'caixinha'],[P[6].t0,'toque'],[P[7].t0,'leve'],[fala(7,'é')+.45,'festa']],r=Math.ceil(S/2)*2;
+  o.canto=[[0,'valsa'],[r,'feliz'],[r+4,'senhor'],[r+12,'paz'],[r+20,'fim']];return o};
 function sons(P){const o=[],e=(n,v,k,f=1,op)=>o.push([P[n-1].t0+v,k,f,op]),w=(n,c,p,q)=>fala(c,p,q||1)-P[n-1].t0,dur=n=>P[n-1].t1-P[n-1].t0;[2,3,4,5,6,8].forEach(n=>e(n,-.12,'veneziana',.6));
-  /* 1 */e(1,.02,'veneziana',1.3);e(1,.12,'brilho',1.4);e(1,.46,'pano',.35,{d:.3});e(1,w(1,0,'Natal')-.06,'estalo',.9);
-  /* 2 */const S=w(2,1,'sim');e(2,S-.05,'letra',1.4);e(2,S,'palmas',.9,{d:1.1});e(2,S+.02,'brilho',1);
-  /* 3 */const Ox=w(3,2,'Oxalá'),J=w(3,2,'Jesus');e(3,Ox-.22,'asas',.9,{d:.7});e(3,Ox-.10,'luz',.7,{d:2.2,f:1.4983});e(3,w(3,2,'ligado')-.05,'sobe',.5,{d:.6});e(3,J-.05,'brilho',1.5);
-  /* 4 */const V5=w(4,3,'25');for(let x=Math.ceil((P[3].t0+.02)/.25)*.25;x<P[3].t1-.1;x+=.25)o.push([x,'tambor',.16,{cr:0,calado:0}]);e(4,V5-.18,'folha',1.2,{d:.3});e(4,V5+.10,'certo',1.2);
-  /* 5 */const D=w(5,4,'doação');e(5,D-.08,'letra',.9);e(5,D+.05,'pano',.5,{d:.5});e(5,D+.62,'maos',.7);e(5,w(5,4,'precisa')+.05,'certo',.9);e(5,.2,'passaro',.7,{x:-.4});
+  /* 1 */e(1,.02,'veneziana',1.3);e(1,.12,'brilho',1.4,{f:1.4983});e(1,.46,'pano',.35,{d:.3});e(1,w(1,0,'Natal')-.06,'estalo',.9);
+  /* 2 */const S=w(2,1,'sim');e(2,S-.05,'letra',1.4);e(2,S,'palmas',.9,{d:1.1});e(2,S+.02,'brilho',1,{f:1.4983});
+  /* 3 */const Ox=w(3,2,'Oxalá'),J=w(3,2,'Jesus');e(3,Ox-.22,'asas',.9,{d:.7});e(3,Ox-.10,'luz',.7,{d:2.2});e(3,w(3,2,'ligado')-.05,'sobe',.5,{d:.6});e(3,J-.05,'brilho',1.5,{f:1.1225});
+  /* 4 */const V5=w(4,3,'25');for(let x=Math.ceil((P[3].t0+.02)/.25)*.25;x<P[3].t1-.1;x+=.25)o.push([x,'tambor',.16,{cr:0,calado:0}]);e(4,V5-.18,'folha',1.2,{d:.3});e(4,V5+.10,'certo',1.2,{f:1.3348});
+  /* 5 */const D=w(5,4,'doação');e(5,D-.08,'letra',.9);e(5,D+.05,'pano',.5,{d:.5});e(5,D+.62,'maos',.7);e(5,w(5,4,'precisa')+.05,'certo',.9,{f:1.3348});e(5,.2,'passaro',.7,{x:-.4});
   /* 6 */const V=w(6,5,'volta'),A=w(6,5,'Ano');for(let x=.2;x<1.5;x+=.31)e(6,x,'passo',.45);e(6,V-.02,'caixa',1);[[A-.05,340],[A+.28,740],[A+.62,560],[A+.95,820]].forEach(([x,X],i)=>e(6,x,'fogo',.7-.08*i,{x:X}));
-  /* 7 */e(7,.02,'pano',.9,{d:.55});e(7,.60,'brilho',1.5);e(7,w(7,6,'jeito')-.10,'letra',.8);
-  /* 8 */const F=w(8,7,'é')+.32;e(8,w(8,7,'sua')-.14,'estalo',.8);e(8,w(8,7,'como')-.08,'letra',.9);[0,1,2].forEach(i=>e(8,F+.12+i*.30,'estalo',1,{f:[.8,1,1.26][i]}));e(8,F+.95,'aviso',.9);e(8,F+2.38,'brilho',1.2);
+  /* 7 */e(7,.02,'pano',.9,{d:.55});e(7,.60,'brilho',1.5,{f:1.4983});e(7,w(7,6,'jeito')-.10,'letra',.8);
+  /* 8 */const F=w(8,7,'é')+.32;e(8,w(8,7,'sua')-.14,'estalo',.8);e(8,w(8,7,'como')-.08,'letra',.9);[0,1,2].forEach(i=>e(8,F+.12+i*.30,'estalo',1,{f:[.8,1,1.26][i]}));e(8,F+.95,'aviso',.9,{b:1760});e(8,F+2.38,'brilho',1.2,{f:1.4983});
   return o}
 return {vivo:1,trilha,sons,capa,fontes:['Caprasimo'],luz:FORA,luzTopo:CLARA,planos,legY:1530,legCor:'#ffd04d',legTinta:'#4a0f14',arroba:'#fff0d2',arrobaY:130,sombra:{topo:'60,8,12',ft:.40,base:'40,6,10',fb:.60,fv:.30}}})();

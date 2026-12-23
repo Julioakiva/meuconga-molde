@@ -201,6 +201,9 @@ Serve para testar um tema. Se ele passar de 500 visualizações sem tráfego, vi
 - `trilha` diz como o atabaque toca em cada trecho. Ex.: `[[0,'pulso'],[6,'toque'],[52,'conta',1.1],[58,'rufo',1.35],[60,'festa']]` = coração, toque, contagem que cresce, rufo e festa.
 - No samba os trechos são outros: `leve` (só surdo e tamborim), `cheio`, `doce` (cavaquinho, baixo e chocalho, para parte de sentimento), `nada` (silêncio, para destacar um som) e `festa` (com palmas). `trilha` também pode ser uma função, `P=>[[P[7].t0,'doce'],…]`, para seguir os cortes das cenas.
 - Dois ritmos novos em `"musica"`: `sinos` (atabaque com caixinha de música; o modo `caixinha` deixa só ela) e `baiao` (zabumba, triângulo e viola; modos `leve`, `toque`, `festa` e `nada`). No atabaque, o modo `congo` é a levada de encruzilhada.
+- `"musica": "natal"` toca **"Noite Feliz"** (melodia de 1818, domínio público) em caixinha de música, violão, guizos e atabaque. Os trechos são `caixinha` (sem tambor), `leve`, `toque`, `festa` e `nada`. As partes da melodia vão em `trilha.canto`: `[[0,'valsa'],[4,'feliz'],[8,'senhor'],[16,'paz'],[24,'fim']]`, sempre em segundo par. Exemplo em `barro-natal.js`.
+- Melodia conhecida pede efeito afinado: `brilho`, `certo` e `estalo` aceitam `{f:…}`, e `aviso` aceita `{b:…}`. Em ré, use `brilho` com `f:1.4983` e `certo` com `f:1.3348`.
+- Trocar só a música não exige gravar a imagem de novo: gere o som e junte com o `video.mp4` que já existe.
 - Efeitos novos: `arco`, `solta`, `zunido`, `crava`, `asa`, `grito` (flecha e pássaro), `carimbo`, `selo`, `caixa` (carta e correio), `veneziana`, `prensa` (carimbo de gravura) e `maraca`.
 - Na `trilha`, não comece o modo `toque` no segundo 0 (o tambor cairia antes do começo e o som não sai): use `[0,'nada'],[.15,'toque']`.
 - Ao prender um título numa palavra com `fala(cena,'palavra')`, evite palavras curtas como "é": o acento é ignorado e ele acha o primeiro "e" da frase, então o título entra cedo demais. Prenda numa palavra maior.
@@ -276,4 +279,5 @@ Conferir toda folha de cenas com estas perguntas antes de gerar:
 - Pessoa negra com moeda, preço, corrente ou a palavra "vendido" lembra escravidão. Não usar.
 - Barba branca em rosto negro: desenhar em tufos, passando do queixo. Uma faixa clara em volta da boca vira caricatura racista.
 - X vermelho só no que é mesmo proibido ou perigoso (dormir com vela acesa). Nunca em cima de vela, oferenda ou guia.
+- Não usar "Bate o Sino" (Jingle Bells): a música estreou em 1857 num teatro de Boston conhecido por shows racistas, com brancos pintados de preto.
 - A pergunta final precisa de pelo menos 3 segundos na tela, e o pedido de comentário, 2.
