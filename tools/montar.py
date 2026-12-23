@@ -10,7 +10,7 @@ ICONES = ['caminho','escudo','fogo','balanca','corrente','vela','coracao','chave
 MARCA = {"*": "gold", "_": "lime", "~": "strike", "#": "red"}
 BPM = {"atabaque": 120, "samba": 100, "nenhuma": 120, "suspense": 80}
 ORDEM_JS = ["base", "legenda", "mundo", "personagem", "palcos", "icones", "cenas", "papel", "papel-cenas", "som", "ui"]
-PACOTES = {"virada": "barro-virada", "comanda": "barro-comanda", "vela": "barro-vela"}  # "visual": "barro" + "pacote": quais cenas usar
+PACOTES = {"virada": "barro-virada", "comanda": "barro-comanda", "vela": "barro-vela", "kao": "barro-kao"}  # "visual": "barro" + "pacote": quais cenas usar
 FIGS = {}
 CENARIOS = {}
 def usa_cenario(nome):

@@ -26,3 +26,5 @@ ELENCO.euB={...ELENCO.eu,cor:'#fdfbf4',cor2:'#fdfbf4',botao:'#d9ccb4',calca:'#3a
 ELENCO.zeC={...ELENCO.ze,chapeu:null};
 // o senhor da mesa: gente simples, roupa gasta (não confundir com o Preto Velho, que é guia)
 ELENCO.senhor={mand:94,nar:1.12,boch:.95,esc:.96,pele:'#c48c60',velho:1,cabelo:'careca',corC:'#a39c90',corSob:'#8f887c',barba:'cheia',iris:'#5a4632',roupa:'camisa',cor:'#7f8a78',botao:'#4a4a40',calca:'#5a5348',manga:'longa',pe:'sapato',sapato:'#4a3a2c'};
+// o rapaz do Kaô: roupa branca de terreiro e a guia marrom de Xangô
+ELENCO.amigoB={...ELENCO.amigo,roupa:'camisa',cor:'#fffaf0',cor2:'#fffaf0',botao:'#d9ccb4',manga:'media',calca:'#f1e8d4',pe:'sandalia',sapato:'#8a5a34',guias:[['#6b3a1c','#6b3a1c','#ffffff']]};

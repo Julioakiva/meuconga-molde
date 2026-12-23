@@ -1,0 +1,75 @@
+{
+  "titulo": "Kaô Kabecilê: você sabe o que está dizendo?",
+  "visual": "barro",
+  "pacote": "kao",
+  "fontes": [
+    "alfa-slab-one"
+  ],
+  "musica": "atabaque",
+  "segurar_final": 3.6,
+  "cenas": [
+    {
+      "tipo": "barro",
+      "fala": "Você fala | *Kaô Kabecilê.* | Mas *sabe* | o que está *dizendo?*",
+      "respiro": 0.28
+    },
+    {
+      "tipo": "barro",
+      "fala": "Está *saudando* | um *rei.*",
+      "respiro": 0.52
+    },
+    {
+      "tipo": "barro",
+      "fala": "É a saudação | de *Xangô* | na *Umbanda,* | e vem do *iorubá,* | uma língua da *África.*",
+      "respiro": 0.28
+    },
+    {
+      "tipo": "barro",
+      "fala": "Segundo a *tradição,* | ele foi *rei* mesmo, | na cidade de *Oyó.*",
+      "respiro": 0.3
+    },
+    {
+      "tipo": "barro",
+      "fala": "E é o orixá | da *justiça.* | O machado dele, | o *oxê,* | tem *dois lados.*",
+      "respiro": 0.32
+    },
+    {
+      "tipo": "barro",
+      "fala": "É aí que muita gente | se *engana.* | Pede justiça | contra o *outro,* | e *esquece* que o machado | *corta* dos *dois lados.* | Xangô olha | o *seu* também.",
+      "respiro": 0.4
+    },
+    {
+      "tipo": "barro",
+      "fala": "Quer que ele cobre | quem *te enganou?* | Lembra também | de quem *você* | já *enganou.*",
+      "respiro": 0.36
+    },
+    {
+      "tipo": "barro",
+      "fala": "Não é pra ter *medo.* | É pra falar | com *verdade.*",
+      "respiro": 0.36
+    },
+    {
+      "tipo": "barro",
+      "fala": "Então, antes de dizer *Kaô,* | se pergunta: | eu tô sendo *justo?*",
+      "respiro": 0.55
+    },
+    {
+      "tipo": "barro",
+      "fala": "Em *muitas casas,* | o dia dele | é a *quarta-feira,* | e a cor | é o *marrom.*",
+      "respiro": 0.28
+    },
+    {
+      "tipo": "barro",
+      "fala": "A *tradução* | e o jeito de *falar* | *mudam* de terreiro | pra terreiro. | O *respeito* | é o *mesmo.*",
+      "respiro": 0.42
+    },
+    {
+      "tipo": "barro",
+      "fala": "E *você,* | como *fala?* | *Escreve* aqui.",
+      "respiro": 3.6,
+      "legenda_fora": [
+        3
+      ]
+    }
+  ]
+}

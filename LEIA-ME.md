@@ -147,9 +147,9 @@ Colagem animada quadro a quadro, sem luz verde nem raios, e sem precisar de víd
 
 ## Visual de massinha (`"visual": "barro"`)
 
-Cenários de massa de modelar desenhados por código, com o **elenco próprio do canal** atuando dentro deles. Um plano novo a cada 3 a 4 segundos, sempre fazendo o que a frase diz. Exemplos: `receitas/virada-ultimo-minuto.json`, `receitas/ze-comanda.json` e `receitas/vela-apagou.json`.
+Cenários de massa de modelar desenhados por código, com o **elenco próprio do canal** atuando dentro deles. Um plano novo a cada 3 a 4 segundos, sempre fazendo o que a frase diz. Exemplos: `receitas/virada-ultimo-minuto.json`, `receitas/ze-comanda.json`, `receitas/vela-apagou.json` e `receitas/kao-kabecile.json`.
 
-- `"pacote"`: qual conjunto de cenas usar (`virada`, `comanda` ou `vela`). Cada pacote é um arquivo `engine/barro-<nome>.js` com cores, luz e planos próprios, para um vídeo não ficar igual ao outro.
+- `"pacote"`: qual conjunto de cenas usar (`virada`, `comanda`, `vela` ou `kao`). Cada pacote é um arquivo `engine/barro-<nome>.js` com cores, luz e planos próprios, para um vídeo não ficar igual ao outro.
 - `"fontes"`: a letra dos títulos, da pasta `fontes/` (`lilita-one`, `bowlby-one`, `titan-one` ou `chango`).
 - `"ate"` numa cena: segundo exato em que ela termina. A Virada usa `60` para o portão abrir na meia-noite.
 - `./fazer.sh receitas/<nome>.json --previa` monta a **folha de cenas**: uma imagem parada por plano, com o segundo e a frase falada. É ela que se aprova antes de gerar o vídeo.
@@ -180,6 +180,9 @@ Personagens 3D nossos, sempre os mesmos de um vídeo para o outro: Exu, Seu Zé,
 - No pacote, `sons(P)` lista o que toca: `[segundo,'tipo',volume]`. Use os mesmos tempos do movimento (`fala(...)`, começo da cena), para som e imagem não se separarem.
 - `trilha` diz como o atabaque toca em cada trecho. Ex.: `[[0,'pulso'],[6,'toque'],[52,'conta',1.1],[58,'rufo',1.35],[60,'festa']]` = coração, toque, contagem que cresce, rufo e festa.
 - No samba os trechos são outros: `leve` (só surdo e tamborim), `cheio`, `doce` (cavaquinho, baixo e chocalho, para parte de sentimento), `nada` (silêncio, para destacar um som) e `festa` (com palmas). `trilha` também pode ser uma função, `P=>[[P[7].t0,'doce'],…]`, para seguir os cortes das cenas.
+- Na `trilha`, não comece o modo `toque` no segundo 0 (o tambor cairia antes do começo e o som não sai): use `[0,'nada'],[.15,'toque']`.
+- Ao prender um título numa palavra com `fala(cena,'palavra')`, evite palavras curtas como "é": o acento é ignorado e ele acha o primeiro "e" da frase, então o título entra cedo demais. Prenda numa palavra maior.
+- O pacote `kao` tem peças que servem em outros vídeos: `pedreira`, `oxe` (machado de dois lados), `balanca` com gente em cima dos pratos, `coroa`, `fogueira`, `mapa` da África, `balao` de fala, `folhinha` da semana e `espelho`.
 - Barra do topo (1, 2, 3...): prenda a troca ao número da cena (como `PASSO` em `barro-vela.js`), não à fala. A fala vira um pouco antes do corte e a barra piscaria na cena errada.
 - Antes de gravar o vídeo inteiro, desenhe quadros soltos de todas as cenas e conserte tudo de uma vez: gravar leva minutos, um quadro leva um segundo.
 - Câmera por cena: `zoom:[1,1.05]` aproxima devagar. Para abrir ou fechar numa palavra, use `cam:(v,p)=>tamanho`, com `v` em segundos dentro da cena (exemplo na cena 4 de `barro-vela.js`) e o maior valor em `zoom`.
