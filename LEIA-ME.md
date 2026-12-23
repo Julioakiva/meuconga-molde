@@ -268,6 +268,9 @@ Música inteira, com refrão que se repete:
 - Texto do post com até 5 hashtags e a pergunta no fim.
 - O primeiro comentário é escrito pelo próprio canal assim que o vídeo entra no ar, com as respostas prontas para a pessoa copiar. Não dependa de fixar comentário: nem toda conta tem essa opção.
 - O TikTok não troca o horário de um vídeo já programado: apague e programe de novo.
+- Todo vídeo sai com dois textos: um para o TikTok e outro para o YouTube Shorts.
+- YouTube Shorts: título de até 100 letras, com a pergunta ou a palavra que a pessoa procura logo no começo. Descrição com o resumo do vídeo, a pergunta e 3 hashtags. Não escrever "hoje é quinta" ali, porque o vídeo continua aparecendo depois.
+- No YouTube, marcar "Não é conteúdo para crianças": a outra opção desliga os comentários. Subir o arquivo original, não o baixado do TikTok, que vem com a marca d'água.
 
 ## Cuidados de fundamento e de imagem
 
