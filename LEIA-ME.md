@@ -187,6 +187,14 @@ Personagens 3D nossos, sempre os mesmos de um vídeo para o outro: Exu, Seu Zé,
 - Mudou uma cena só? Refaça apenas ela: `node tools/render.js trabalho/<nome>/index.html trabalho/<nome>/video.mp4 4 --cenas 5` e depois `./fazer.sh receitas/<nome>.json --som`.
 - Versão sem o atabaque (só voz e efeitos), para pôr um toque do TikTok por cima: `node tools/audio.js trabalho/<nome>/index.html saida.wav semtrilha`.
 
+### Conferir antes de postar
+
+`./conferir.sh <nome>` confere um vídeo de massinha já gravado em cerca de meio minuto: voz contra o fundo em cada cena, sons encobertos, quadros parados, saltos na imagem e texto em cima de texto. As folhas com 2 quadros por segundo ficam em `trabalho/<nome>/conferir/`.
+
+- Som: `sobra` é quanto a voz passa do fundo. Abaixo de 5, abaixe o efeito daquela cena. Cena curta com um efeito forte de propósito (como a chama apagando) pode ficar perto de zero, se a palavra já tiver terminado.
+- Saltos: a troca da palavra na legenda aparece na lista e é normal. Só preocupa se o desenho pular.
+- Quadros soltos, antes de gravar: `node tools/conferir/quadros.cjs trabalho/<nome>/index.html quadros.jpg "2:.1,.6;3:.4"` (cena 2 aos 0,1 e 0,6 s; cena 3 aos 0,4 s).
+
 ## Música em arquivo
 
 Coloque o mp3 em `audios/` (essa pasta não vai para o GitHub) e aponte na receita: `"trilha_arquivo": "audios/nome.mp3"`, com um destes:
