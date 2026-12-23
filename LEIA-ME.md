@@ -176,10 +176,13 @@ Personagens 3D nossos, sempre os mesmos de um vídeo para o outro: Exu, Seu Zé,
 
 ### Sons, capa e conserto rápido
 
-- Cada movimento tem o seu som, feito por código (sem arquivo e sem direito autoral). Os tipos ficam em `engine/barro-som.js`: cadeado, corrente, chave, passo, arrasto, respiração, portão, fogos, palmas...
+- Cada movimento tem o seu som, feito por código (sem arquivo e sem direito autoral). Os tipos ficam em `engine/barro-som.js`: cadeado, corrente, chave, passo, arrasto, respiração, portão, fogos, palmas, vento, ventilador, fósforo, chama que acende e apaga, cera, trovão, batida do coração...
 - No pacote, `sons(P)` lista o que toca: `[segundo,'tipo',volume]`. Use os mesmos tempos do movimento (`fala(...)`, começo da cena), para som e imagem não se separarem.
 - `trilha` diz como o atabaque toca em cada trecho. Ex.: `[[0,'pulso'],[6,'toque'],[52,'conta',1.1],[58,'rufo',1.35],[60,'festa']]` = coração, toque, contagem que cresce, rufo e festa.
 - No samba os trechos são outros: `leve` (só surdo e tamborim), `cheio`, `doce` (cavaquinho, baixo e chocalho, para parte de sentimento), `nada` (silêncio, para destacar um som) e `festa` (com palmas). `trilha` também pode ser uma função, `P=>[[P[7].t0,'doce'],…]`, para seguir os cortes das cenas.
+- Barra do topo (1, 2, 3...): prenda a troca ao número da cena (como `PASSO` em `barro-vela.js`), não à fala. A fala vira um pouco antes do corte e a barra piscaria na cena errada.
+- Antes de gravar o vídeo inteiro, desenhe quadros soltos de todas as cenas e conserte tudo de uma vez: gravar leva minutos, um quadro leva um segundo.
+- Câmera por cena: `zoom:[1,1.05]` aproxima devagar. Para abrir ou fechar numa palavra, use `cam:(v,p)=>tamanho`, com `v` em segundos dentro da cena (exemplo na cena 4 de `barro-vela.js`) e o maior valor em `zoom`.
 - `capa` no pacote é uma cena só para a capa. Para ver: `node tools/folha.js trabalho/<nome>/index.html --capa capa.jpg`. Com `sombra:{ft,fb,fv}` dentro dela dá para clarear o topo, o pé e as bordas só na capa.
 - Mudou uma cena só? Refaça apenas ela: `node tools/render.js trabalho/<nome>/index.html trabalho/<nome>/video.mp4 4 --cenas 5` e depois `./fazer.sh receitas/<nome>.json --som`.
 - Versão sem o atabaque (só voz e efeitos), para pôr um toque do TikTok por cima: `node tools/audio.js trabalho/<nome>/index.html saida.wav semtrilha`.
