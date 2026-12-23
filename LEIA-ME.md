@@ -186,6 +186,7 @@ Personagens 3D nossos, sempre os mesmos de um vídeo para o outro: Exu, Seu Zé,
 - Barra do topo (1, 2, 3...): prenda a troca ao número da cena (como `PASSO` em `barro-vela.js`), não à fala. A fala vira um pouco antes do corte e a barra piscaria na cena errada.
 - Antes de gravar o vídeo inteiro, desenhe quadros soltos de todas as cenas e conserte tudo de uma vez: gravar leva minutos, um quadro leva um segundo.
 - Câmera por cena: `zoom:[1,1.05]` aproxima devagar. Para abrir ou fechar numa palavra, use `cam:(v,p)=>tamanho`, com `v` em segundos dentro da cena (exemplo na cena 4 de `barro-vela.js`) e o maior valor em `zoom`.
+- Na tela de publicar, o TikTok mostra só o meio da capa: da altura 305 até a 1612. Deixe o título inteiro, com acento, entre 340 e 1570, senão ele aparece cortado.
 - `capa` no pacote é uma cena só para a capa. Para ver: `node tools/folha.js trabalho/<nome>/index.html --capa capa.jpg`. Com `sombra:{ft,fb,fv}` dentro dela dá para clarear o topo, o pé e as bordas só na capa.
 - Mudou uma cena só? Refaça apenas ela: `node tools/render.js trabalho/<nome>/index.html trabalho/<nome>/video.mp4 4 --cenas 5` e depois `./fazer.sh receitas/<nome>.json --som`.
 - Versão sem o atabaque (só voz e efeitos), para pôr um toque do TikTok por cima: `node tools/audio.js trabalho/<nome>/index.html saida.wav semtrilha`.
