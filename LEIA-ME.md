@@ -191,7 +191,7 @@ Serve para testar um tema. Se ele passar de 500 visualizações sem tráfego, vi
 `const {onda,jan,balao}=PECAS;` traz: `titulo` (letra que se ajusta à largura), `balao` de fala, `aneis` de som, `chuva` (folhas, penas, papel picado), `poeirao`, `clarao`, `treme` (câmera treme), `mola` (vai e balança até parar), `onda` e `jan` (sobe e desce no tempo certo), `W` (segundo em que uma palavra é dita), `estrela`, `pomba`, `espada` (espada-de-são-jorge, com a cor da beirada), `mar`, `calcadao` (Copacabana), `atab` (atabaque), `SG` (mão que segura vela ou flor), `comVelas` (gente com as velas acesas), `ventania` e `folhasV` (folhas no vento).
 
 - `letreiro` e `placa` entram numa fila e são desenhados por último: ignoram o giro e o tamanho de `C.em`. Use a posição na tela. Para escrever dentro de um objeto que gira (carta, cartaz), use `chapado(...,{conta:false})`.
-- Esses textos também **não seguem a aproximação da câmera**. Moldura ou placa desenhada com `poe` atrás deles sobe, e o texto encosta na borda. Desfaça a aproximação só nela, como `fixo` em `barro-espada.js` e `borda` em `barro-branco.js`. Risco por cima da palavra só aparece se ela tiver `{conta:false}`.
+- Esses textos também **não seguem a aproximação da câmera**. Moldura ou placa desenhada com `poe` atrás deles sobe, e o texto encosta na borda. Desfaça a aproximação só nela com `PECAS.fixo(p,()=>poe(...))` (exemplos: `barro-espada.js` e o placar de `barro-saudacoes.js`). Risco por cima da palavra só aparece se ela tiver `{conta:false}`.
 - Peça lisa, com cara de papel impresso: `{r:[3],alt:[0]}`. Com vários raios e `alt:[0]` ela sai preta.
 - Metade de um personagem e metade de outro: `g.save();g.beginPath();g.rect(...);g.clip();ato(...);g.restore()`, uma vez para cada lado (exemplo: `meio` em `barro-zepe.js`).
 - Personagem andando com o cenário passando: `cam=Wk.raiz(v)[0]*e*.86`, o personagem em `x:250-cam` e o chão deslocado em `-cam` (cena 6 de `barro-zepe.js`).
@@ -227,6 +227,7 @@ Serve para testar um tema. Se ele passar de 500 visualizações sem tráfego, vi
 
 - Som: `sobra` é quanto a voz passa do fundo. Abaixo de 5, abaixe o efeito daquela cena. Cena curta com um efeito forte de propósito (como a chama apagando) pode ficar perto de zero, se a palavra já tiver terminado.
 - Saltos: a troca da palavra na legenda aparece na lista e é normal. Só preocupa se o desenho pular.
+- Ordem de gravação: `node tools/conferir/ordem.cjs trabalho/<nome>/index.html` desenha as cenas de trás para a frente e compara. Tem que dizer IGUAL. Se acusar uma cena, há duas peças com o mesmo nome e cores diferentes: `peca('nome',...)` guarda o desenho pelo nome, então a cor ou o estado que muda precisa entrar no nome (`'medalha'+cor`).
 - Quadros soltos, antes de gravar: `node tools/conferir/quadros.cjs trabalho/<nome>/index.html quadros.jpg "2:.1,.6;3:.4"` (cena 2 aos 0,1 e 0,6 s; cena 3 aos 0,4 s).
 
 ## Música em arquivo
@@ -243,7 +244,7 @@ A música abaixa sozinha quando a voz fala. `"trilha_ganho"` muda o volume (padr
 Nos dois primeiros vídeos medidos, a maior perda de público foi em 0:01. Por isso, todo vídeo abre com:
 
 1. o primeiro quadro claro e com o título escrito (o TikTok pode usar esse quadro como capa);
-2. alguma coisa se mexendo antes de 0,5 s;
+2. alguma coisa grande se mexendo já no primeiro décimo de segundo, diferente em cada vídeo: os números pulam (`rege`), as folhas brotam do vaso (`espada`), as fichas caem (`saudacoes`), a gangorra balança (`ere`), a câmera abre de perto (`branco`);
 3. a frase mais forte primeiro, sem "essa é a história de...".
 
 Para colocar uma abertura de uns 4 s na frente de um vídeo pronto, a partir da capa no estilo `sombra`: `node tools/abertura-sombra.js receitas/<nome>.json trabalho/<pasta> "SAIU DA BOCA|DESSE RAPAZ"`. A pasta precisa ter `voz.mp3` e `voz.json` com os tempos das palavras.

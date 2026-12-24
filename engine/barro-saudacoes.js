@@ -41,11 +41,11 @@ const eEsp=(t,v,u,fr)=>{if(fr)return;const q=v<.9?0:1,b=lerp(1.5,.62,E.in(prog(v
 const eOuro=(t,v,u,fr)=>{if(!fr)queda(t,Math.min(1,u*1.8));else poeira(26,'#fff3b0',.8*u,60,500,1020,1500)};
 const eAlvo=(t,v,u,fr)=>{if(!fr){for(let i=0;i<9;i++)poe(peca('paS',[-90,-330,90,190],k=>{curvaL(k,[[-80,-320],[80,-320],[76,110],[40,176,0,150],[-40,176,-76,110]]);k.closePath();pint(k,'#ffffff')},{r:[4,18,60],alt:[4,15,34],brilho:.1}),i*148-50,lerp(-300,150,E.out(prog(v,0,.6)))+18*Math.sin(t*2+i*.8),{s:.4});brilho(540,1000,760,'#ffffff',.5)}else chuva('peS',8,t,(k,i)=>{eli(k,0,0,24,8);pint(k,'#ffffff');k.beginPath();k.moveTo(-24,0);k.lineTo(24,0);risca(k,'#b9cadb',3)},{v:160,y0:640,y1:1500})};
 const planos=[
-/* 1 */{t:0,foto:.6,zoom:[1,1.06],foco:[540,1100],f(p,t){const v=K.agora-p.t0,w=W(p,0),Q=w('quantas'),A=w('acerta');K.luz=M.ia.luz;C.fundo([[0,'#3a1660'],[.5,'#7a2f9a'],[1,'#2a0f4a']]);C.raios(540,1050,1500,20,'#ffd28a',.24,t*.10);
+/* 1 */{t:0,foto:.6,zoom:[1,1.09],foco:[540,1100],cam:v=>1+.07*E.out(prog(v,0,.42))+.02*prog(v,.42,3.6),f(p,t){const v=K.agora-p.t0,w=W(p,0),Q=w('quantas'),A=w('acerta');K.luz=M.ia.luz;C.fundo([[0,'#3a1660'],[.5,'#7a2f9a'],[1,'#2a0f4a']]);C.raios(540,1050,1500,20,'#ffd28a',.24,t*.10);
   ORD.forEach((m,i)=>{const X=[128,318,540,764,954][i],Y=[1130,1070,1040,1070,1130][i],e=1+.12*onda(v,.10+i*.13,.44+i*.13);C.em(X,Y,e,0,r=>poe(peca('halS'+m,[-150,-150,150,150],k=>{eli(k,0,0,136,136);pint(k,M[m].a);eli(k,0,0,112,112);pint(k,mist(M[m].a,M[m].c,.5))},{res:.8,r:[4,14,34],alt:[4,13,16],brilho:.25}),0,0,{s:.7}))});C.chao('chS0',1460,'#4a1f6a',{curva:26,h:900});
   ato(p,'s1',gent2(100,i=>[[0,{g:'parado',cara:'feliz'}],[.10+[2,1,3,0,4][i]*.13,[['peito1','ceu','abre','peito','reza'][i],{cara:'feliz'}],.28],[A-.10,{cara:'malandro',cab:[.04,0,.08]},.30]]));
   // as cinco fichas do jogo caem uma por uma no chão, na hora do "cinco saudações"
-  ORD.forEach((m,i)=>{const T0=.30+i*.22,u=prog(v,T0,T0+.24);if(u<=0)return;const b=1+.20*onda(v,A+i*.08,A+.32+i*.08);C.em(188+i*176,lerp(1560,1700,E.in(Math.min(1,u*1.6))),.62*E.pop(u)*b,.05*Math.sin(t*2.4+i*1.3),r=>{poe(peca('abS'+m,[-140,-140,140,140],k=>{eli(k,0,0,126,126);pint(k,CREME);eli(k,0,0,102,102);pint(k,m==='op'?'#7f9cba':M[m].a)},{res:r,r:[4,14,28],alt:[4,13,16],brilho:.3}),0,0,{s:1});chapado('?',0,8,156,CREME,{conta:false,s:0})})});
+  ORD.forEach((m,i)=>{const T0=.03+i*.16,u=prog(v,T0,T0+.24);if(u<=0)return;const b=1+.20*onda(v,A+i*.08,A+.32+i*.08);C.em(188+i*176,lerp(1560,1700,E.in(Math.min(1,u*1.6))),.62*E.pop(u)*b,.05*Math.sin(t*2.4+i*1.3),r=>{poe(peca('abS'+m,[-140,-140,140,140],k=>{eli(k,0,0,126,126);pint(k,CREME);eli(k,0,0,102,102);pint(k,m==='op'?'#7f9cba':M[m].a)},{res:r,r:[4,14,28],alt:[4,13,16],brilho:.3}),0,0,{s:1});chapado('?',0,8,156,CREME,{conta:false,s:0})})});
   L('DE 5 SAUDAÇÕES,',320,210,CREME,960,PRETO,{e:1+.05*onda(v,.15,.7)});L('QUANTAS VOCÊ',540,150,'#ffd24a',900,PRETO,{e:1+.07*onda(v,Q-.08,Q+.36)});L('ACERTA?',734,216,'#ffd24a',860,PRETO,{e:1+.05*onda(v,A-.08,A+.42)})}},
 planoS(1,'Odoyá','ie',['abre',{a:.9,cara:'feliz',cab:[-.10,0,0]}],'ODOYÁ!',null,eMar),
 planoR(2,'Iemanjá','ie',['peito',{cara:'feliz',cab:[.06,0,.05]}],eMar),
@@ -64,7 +64,7 @@ const capa={sombra:{topo:'40,10,60',ft:.12,base:'30,8,50',fb:.42,fv:.14},f(p,t){
 /* ---------- música e sons ---------- */
 const trilha=P=>{const r=[[0,'nada'],[.12,'toque']];[[2,3],[4,5],[6,7],[8,9]].forEach(([a,b])=>{r.push([P[a-1].t0-.04,'nada'],[P[a-1].t1-1.48,'conta'],[P[b-1].t0,'festa'])});r.push([P[9].t0-.04,'nada'],[P[10].t0,'pulso'],[fala(10,'quem')+.6,'festa']);return r};
 function sons(P){const o=[],e=(n,v,k,f=1,op)=>o.push([P[n-1].t0+v,k,f,op]),w=(n,c,p,q)=>fala(c,p,q||1)-P[n-1].t0;
-  /* 1 */[0,1,2,3,4].forEach(i=>e(1,.30+i*.22,'estalo',.7,{f:.8+.12*i}));e(1,w(1,0,'acerta')-.08,'letra',1);
+  /* 1 */[0,1,2,3,4].forEach(i=>e(1,.03+i*.16,'estalo',.7,{f:.8+.12*i}));e(1,w(1,0,'acerta')-.08,'letra',1);
   // saudação: impacto e o elemento; contagem: um toque por número, mais agudo no 1; revelação: brilho e certo
   [[2,'Odoyá'],[4,'Eparrei'],[6,'Ogunhê'],[8,'Ora']].forEach(([n,pal],i)=>{const T=w(n,2*i+1,pal);e(n,0,'prensa',.6);e(n,T-.02,'carimbo',1);const T0=P[n-1].t1-P[n-1].t0-1.48;[0,.473,.947].forEach((d,j)=>e(n,T0+d,'tique',1.3+.2*j));e(n,T0+1.10,'sobe',.5,{d:.38});e(n+1,.0,'selo',1);e(n+1,.08,'brilho',1);e(n+1,.22,'certo',.9)});
   e(2,.4,'vento',.9,{d:2.2});e(2,1.0,'borbulha',.8);[.55,1.35,1.95].forEach(d=>e(4,d,'trovao',.6));e(4,.2,'rajada',.9,{d:1.6});[.86,1.60,2.15].forEach(d=>e(6,d,'tranco',1));e(8,.4,'borbulha',.9);e(8,1.1,'borbulha',.7);

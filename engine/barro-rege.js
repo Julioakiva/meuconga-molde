@@ -26,8 +26,8 @@ const ondaG=(x,y,e,ey,a,t)=>{const O=[[-490,0],[-520,-420,-340,-760,50,-772],[33
 const PR='dona';
 /* ---------- planos ---------- */
 const planos=[
-/* 1 */{t:0,foto:.6,zoom:[1,1.06],foco:[540,1000],f(p,t){const v=K.agora-p.t0,w=W(p,0),R=w('reger'),A=w('2027'),s=A-.05;K.luz=MARL;ceuMar();brilho(540,860,760,'#fff6d0',.8);C.raios(540,860,1500,20,'#fff6d0',.22,t*.05);nuvens(t);treme(v-A,8);mar(820,t,{...AGUA,cores:AGUA.cores.slice(0,2),id:'ra'});ano(540,806,.84,i=>[0,18*Math.sin(t*2.6+i*1.1)-150*Math.max(0,onda(v,s+i*.06,s+.42+i*.06)),.05*Math.sin(t*2.1+i*1.4),1]);mar(930,t,{...AGUA,cores:AGUA.cores.slice(1),id:'rb'});C.chao('praR',1290,'#f4dcae',{curva:22,h:900});
-  ato(p,'r1',{n:PR,x:540,y:1690,e:.86,larg:430,faz:[[0,{g:'parado',cara:'oh',giro:2.7,cab:[-.12,0,0]}],[.35,{giro:0,cara:'duvida',cab:[0,0,.06]},.42],[A-.10,['ombros',{cara:'duvida',cab:[-.04,0,.16]}],.32]],op:{sem:501}});
+/* 1 */{t:0,foto:.6,zoom:[1,1.06],foco:[540,1000],f(p,t){const v=K.agora-p.t0,w=W(p,0),R=w('reger'),A=w('2027'),s=A-.05;K.luz=MARL;ceuMar();brilho(540,860,760,'#fff6d0',.8);C.raios(540,860,1500,20,'#fff6d0',.22,t*.05);nuvens(t);treme(v-A,8);mar(820,t,{...AGUA,cores:AGUA.cores.slice(0,2),id:'ra'});ano(540,806,.84,i=>[0,18*Math.sin(t*2.6+i*1.1)-120*Math.max(0,onda(v,-.05+i*.08,.30+i*.08))-150*Math.max(0,onda(v,s+i*.06,s+.42+i*.06)),.05*Math.sin(t*2.1+i*1.4),1]);mar(930,t,{...AGUA,cores:AGUA.cores.slice(1),id:'rb'});C.chao('praR',1290,'#f4dcae',{curva:22,h:900});
+  ato(p,'r1',{n:PR,x:540,y:1690,e:.86,larg:430,faz:[[0,{g:'parado',cara:'oh',giro:2.7,cab:[-.12,0,0]}],[.04,{giro:0,cara:'duvida',cab:[0,0,.06]},.42],[A-.10,['ombros',{cara:'duvida',cab:[-.04,0,.16]}],.32]],op:{sem:501}});
   L('QUAL ORIXÁ',262,150,CREME,920,{e:1+.05*onda(v,.2,.75)});L('VAI REGER',420,150,CORAL,900,{e:1+.09*onda(v,R-.06,R+.36)});if(v>A-.12)letreiro('?',930,1130,300*pop(p.t0+A-.12),CREME,{a:.16+.05*Math.sin(t*4),borda:AZUL,id:'interroga'})}},
 /* 2 */{c:1,w:'que',foto:2.9,zoom:[1,1.05],foco:[540,960],f(p,t){const v=K.agora-p.t0,w=W(p,1),I=w('Iemanjá'),O=w('Oxalá'),a=E.pop(prog(v,I-.16,I+.22)),b=E.pop(prog(v,O-.16,O+.22));K.luz=MARL;partido(t,{l1:E.out(prog(v,I-.2,I+.2)),l2:E.out(prog(v,O-.2,O+.2))});
   if(v<I-.05)letreiro('?',270,940,330,'#bfe6f5',{conta:false,borda:AZUL,a:.08*Math.sin(t*3),e:1-prog(v,I-.2,I-.05)});if(v<O-.05)letreiro('?',810,940,330,'#ffffff',{conta:false,borda:'#b08a3a',a:-.08*Math.sin(t*3),e:1-prog(v,O-.2,O-.05)});
@@ -74,7 +74,7 @@ const capa={sombra:{topo:'10,40,90',ft:.12,base:'10,40,80',fb:.42,fv:.14},f(p,t)
 /* ---------- música e sons ---------- */
 const trilha=P=>{const T=n=>P[n-1].t0;return [[0,'nada'],[.15,'pulso'],[fala(0,'2027')-.1,'toque'],[T(3),'pulso'],[T(4)-.05,'nada'],[T(5),'toque'],[T(7),'toque'],[T(8)-.05,'nada'],[T(9),'pulso'],[T(10),'toque'],[T(11)-.05,'nada'],[fala(5,'paz')+.5,'festa']]};
 function sons(P){const o=[],e=(n,v,k,f=1,op)=>o.push([P[n-1].t0+v,k,f,op]),w=(n,c,p,q)=>fala(c,p,q||1)-P[n-1].t0;
-  /* 1 */const A=w(1,0,'2027');e(1,0,'vento',.7,{d:1.6});e(1,.1,'borbulha',.7);e(1,w(1,0,'reger')-.05,'letra',.9);[0,.06,.12,.18].forEach((d,i)=>e(1,A+.34+d,'peso',.30+.08*i));e(1,A-.06,'brilho',.7);
+  /* 1 */const A=w(1,0,'2027');e(1,0,'vento',.7,{d:1.6});e(1,.1,'borbulha',.7);[0,1,2,3].forEach(i=>e(1,.29+i*.08,'peso',.26));e(1,w(1,0,'reger')-.05,'letra',.9);[0,.06,.12,.18].forEach((d,i)=>e(1,A+.34+d,'peso',.30+.08*i));e(1,A-.06,'brilho',.7);
   /* 2 */const I=w(2,1,'Iemanjá'),O=w(2,1,'Oxalá');e(2,0,'folha',.9,{d:.3});e(2,I-.12,'borbulha',1);e(2,I-.05,'letra',.9);e(2,O-.12,'pano',.9,{d:.4});e(2,O-.05,'luz',.9,{d:1,f:1});
   /* 3 */e(3,0,'vento',.7,{d:1.6});e(3,w(3,2,'mãe')-.05,'letra',.9);e(3,w(3,2,'cuidado')-.06,'brilho',.9);
   /* 4 */e(4,.05,'asas',1);e(4,.45,'asas',.6);e(4,w(4,2,'paz')-.05,'luz',1,{d:1.2,f:1});
