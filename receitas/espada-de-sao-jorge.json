@@ -6,6 +6,8 @@
     "bungee"
   ],
   "musica": "baiao",
+  "musica_audio": "ogum",
+  "musica_volume": [0.30, 0.15],
   "segurar_final": 2.6,
   "cenas": [
     {

@@ -329,7 +329,7 @@ def main():
         if not os.path.exists(p):
             erro(f"a imagem '{nome}' não existe em recortes/")
         imagens[nome] = b64(p, "image/webp")
-    assets = {"slug": slug, "titulo": rec.get("titulo", slug), "dur": dur, "bpm": bpm, "musica": musica, "musica_audio": rec.get("musica_audio", musica), "trilha_ini": trilha_ini, "visual": rec.get("visual"), "pacote": rec.get("pacote"), "imagens": imagens, "palco": rec.get("palco", "terreiro"),
+    assets = {"slug": slug, "titulo": rec.get("titulo", slug), "dur": dur, "bpm": bpm, "musica": musica, "musica_audio": rec.get("musica_audio", musica), "musica_volume": rec.get("musica_volume"), "trilha_ini": trilha_ini, "visual": rec.get("visual"), "pacote": rec.get("pacote"), "imagens": imagens, "palco": rec.get("palco", "terreiro"),
               "personagem": pers0, "cores": cores, "cenas": cenas, "caps": caps, "voAt": vo_at,
               "vo": [b64(v["arquivo"], "audio/mpeg") for v in voz], "personagens": pers, "abertura": ab_asset,
               "figuras": {k: {"src": b64(v, "image/webp" if v.endswith(".webp") else "image/png"), "luz": eh_luz(v)} for k, v in FIGS.items()}, "cenarios": {k: b64(v, "image/webp") for k, v in CENARIOS.items()}}

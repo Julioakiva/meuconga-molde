@@ -23,12 +23,15 @@ function buildAudio(ac,out,T0,vo,mode){
   const music=ac.createGain();if(mode!=='semtrilha')music.connect(master); // 'semtrilha' = só voz e efeitos, para pôr uma música por cima na hora de postar
   const sfx=ac.createGain();sfx.gain.value=.78;sfx.connect(master);
   const send=(node,amt)=>{if(amt<=0)return;const s=ac.createGain();s.gain.value=amt;node.connect(s);s.connect(rev)};
-  const sendM=(node,amt)=>{if(mode!=='semtrilha')send(node,amt)}; // eco dos instrumentos
+  const musEco=ac.createGain();musEco.connect(rev);
+  const sendM=(node,amt)=>{if(mode==='semtrilha'||amt<=0)return;const s=ac.createGain();s.gain.value=amt;node.connect(s);s.connect(musEco)}; // eco dos instrumentos: sobe e desce junto com a música
   const pan=(x,dest=music)=>{const p=ac.createStereoPanner();p.pan.value=x;p.connect(dest);return p};
   // a música abaixa quando a voz fala (a frase inteira: pausas curtas não fazem a música subir e descer)
-  const base=.8,duck=.25,AB=AS.abertura?AS.abertura.dur:0;if(AB){music.gain.setValueAtTime(0,A(0));music.gain.setTargetAtTime(base,A(AB-.15),.12)}else music.gain.setValueAtTime(base,A(0));const segs=[];
+  // na receita, "musica_volume": [nas pausas, embaixo da voz]
+  const [base,duck]=AS.musica_volume||[.8,.25],AB=AS.abertura?AS.abertura.dur:0,segs=[];
   CAPS.forEach(c=>{const s=c.words[0].t-.12,e=c.words[c.words.length-1].e+.15;const L=segs[segs.length-1];if(L&&s-L[1]<1.3)L[1]=e;else segs.push([s,e])});
-  segs.forEach(([s,e])=>{music.gain.setTargetAtTime(duck,A(s),.05);music.gain.setTargetAtTime(base,A(e),.3)});
+  [[music.gain,1],[musEco.gain,1/.8]].forEach(([G,k])=>{if(AB){G.setValueAtTime(0,A(0));G.setTargetAtTime(base*k,A(AB-.15),.12)}else G.setValueAtTime(base*k,A(0));
+    segs.forEach(([s,e])=>{G.setTargetAtTime(duck*k,A(s),.05);G.setTargetAtTime(base*k,A(e),.3)})});
   const comVoz=t=>segs.some(([s,e])=>t>=s-.05&&t<=e);
   const noise=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate);{const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=rnd()*2-1}
   // ao gerar o arquivo, as notas são criadas aos poucos (de meio em meio segundo): com milhares de notas futuras de uma vez o navegador fica muito lento
@@ -57,7 +60,7 @@ function buildAudio(ac,out,T0,vo,mode){
   const fin=SC[SC.length-1],tFinal=fin.tipo==='final'?fin.t0:DUR;const iAb=SC[0].tipo==='abertura'?1:0,tMeio=SC.length>iAb+1?SC[iAb+1].t0:DUR;
   const MAPA=AS.visual==='barro'&&BARRO.trilha()||null,trecho=t=>{let m=-1;(MAPA||[]).forEach((x,i)=>{if(t>=x[0]-1e-6)m=i});return m<0?null:{modo:MAPA[m][1],u:(t-MAPA[m][0])/((MAPA[m+1]?MAPA[m+1][0]:DUR)-MAPA[m][0])}}; // pacote do visual "barro": como a música toca em cada trecho
   (MAPA||[]).forEach((x,i)=>{if(x[2]&&MAPA[i+1]){music.gain.setValueAtTime(i&&MAPA[i-1][2]||base,A(x[0]));music.gain.linearRampToValueAtTime(x[2],A(MAPA[i+1][0]-.01))}}); // 3º valor: volume a que a música chega no fim do trecho
-  if(estilo==='atabaque'||estilo==='sinos'||estilo==='natal'){const SINO=estilo==='sinos',NOEL=estilo==='natal';
+  if(estilo==='atabaque'||estilo==='sinos'||estilo==='natal'||estilo==='ogum'){const SINO=estilo==='sinos',NOEL=estilo==='natal',OGUM=estilo==='ogum';
     const bus={rum:pan(-.35),rumpi:pan(.05),le:pan(.38),agogo:pan(.55),palma:pan(-.15),xeq:pan(.25)};sendM(bus.rum,.2);sendM(bus.rumpi,.2);sendM(bus.le,.15);sendM(bus.agogo,.2);
     const MODES=[[1,1],[1.59,.55],[2.14,.35],[2.65,.22],[2.92,.16],[3.5,.08]];
     const membrane=adia(membrane_);function membrane_(t,f0,v,dcy,bright,dest,drop=1.06){
@@ -77,8 +80,8 @@ function buildAudio(ac,out,T0,vo,mode){
       const gn=ac.createGain();gn.gain.setValueAtTime(0.0001,tt);gn.gain.exponentialRampToValueAtTime(v*(i==3?1:.5),tt+.001);gn.gain.exponentialRampToValueAtTime(0.0001,tt+(i==3?.09:.012));s.connect(fl);fl.connect(gn);gn.connect(bus.palma);s.start(tt,rnd()*1.5);s.stop(tt+.15)}}
     const xeq=adia(xeq_);function xeq_(t,v){const s=ac.createBufferSource();s.buffer=noise;const fl=ac.createBiquadFilter();fl.type='highpass';fl.frequency.value=5200;const gn=ac.createGain();
       gn.gain.setValueAtTime(0.0001,t);gn.gain.exponentialRampToValueAtTime(v,t+.012);gn.gain.exponentialRampToValueAtTime(0.0001,t+.07);s.connect(fl);fl.connect(gn);gn.connect(bus.xeq);s.start(t,rnd()*1.5);s.stop(t+.1)}
-    hit=(t,v,cr=1)=>{drum('rum',A(t),'B',1.1*v);sub(A(t),.7*v,1.8);if(cr)crash(A(t),.22*v*cr)};
-    const st=.125,AG=[[0,1],[2,1],[4,0],[6,0],[8,1],[10,1],[11,0],[13,0]];const rollIni=tFinal-1.0;
+    hit=(t,v,cr=1)=>{drum('rum',A(t),'B',1.1*v);if(!OGUM)sub(A(t),.7*v,1.8);if(cr)crash(A(t),(OGUM?.16:.22)*v*cr)};
+    const st=OGUM?BEAT/4:.125,AG=[[0,1],[2,1],[4,0],[6,0],[8,1],[10,1],[11,0],[13,0]];const rollIni=tFinal-1.0;
     const FA=AS.trilha_ini?AS.trilha_ini-.1:DUR-.6; // com música em arquivo, o atabaque para quando ela entra
     // "Noite Feliz" (Franz Gruber, 1818, domínio público), em ré maior: caixinha de música, sopro macio, violão e guizos.
     // A "valsa" é o ritmo original, sem tambor; as outras partes estão em 4 tempos, para o toque do atabaque encaixar.
@@ -108,6 +111,11 @@ function buildAudio(ac,out,T0,vo,mode){
         if(modo==='caixinha'){xeq(T,i%4===0?.02:.008);continue}}
       if(NOEL){if(k%2===0)guizo(T,i%4===0?1:.5);if(modo==='caixinha')continue;
         if(modo==='leve'){xeq(T,i%4===0?.03:.014);if(i===0||i===8)drum('rum',T,'B',i?.26:.42);if(i===6||i===14)drum('rumpi',T,'M',.30);if(i%4===2)drum('le',T,'M',.20);continue}}
+      if(OGUM){ // Congo de Ouro: grave, seco, seco, grave, grave, seco; o agogô de ferro marca a mesma frase. Modos: leve (agogô e um grave) | toque | festa
+        const cheio=modo!=='leve',C={0:0,3:1,6:1,10:0,12:1};if(i in C)agogo(T,C[i],cheio?.115:.095);xeq(T,i%4===0?.055:i%2===0?.028:.014);
+        if(i===0)drum('rum',T,'B',cheio?.72:.50);if(!cheio){if(i===10)drum('rum',T,'B',.30);if(i===6||i===12)drum('rumpi',T,'O',.46);if(i===3)drum('le',T,'O',.30);continue}
+        if(i===8)drum('rum',T,'B',.44);if(i===10)drum('rum',T,'B',.60);if(i===3||i===6)drum('rumpi',T,'O',.80);if(i===12)drum('rumpi',T,'O',.98);
+        if(i===2||i===4||i===14)drum('le',T,'M',.44);if(i===7||i===15)drum('le',T,'O',bar%2?.50:.36);if(bar%4===3&&i>12)drum('le',T,'O',.42+.08*(i-12));if(festa&&i in C)palma(T,.34);continue}
       if(modo==='congo'){ // levada de encruzilhada: palmas na clave, grave firme
         if([0,3,6,10,12].includes(i))palma(T,i===0?.44:.34);if(i===0||i===7||i===8)drum('rum',T,'B',i===7?.5:.95);if(i===6||i===14)drum('rum',T,'O',.62);if(i===4||i===12)drum('rumpi',T,'O',.6);if(i===2||i===10||i===15)drum('rumpi',T,'S',.36);if(i%2===0)drum('le',T,i%4===2?'O':'M',i%4===2?.42:.28);
         if([0,4,6,10,14].includes(i))agogo(T,i===0||i===6?0:1,.06);xeq(T,i%4===0?.05:.024);continue}
@@ -125,9 +133,10 @@ function buildAudio(ac,out,T0,vo,mode){
       // final: só agogô e xequerê embaixo da saudação
       const ag=AG.find(a=>a[0]===i);if(ag)agogo(T,ag[1],.05);xeq(T,i%4===0?.03:.015);if(i===0&&!comVoz(t))drum('rum',T,'B',.5);
     }
+    if(OGUM){drum('rum',A(DUR-.6),'B',.9);agogo(A(DUR-.6),0,.07)}
     // drone grave por baixo de tudo
     const dr=ac.createGain();const lp=ac.createBiquadFilter();lp.type='lowpass';lp.Q.value=2;lp.frequency.value=260;lp.connect(dr);dr.connect(music);sendM(dr,.25);
-    (NOEL?[[146.8,'triangle'],[220,'triangle'],[293.7,'triangle']]:SINO?[[110,'triangle'],[164.8,'triangle'],[220,'triangle'],[277.2,'triangle']]:[[55,'sawtooth'],[55.35,'sawtooth'],[82.4,'sawtooth'],[110,'triangle']]).forEach(([f,ty])=>{const o=ac.createOscillator();o.type=ty;o.frequency.value=f;o.connect(lp);o.start(A(0));o.stop(A(DUR))});
+    if(!OGUM)(NOEL?[[146.8,'triangle'],[220,'triangle'],[293.7,'triangle']]:SINO?[[110,'triangle'],[164.8,'triangle'],[220,'triangle'],[277.2,'triangle']]:[[55,'sawtooth'],[55.35,'sawtooth'],[82.4,'sawtooth'],[110,'triangle']]).forEach(([f,ty])=>{const o=ac.createOscillator();o.type=ty;o.frequency.value=f;o.connect(lp);o.start(A(0));o.stop(A(DUR))});
     dr.gain.setValueAtTime(0.0001,A(0));dr.gain.linearRampToValueAtTime(.06,A(1.5));if(AS.trilha_ini){dr.gain.setValueAtTime(.06,A(FA-.8));dr.gain.linearRampToValueAtTime(0.0001,A(FA))}else{dr.gain.setValueAtTime(.06,A(Math.max(1.6,tFinal-1)));dr.gain.linearRampToValueAtTime(.07,A(tFinal));dr.gain.linearRampToValueAtTime(.05,A(DUR-.8));dr.gain.linearRampToValueAtTime(0.0001,A(DUR))}
   } else if(estilo==='baiao'){
     // baião de zabumba, triângulo e viola, em ré (quarta aumentada e sétima menor, o jeito nordestino). Modos: leve (só triângulo e viola) | toque | festa | nada
