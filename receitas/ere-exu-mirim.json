@@ -1,0 +1,44 @@
+{
+  "titulo": "Erê e Exu Mirim são a mesma coisa?",
+  "visual": "barro",
+  "pacote": "ere",
+  "fontes": [
+    "chango"
+  ],
+  "musica": "sinos",
+  "segurar_final": 2.8,
+  "cenas": [
+    {
+      "tipo": "barro",
+      "fala": "*Erê* | e *Exu Mirim* | são a *mesma coisa?*",
+      "respiro": 0.1,
+      "legenda_fora": "tudo"
+    },
+    {
+      "tipo": "barro",
+      "fala": "Em muita casa, | *não.* | Mas os *dois* | lembram *criança,* | e é aí | que *confunde.*",
+      "respiro": 0.12
+    },
+    {
+      "tipo": "barro",
+      "fala": "*Erê* | é da *linha* | das *Crianças.* | Chega com *doce,* | *riso* | e *brincadeira.*",
+      "respiro": 0.15
+    },
+    {
+      "tipo": "barro",
+      "fala": "*Exu Mirim* | é da *esquerda.* | Também *brinca,* | mas é *guardião.*",
+      "respiro": 0.12
+    },
+    {
+      "tipo": "barro",
+      "fala": "E *esquerda* | não é *maldade.* | É outro jeito | de *proteger.*",
+      "respiro": 0.12
+    },
+    {
+      "tipo": "barro",
+      "fala": "Qual dos *dois* | já te fez *rir* | na *gira?*",
+      "respiro": 0.35,
+      "legenda_fora": "tudo"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+// A mesma cena tem de sair igual em qualquer ordem de gravação. Se duas peças diferentes usam o mesmo nome em peca('nome',…), uma aparece com a cor da outra.
+// Uso: node tools/conferir/ordem.cjs trabalho/<nome>/index.html   (desenha as cenas na ordem direta e na inversa e compara)
+const {chromium}=require('playwright');const path=require('path');const html=process.argv[2];
+(async()=>{const b=await chromium.launch(),um=async inv=>{const p=await b.newPage({viewport:{width:1080,height:1920}});await p.goto('file://'+path.resolve(html)+'?render');await p.waitForFunction('window.READY',null,{timeout:120000});
+  return p.evaluate(inv=>{const S=document.createElement('canvas');S.width=108;S.height=192;const x=S.getContext('2d',{willReadFrequently:true}),L=window.FOLHA.map(f=>[f.n,f.t0+(f.t1-f.t0)*.72]),R={};(inv?[...L].reverse():L).forEach(([n,t])=>{renderFrame(t);x.drawImage(document.getElementById('c'),0,0,108,192);R[n]=Array.from(x.getImageData(0,0,108,192).data)});return R},inv)};
+const [A,B]=await Promise.all([um(false),um(true)]);let ruim=0;for(const n in A){let c=0,X=0,Y=0;for(let i=0;i<A[n].length;i+=4){const d=Math.max(...[0,1,2].map(k=>Math.abs(A[n][i+k]-B[n][i+k])));if(d>24){c++;X+=(i/4)%108;Y+=Math.floor(i/4/108)}}if(c>6){ruim++;console.log(`cena ${n}: ${c} pontos mudam, perto de x=${Math.round(X/c*10)} y=${Math.round(Y/c*10)}`)}}
+console.log(ruim?`${ruim} cena(s) mudam com a ordem: dê nome diferente às peças`:`IGUAL: ${Object.keys(A).length} cenas saem iguais em qualquer ordem`);await b.close()})();

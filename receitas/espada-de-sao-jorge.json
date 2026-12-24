@@ -1,0 +1,44 @@
+{
+  "titulo": "Tem uma espada na sua porta?",
+  "visual": "barro",
+  "pacote": "espada",
+  "fontes": [
+    "bungee"
+  ],
+  "musica": "baiao",
+  "segurar_final": 2.6,
+  "cenas": [
+    {
+      "tipo": "barro",
+      "fala": "Tem uma *espada* | na sua *porta?*",
+      "respiro": 0.08,
+      "legenda_fora": "tudo"
+    },
+    {
+      "tipo": "barro",
+      "fala": "É a *espada* | de *São Jorge.* | Na *Umbanda,* | ela é de *Ogum,* | que *abre* | os *caminhos.*",
+      "respiro": 0.1
+    },
+    {
+      "tipo": "barro",
+      "fala": "Fica na *porta* | porque é por ali | que a *rua* entra. | É a *guarda* | da *casa.*",
+      "respiro": 0.12
+    },
+    {
+      "tipo": "barro",
+      "fala": "Olha a *beirada* | da *folha.* | É *amarela?* | Muita gente | chama de *espada* | de *Iansã.*",
+      "respiro": 0.12
+    },
+    {
+      "tipo": "barro",
+      "fala": "Só deixa *longe* | de *cachorro* | e *gato:* | se *comer,* | faz *mal.*",
+      "respiro": 0.12
+    },
+    {
+      "tipo": "barro",
+      "fala": "A sua é de *Ogum* | ou de *Iansã?*",
+      "respiro": 0.35,
+      "legenda_fora": "tudo"
+    }
+  ]
+}

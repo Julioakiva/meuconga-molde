@@ -1,0 +1,64 @@
+{
+  "titulo": "Por que a gente vira o ano de branco?",
+  "visual": "barro",
+  "pacote": "branco",
+  "fontes": [
+    "shrikhand"
+  ],
+  "musica": "samba",
+  "segurar_final": 3.4,
+  "cenas": [
+    {
+      "tipo": "barro",
+      "fala": "Virar o ano de *branco* | quase virou | caso de *polícia.*",
+      "respiro": 0.35,
+      "legenda_fora": "tudo"
+    },
+    {
+      "tipo": "barro",
+      "fala": "*Copacabana,* | *1950.* | *Tata Tancredo,* | umbandista, | leva gente | de *terreiro* | pra *praia,* | na noite do *dia 31.*",
+      "respiro": 0.35
+    },
+    {
+      "tipo": "barro",
+      "fala": "Todo mundo | de *branco,* | com *flores* | pra *Iemanjá* | e *velas* na areia.",
+      "respiro": 0.35
+    },
+    {
+      "tipo": "barro",
+      "fala": "Em *1952,* | um *jornal* do Rio | chegou a perguntar: | isso *não é* | caso de *polícia?*",
+      "respiro": 0.35
+    },
+    {
+      "tipo": "barro",
+      "fala": "A *Umbanda* | era *perseguida.* | E foi por *isso* | que ele foi | pra *praia:* | pra ela ser *vista.*",
+      "respiro": 0.35
+    },
+    {
+      "tipo": "barro",
+      "fala": "E ela foi *vista.* | Quem *passava* | *parava,* | achava *bonito,* | e começou a ir | de *branco* também.",
+      "respiro": 0.35
+    },
+    {
+      "tipo": "barro",
+      "fala": "E por que *branco?* | Em muita casa, | é a cor de *Oxalá.* | A cor da *paz.*",
+      "respiro": 0.35
+    },
+    {
+      "tipo": "barro",
+      "fala": "Depois vieram | os *fogos* | e os grandes *shows.* | E os *terreiros* | foram ficando | de *fora* | da *festa* | que *ajudaram* | a criar.",
+      "respiro": 0.35
+    },
+    {
+      "tipo": "barro",
+      "fala": "Então *veste* | o seu *branco,* sim. | O *costume* | é de *todo mundo.* | Só não *esquece* | de onde ele *veio.*",
+      "respiro": 0.35
+    },
+    {
+      "tipo": "barro",
+      "fala": "Você vai virar | o ano de *branco,* | ou de *outra cor?*",
+      "respiro": 0.35,
+      "legenda_fora": "tudo"
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "titulo": "De 5 saudações, quantas você acerta?",
+  "visual": "barro",
+  "pacote": "saudacoes",
+  "fontes": [
+    "anton"
+  ],
+  "musica": "atabaque",
+  "segurar_final": 3.2,
+  "cenas": [
+    {
+      "tipo": "barro",
+      "fala": "De *cinco* | *saudações,* | quantas | você *acerta?*",
+      "respiro": 0.25,
+      "legenda_fora": "tudo"
+    },
+    {
+      "tipo": "barro",
+      "fala": "*Odoyá!*",
+      "respiro": 1.42,
+      "legenda_fora": "tudo"
+    },
+    {
+      "tipo": "barro",
+      "fala": "*Iemanjá.*",
+      "respiro": 0.55,
+      "legenda_fora": "tudo"
+    },
+    {
+      "tipo": "barro",
+      "fala": "*Eparrei!*",
+      "respiro": 1.42,
+      "legenda_fora": "tudo"
+    },
+    {
+      "tipo": "barro",
+      "fala": "*Iansã.*",
+      "respiro": 0.55,
+      "legenda_fora": "tudo"
+    },
+    {
+      "tipo": "barro",
+      "fala": "*Ogunhê!*",
+      "respiro": 1.42,
+      "legenda_fora": "tudo"
+    },
+    {
+      "tipo": "barro",
+      "fala": "*Ogum.*",
+      "respiro": 0.55,
+      "legenda_fora": "tudo"
+    },
+    {
+      "tipo": "barro",
+      "fala": "*Ora iê iê ô!*",
+      "respiro": 1.42,
+      "legenda_fora": "tudo"
+    },
+    {
+      "tipo": "barro",
+      "fala": "*Oxum.*",
+      "respiro": 0.55,
+      "legenda_fora": "tudo"
+    },
+    {
+      "tipo": "barro",
+      "fala": "*Êpa Babá!*",
+      "respiro": 0.45,
+      "legenda_fora": "tudo"
+    },
+    {
+      "tipo": "barro",
+      "fala": "Essa eu *não* | vou *contar.* | De *quem* é?",
+      "respiro": 0.35,
+      "legenda_fora": "tudo"
+    }
+  ]
+}

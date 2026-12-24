@@ -1,0 +1,44 @@
+{
+  "titulo": "Qual Orixá vai reger 2027?",
+  "visual": "barro",
+  "pacote": "rege",
+  "fontes": [
+    "bowlby-one"
+  ],
+  "musica": "atabaque",
+  "segurar_final": 2.8,
+  "cenas": [
+    {
+      "tipo": "barro",
+      "fala": "Qual *Orixá* | vai *reger* | *2027?*",
+      "respiro": 0.1,
+      "legenda_fora": "tudo"
+    },
+    {
+      "tipo": "barro",
+      "fala": "O que mais | se *fala* é: | *Iemanjá* | e *Oxalá.*",
+      "respiro": 0.15
+    },
+    {
+      "tipo": "barro",
+      "fala": "Ela é *mãe,* | é *cuidado.* | Ele é *paz.*",
+      "respiro": 0.2
+    },
+    {
+      "tipo": "barro",
+      "fala": "Mas *não é regra.* | Cada *casa* | descobre | do seu *jeito,* | e muitas | jogam *búzios.*",
+      "respiro": 0.12
+    },
+    {
+      "tipo": "barro",
+      "fala": "E *calma:* | o *regente* do ano | *não muda* | o seu *Orixá* | de *cabeça.*",
+      "respiro": 0.12
+    },
+    {
+      "tipo": "barro",
+      "fala": "E o seu *2027,* | precisa mais | de quê? | *Cuidado* | ou *paz?*",
+      "respiro": 0.35,
+      "legenda_fora": "tudo"
+    }
+  ]
+}

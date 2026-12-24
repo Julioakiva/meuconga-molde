@@ -147,10 +147,10 @@ Colagem animada quadro a quadro, sem luz verde nem raios, e sem precisar de víd
 
 ## Visual de massinha (`"visual": "barro"`)
 
-Cenários de massa de modelar desenhados por código, com o **elenco próprio do canal** atuando dentro deles. Um plano novo a cada 3 a 4 segundos, sempre fazendo o que a frase diz. Exemplos: `receitas/virada-ultimo-minuto.json`, `receitas/ze-comanda.json`, `receitas/vela-apagou.json` e `receitas/kao-kabecile.json`. Curtos: `receitas/natal-umbanda.json`, `receitas/oke-aro.json`, `receitas/laroie.json` e `receitas/seu-ze-pernambuco.json`.
+Cenários de massa de modelar desenhados por código, com o **elenco próprio do canal** atuando dentro deles. Um plano novo a cada 3 a 4 segundos, sempre fazendo o que a frase diz. Exemplos: `receitas/virada-ultimo-minuto.json`, `receitas/ze-comanda.json`, `receitas/vela-apagou.json` e `receitas/kao-kabecile.json`. Outro longo: `receitas/branco-virada.json`. Curtos: `natal-umbanda`, `oke-aro`, `laroie`, `seu-ze-pernambuco`, `rege-2027`, `saudacoes`, `ere-exu-mirim` e `espada-de-sao-jorge`.
 
-- `"pacote"`: qual conjunto de cenas usar (`virada`, `comanda`, `vela`, `kao`, `natal`, `oke`, `laroie` ou `zepe`). Cada pacote é um arquivo `engine/barro-<nome>.js` com cores, luz e planos próprios, para um vídeo não ficar igual ao outro.
-- `"fontes"`: a letra dos títulos, da pasta `fontes/` (`lilita-one`, `bowlby-one`, `titan-one`, `chango`, `caprasimo`, `rammetto-one`, `ranchers` ou `rye`).
+- `"pacote"`: qual conjunto de cenas usar (`virada`, `comanda`, `vela`, `kao`, `natal`, `oke`, `laroie`, `zepe`, `branco`, `rege`, `saudacoes`, `ere` ou `espada`). Cada pacote é um arquivo `engine/barro-<nome>.js` com cores, luz e planos próprios, para um vídeo não ficar igual ao outro.
+- `"fontes"`: a letra dos títulos, da pasta `fontes/` (`lilita-one`, `bowlby-one`, `titan-one`, `chango`, `caprasimo`, `rammetto-one`, `ranchers`, `rye`, `shrikhand`, `anton` ou `bungee`).
 - `"ate"` numa cena: segundo exato em que ela termina. A Virada usa `60` para o portão abrir na meia-noite.
 - `./fazer.sh receitas/<nome>.json --previa` monta a **folha de cenas**: uma imagem parada por plano, com o segundo e a frase falada. É ela que se aprova antes de gerar o vídeo.
 - Para ver só alguns planos: `node tools/folha.js trabalho/<nome>/index.html teste.jpg --so 3,7`.
@@ -158,7 +158,7 @@ Cenários de massa de modelar desenhados por código, com o **elenco próprio do
 
 ### Elenco do canal (`elenco/`)
 
-Personagens 3D nossos, sempre os mesmos de um vídeo para o outro: Exu, Seu Zé, o preto velho, a mãe de santo, o dirigente, a moça da Virada, a dona da vela, o rapaz da comanda, a avó e os coadjuvantes. Eles respiram, piscam, dobram joelho e cotovelo, andam de verdade e o pano balança com o corpo. O movimento é contínuo, a 30 quadros por segundo.
+Personagens 3D nossos, sempre os mesmos de um vídeo para o outro: Exu, Seu Zé, o preto velho, a mãe de santo, o dirigente, a moça da Virada, a dona da vela, o rapaz da comanda, a avó, a moça da casa (`mora`), Tata Tancredo e o povo de branco de 1950 (`tata`, `pas1` a `pas3`), o Erê (`ere`), o Exu Mirim (`mirim`, e `mirimS` sem cartola), a menina de amarelo (`menina`), os cinco das saudações (`sIem`, `sIan`, `sOgu`, `sOxu`, `sOxa`) e os coadjuvantes. Eles respiram, piscam, dobram joelho e cotovelo, andam de verdade e o pano balança com o corpo. O movimento é contínuo, a 30 quadros por segundo.
 
 - Ver todo mundo numa imagem: `node tools/elenco.js folha.jpg`.
 - Dentro de um plano, cada personagem recebe uma lista de ações com o segundo em que começam e quanto duram:
@@ -170,7 +170,7 @@ Personagens 3D nossos, sempre os mesmos de um vídeo para o outro: Exu, Seu Zé,
     [2.0,['aponta',{cara:'sorri'}],.4]]});
   ```
 
-  `n` é o personagem, `x` e `y` são o ponto dos pés, `e` é o tamanho. Os nomes ficam em `elenco/src/elenco.js`; os gestos e as caras, em `elenco/src/vida.js`; os objetos de mão (chave, vela, comanda, bengala, bandeja...), em `elenco/src/coisas3d.js`.
+  `n` é o personagem, `x` e `y` são o ponto dos pés, `e` é o tamanho. Os nomes ficam em `elenco/src/elenco.js`; os gestos e as caras, em `elenco/src/vida.js`; os objetos de mão (chave, vela, comanda, bengala, bandeja, pirulito, flor...), em `elenco/src/coisas3d.js`.
 - Mais de um personagem na mesma lista: um pode tocar o outro (mão no ombro, aperto de mão).
 - Mexeu em `elenco/src/`? Rode `./elenco/construir.sh` e monte de novo a página do vídeo.
 
@@ -179,16 +179,19 @@ Personagens 3D nossos, sempre os mesmos de um vídeo para o outro: Exu, Seu Zé,
 Serve para testar um tema. Se ele passar de 500 visualizações sem tráfego, vira um vídeo de 1 minuto com novidade (uma parte 2, não o curto esticado).
 
 - Tamanho: de 6 a 7 falas, uns 8 a 11 planos, 22 a 30 segundos. A última pergunta segura uns 5 segundos na tela, com as respostas prontas para copiar (`1 TOCA`, `2 DOA`...).
-- Cada curto tem uma ideia de cenário só dele, para não ficar tudo igual: `natal` = janelas da mesma casa; `oke` = mata e uma lenda contada em aldeia; `laroie` = encruzilhada e cartas; `zepe` = gravura de cordel em papel colorido com o personagem 3D na frente.
+- Cada curto tem uma ideia de cenário só dele, para não ficar tudo igual: `natal` = janelas da mesma casa; `oke` = mata e uma lenda contada em aldeia; `laroie` = encruzilhada e cartas; `zepe` = gravura de cordel em papel colorido com o personagem 3D na frente; `rege` = praia clara com o ano gigante atrás; `saudacoes` = programa de perguntas, com placar e contagem 3, 2, 1; `ere` = tela partida, parque de doce de um lado e noite do outro; `espada` = frente de casa com placa de rua.
 - Como o título já escreve a fala, tire essa parte da legenda com `"legenda_fora"`: `"tudo"` ou a lista dos pedaços (`[1,3]`).
 - Dá para fazer quatro juntos: monte e confira todos parados, depois grave um atrás do outro.
 - Vídeo que diz o dia ("Hoje é quinta") só pode ser postado naquele dia.
+- Passou de 30 segundos? Encurte o `respiro` das cenas e o `segurar_final` na receita, sem mexer na fala.
+- Jogo de adivinhar: deixe 1,4 segundo de silêncio com a contagem antes de cada resposta, e a última pergunta sem resposta (exemplo: `saudacoes`).
 
 ### Peças prontas para qualquer pacote (`engine/barro-pecas.js`)
 
-`const {onda,jan,balao}=PECAS;` traz: `titulo` (letra que se ajusta à largura), `balao` de fala, `aneis` de som, `chuva` (folhas, penas, papel picado), `poeirao`, `clarao`, `treme` (câmera treme), `mola` (vai e balança até parar), `onda` e `jan` (sobe e desce no tempo certo), `W` (segundo em que uma palavra é dita), `estrela`, `pomba` e `espada` (espada-de-são-jorge).
+`const {onda,jan,balao}=PECAS;` traz: `titulo` (letra que se ajusta à largura), `balao` de fala, `aneis` de som, `chuva` (folhas, penas, papel picado), `poeirao`, `clarao`, `treme` (câmera treme), `mola` (vai e balança até parar), `onda` e `jan` (sobe e desce no tempo certo), `W` (segundo em que uma palavra é dita), `estrela`, `pomba`, `espada` (espada-de-são-jorge, com a cor da beirada), `mar`, `calcadao` (Copacabana), `atab` (atabaque), `SG` (mão que segura vela ou flor), `comVelas` (gente com as velas acesas), `ventania` e `folhasV` (folhas no vento).
 
 - `letreiro` e `placa` entram numa fila e são desenhados por último: ignoram o giro e o tamanho de `C.em`. Use a posição na tela. Para escrever dentro de um objeto que gira (carta, cartaz), use `chapado(...,{conta:false})`.
+- Esses textos também **não seguem a aproximação da câmera**. Moldura ou placa desenhada com `poe` atrás deles sobe, e o texto encosta na borda. Desfaça a aproximação só nela, como `fixo` em `barro-espada.js` e `borda` em `barro-branco.js`. Risco por cima da palavra só aparece se ela tiver `{conta:false}`.
 - Peça lisa, com cara de papel impresso: `{r:[3],alt:[0]}`. Com vários raios e `alt:[0]` ela sai preta.
 - Metade de um personagem e metade de outro: `g.save();g.beginPath();g.rect(...);g.clip();ato(...);g.restore()`, uma vez para cada lado (exemplo: `meio` em `barro-zepe.js`).
 - Personagem andando com o cenário passando: `cam=Wk.raiz(v)[0]*e*.86`, o personagem em `x:250-cam` e o chão deslocado em `-cam` (cena 6 de `barro-zepe.js`).
@@ -279,7 +282,7 @@ Conferir toda folha de cenas com estas perguntas antes de gerar:
 - Capa preta com vermelho é roupa de Exu. Nunca usar em personagem ruim, falso ou ameaçador.
 - Capuz e manto lembram roupa religiosa. Para "falso amigo", usar gente comum com máscara.
 - Mãe de santo e gente do terreiro: roupa branca composta, com o ombro coberto.
-- Pessoa negra com moeda, preço, corrente ou a palavra "vendido" lembra escravidão. Não usar.
+- Pessoa negra com moeda, preço, corrente ou a palavra "vendido" lembra escravidão. Não usar. Vale também para doce redondo e dourado: de longe parece moeda.
 - Barba branca em rosto negro: desenhar em tufos, passando do queixo. Uma faixa clara em volta da boca vira caricatura racista.
 - X vermelho só no que é mesmo proibido ou perigoso (dormir com vela acesa). Nunca em cima de vela, oferenda ou guia.
 - Não usar "Bate o Sino" (Jingle Bells): a música estreou em 1857 num teatro de Boston conhecido por shows racistas, com brancos pintados de preto.

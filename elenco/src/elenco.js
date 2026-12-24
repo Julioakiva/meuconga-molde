@@ -41,3 +41,30 @@ ELENCO.cac3={mand:92,nar:1.1,pele:'#5f3822',cabelo:'careca',corC:'#17100d',barba
 ELENCO.moca={...ELENCO.amiga,nar:.98,mand:91,pele:'#a4643d',corC:'#1c110c',iris:'#4a2614',cor:'#fff4e0',calca:'#33304a',cinto:'#1c1214',sapato:'#c01d1a',brinco:1,guias:[['#c01d1a','#1c1214']]};
 // Seu Zé mestre, na Jurema de Pernambuco: chapéu de palha, camisa simples, sandália
 ELENCO.zeM={mand:93,nar:1.02,quei:1.1,pele:'#8a5533',cabelo:'curto',corC:'#120c0a',barba:'bigode',barbaFeita:1,chapeu:'palha',fita:'#c01d1a',iris:'#3a1c10',roupa:'camisa',cor:'#fbf3df',cor2:'#fbf3df',botao:'#c9a878',manga:'media',mangaL:1.05,calca:'#c79a62',pe:'sandalia',sapato:'#7a4a28',faixa:'#c01d1a',olhoAberto:.88};
+
+// ---------- curtos de 25/12 ----------
+// Branco da virada: quem leva o terreiro à praia em 1950 (figura genérica, não é retrato de ninguém) e quem passava de roupa colorida
+ELENCO.tata={mand:99,nar:1.14,boch:1.05,pele:'#5f3822',cabelo:'curto',corC:'#8d877e',iris:'#3a1c10',roupa:'camisa',cor:'#fffaf0',cor2:'#fffaf0',botao:'#d9ccb4',manga:'longa',calca:'#f6eedd',pe:'sapato',sapato:'#f1e6d0',guias:[['#ffffff','#5fb0dc','#ffffff'],['#ffffff']]};
+ELENCO.pas1={mand:94,nar:.92,pele:'#d2a077',cabelo:'curto',corC:'#3a2415',iris:'#5a3c1e',roupa:'terno',cor:'#3f6f9a',colete:'#325a80',camisaC:'#fdf3df',botao:'#f1d9a0',gravata:'#d8402a',calca:'#3a668f',pe:'sapato',sapato:'#5a3a22'};
+ELENCO.pas1B={...ELENCO.pas1,cor:'#fffaf0',colete:'#fbf3e0',calca:'#f6eedd',gravata:'#e9dcc2',sapato:'#efe2c8'};
+ELENCO.pas2={mand:92,nar:.95,pele:'#a4643d',mulher:1,cabelo:'coque',corC:'#1c110c',brinco:1,batom:'#b3262a',iris:'#4a2614',roupa:'vestido',cor:'#d8402f',cor2:'#ffcf5a',gola2:'#ffcf5a',manga:'curta',saia:1,corS:'#d8402f',barra:'#ffcf5a',roda:166,saiaL:236,pe:'sandalia',sapato:'#7a2a20'};
+ELENCO.pas2B={...ELENCO.pas2,cor:'#fffaf0',cor2:'#f3e4c4',gola2:'#ffffff',corS:'#fffaf0',barra:'#f3e4c4',sapato:'#efe2c8'};
+ELENCO.pas3={mand:91,nar:1.08,pele:'#7a4a2c',cabelo:'curto',corC:'#17100d',iris:'#3a1c10',roupa:'camisa',cor:'#f0a92e',cor2:'#f0a92e',botao:'#7a3a1c',manga:'media',mangaL:1.05,calca:'#2f7f74',pe:'sapato',sapato:'#5a3a22'};
+ELENCO.pas3B={...ELENCO.pas3,cor:'#fffaf0',cor2:'#fffaf0',botao:'#e2d3b4',calca:'#f6eedd',sapato:'#efe2c8'};
+// a moça de hoje, antes e depois do branco
+ELENCO.hoje={...ELENCO.amiga,nar:1,mand:92,pele:'#8a5533',cabelo:'black',corC:'#1d120e',iris:'#4a2614',brinco:1,cor:'#e0457a',calca:'#35507e',cinto:'#f3b23a',sapato:'#fbf5e8'};
+ELENCO.hojeB={...ELENCO.hoje,cor:'#fffdf6',calca:'#fbf3e2',cinto:'#e9dcc2'};
+// crianças: corpo menor e cabeça maior. O Erê (rosa e azul-claro) e o Exu Mirim (preto e vermelho, cartola: guardião, nunca vilão)
+ELENCO.ere={esc:.70,cabE:1.30,mand:96,boch:1.32,nar:.86,olhoR:37,pele:'#95592f',cabelo:'curto',corC:'#1a110e',iris:'#4a2614',roupa:'camiseta',cor:'#6fc7ee',calca:'#ff86b4',bermuda:1,pe:'descalco',guias:[['#ff9ec4','#ffffff','#7fd0f0','#ffffff']]};
+ELENCO.mirim={esc:.70,cabE:1.30,mand:95,boch:1.26,nar:.9,olhoR:36,pele:'#784730',cabelo:'curto',corC:'#120c0a',iris:'#3a1c10',chapeu:'cartola',fita:'#c01d1a',roupa:'camiseta',cor:'#241d20',calca:'#b01a1f',bermuda:1,pe:'descalco',capa:'#1c1518',forro:'#c01d1a',golaCapa:'#1c1518',capaL:420,guias:[['#c01d1a','#141010']]};
+// saudações: uma pessoa por Orixá, cada uma com a sua guia
+ELENCO.sIem={...ELENCO.pessoa2,cor:'#fffaf0',cor2:'#6fc0e0',corS:'#fffaf0',barra:'#6fc0e0',guias:[['#bfe6f5','#ffffff','#6fc0e0','#ffffff']]};
+ELENCO.sIan={...ELENCO.ela,cor2:'#e0662a',barra:'#f3c25a',guias:[['#e0662a','#ffb84a']]};
+ELENCO.sOgu={...ELENCO.amigo,roupa:'camisa',cor:'#fffaf0',cor2:'#fffaf0',botao:'#d9ccb4',manga:'media',calca:'#f1e8d4',pe:'sandalia',sapato:'#8a5a34',cabelo:'curto',barba:'cavanhaque',guias:[['#c8231d','#c8231d','#ffffff']]};
+ELENCO.sOxu={...ELENCO.mae,velho:0,mand:94,boch:1.1,nar:1,barriga:.2,esc:1,cabelo:'pano',corP:'#f3c33c',cor2:'#f3c33c',barra:'#f3c33c',guias:[['#f0b42a','#ffe08a']]};
+ELENCO.sOxa={...ELENCO.dirigente,guias:[['#ffffff'],['#ffffff','#f4ecd8']]};
+// a casa da espada-de-são-jorge: a moradora
+ELENCO.mora={...ELENCO.viz,mand:97,cabelo:'coque',cor:'#f6efe0',decote:548,corS:'#d8593a',barra:'#ffd06a',guias:[['#c8231d','#ffffff']]};
+// menina (rege 2027 e proteção) e o Exu Mirim sem a cartola, para a brincadeira de trocar de chapéu
+ELENCO.menina={esc:.66,cabE:1.32,mand:94,boch:1.30,nar:.84,olhoR:37,pele:'#8a5533',mulher:1,cabelo:'black',corC:'#1d120e',iris:'#4a2614',roupa:'vestido',cor:'#ffcf4a',cor2:'#ffffff',gola2:'#ffffff',manga:'curta',saia:1,corS:'#ffcf4a',barra:'#ffffff',roda:150,saiaL:210,pe:'sandalia',sapato:'#e0662a'};
+ELENCO.mirimS={...ELENCO.mirim,chapeu:null};
