@@ -99,11 +99,11 @@ function sons(P){const o=[],e=(n,v,k,f=1,op)=>o.push([P[n-1].t0+v,k,f,op]),w=(n,
   /* 10 */const Mu=w(10,6,'muita'),Ac=w(10,6,'aceito');e(10,Mu-.05,'asas',.6,{d:1.1});lt(10,w(10,6,'pedido'));e(10,Ac-.02,'carimbo',1);e(10,Ac+.06,'brilho',.9);
   /* 11 */[.06,.36,.68,1.0].forEach((q,i)=>e(11,q,'estalo',1-.15*i,{f:1+i*.12}));e(11,.1,'crepita',.9,{d:1.2});e(11,.42,'passo',.7);
   /* 12 */const Ti=w(12,7,'tinha'),Um=w(12,7,'umidade');e(12,Ti-.55,'pano',.6,{d:.4});lt(12,Um,.7);for(let i=0;i<6;i++)e(12,Um+.04+i*.20,'estalo',.55,{f:1.3+i*.08});e(12,Um,'vapor',.6,{d:1.1});lt(12,w(12,7,'pavio'),.8);
-  /* 13 */const Ex=w(13,8,'Exu'),Tr=w(13,8,'trabalhando');lt(13,Ex,.9);e(13,Tr-.10,'chave',.8);e(13,Tr,'portao',.8,{d:.6});e(13,Tr+.25,'luz',.8,{d:.9});[1.3,2.1].forEach(q=>e(13,q,'estalo',.5));
+  /* 13 */const Ex=w(13,8,'Exu'),Tr=w(13,8,'trabalhando');lt(13,Ex,.9);e(13,Tr-.10,'chave',.6);e(13,Tr,'portao',.42,{d:.6});e(13,Tr+.25,'luz',.5,{d:.9});[1.3,2.1].forEach(q=>e(13,q,'estalo',.5));
   /* 14 */const Me=w(14,9,'mesmo');lt(14,.05,.9);e(14,Me-.02,'solta',.6);e(14,Me+.22,'solta',.6,{f:1.2});lt(14,w(14,9,'sinal'),.9);
   /* 15 */['casa','lê','jeito'].forEach((x,i)=>e(15,w(15,9,x)-.18,'solta',.7,{f:1+i*.12}));for(let i=0;i<3;i++)e(15,-.04+i*.08,'queda',.4,{d:.2});
   /* 16 */const Ds=w(16,10,'desconfia'),Fo=w(16,10,'foto');e(16,Ds-.06,'aviso',1);lt(16,Ds,.9);e(16,Fo-.52,'pano',.6,{d:.35});e(16,Fo-.04,'tique',.7);
-  /* 17 */const Md=w(17,10,'medo');e(17,0,'vento',.8,{d:1.3});e(17,Md-.04,'peso',1);e(17,Md,'trovao',.7);
+  /* 17 */const Md=w(17,10,'medo');e(17,0,'vento',.55,{d:1.3});e(17,Md-.04,'peso',.7);e(17,Md,'trovao',.45);
   /* 18 */const Cn=w(18,11,'conhece');e(18,0,'luz',.7,{d:1});lt(18,Cn,.9);e(18,Cn,'coracao',.7);
   /* 19 */e(19,.05,'passaro',.5);e(19,w(19,11,'mãe')-.05,'brilho',.6);lt(19,w(19,11,'casa'),.9);e(19,w(19,11,'casa'),'palmas',.4,{d:.8});
   /* 20 */const F=['chora','sobe','estala'].map(x=>w(20,12,x));e(20,F[0]-.06,'borbulha',.8,{d:.6});e(20,F[1]-.08,'acende',.9);e(20,F[2]-.06,'estalo',1);e(20,F[2]+.45,'estalo',.6);e(20,F[2]+.60,'aviso',.8);for(let i=0;i<4;i++)e(20,F[2]+1.3+i*.55,'estalo',.35);
