@@ -1,0 +1,97 @@
+{
+ "titulo": "Sua vela chorou?",
+ "visual": "barro",
+ "pacote": "doislados",
+ "fontes": [
+  "calistoga"
+ ],
+ "musica": "atabaque",
+ "imagens": [
+  "site-meuconga"
+ ],
+ "musica_volume": [
+  0.32,
+  0.14
+ ],
+ "segurar_final": 3.0,
+ "cenas": [
+  {
+   "tipo": "barro",
+   "fala": "Sua vela *chorou.* | E você já *pensou* | no *pior.*",
+   "respiro": 0.12,
+   "legenda_fora": "tudo"
+  },
+  {
+   "tipo": "barro",
+   "fala": "*Calma.* | Vela tem *dois lados:* | o da *cera,* | e o do *terreiro.*",
+   "respiro": 0.18,
+   "legenda_fora": "tudo"
+  },
+  {
+   "tipo": "barro",
+   "fala": "Lado da *cera:* | pegou *vento,* | e derreteu *torta.*",
+   "respiro": 0.15,
+   "legenda_fora": "tudo"
+  },
+  {
+   "tipo": "barro",
+   "fala": "Lado do *terreiro:* | tem quem leia | pedido *difícil.*",
+   "respiro": 0.18,
+   "legenda_fora": "tudo"
+  },
+  {
+   "tipo": "barro",
+   "fala": "Quer *estudar* | vela a *fundo?* | Acesse o site | *Meu Congá.*",
+   "respiro": 0.3,
+   "legenda_fora": "tudo"
+  },
+  {
+   "tipo": "barro",
+   "fala": "A chama *subiu.* | Lado da *cera:* | o *pavio* | tá *comprido.*",
+   "respiro": 0.15,
+   "legenda_fora": "tudo"
+  },
+  {
+   "tipo": "barro",
+   "fala": "Lado do *terreiro:* | muita gente lê | como pedido *aceito.*",
+   "respiro": 0.18,
+   "legenda_fora": "tudo"
+  },
+  {
+   "tipo": "barro",
+   "fala": "Ela *estalou.* | Lado da *cera:* | tinha *umidade* | no *pavio.*",
+   "respiro": 0.15,
+   "legenda_fora": "tudo"
+  },
+  {
+   "tipo": "barro",
+   "fala": "Lado do *terreiro:* | tem quem diga | que é *Exu* | *trabalhando.*",
+   "respiro": 0.18,
+   "legenda_fora": "tudo"
+  },
+  {
+   "tipo": "barro",
+   "fala": "*Percebeu?* | É o *mesmo sinal,* | e cada *casa* | lê de um *jeito.*",
+   "respiro": 0.18,
+   "legenda_fora": "tudo"
+  },
+  {
+   "tipo": "barro",
+   "fala": "Então *desconfia* | de quem vê | uma *foto* | da sua *vela* | e já te mete *medo.*",
+   "respiro": 0.18,
+   "legenda_fora": "tudo"
+  },
+  {
+   "tipo": "barro",
+   "fala": "Quem lê *direito* | é quem te *conhece:* | o *pai* ou a *mãe* | *de santo* | da sua *casa.*",
+   "respiro": 0.18,
+   "legenda_fora": "tudo"
+  },
+  {
+   "tipo": "barro",
+   "fala": "E a sua *vela:* | *chora,* | *sobe* | ou *estala?*",
+   "respiro": 0.35,
+   "legenda_fora": "tudo"
+  }
+ ]
+}

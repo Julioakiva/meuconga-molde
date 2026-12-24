@@ -68,3 +68,23 @@ ELENCO.mora={...ELENCO.viz,mand:97,cabelo:'coque',cor:'#f6efe0',decote:548,corS:
 // menina (rege 2027 e proteção) e o Exu Mirim sem a cartola, para a brincadeira de trocar de chapéu
 ELENCO.menina={esc:.66,cabE:1.32,mand:94,boch:1.30,nar:.84,olhoR:37,pele:'#8a5533',mulher:1,cabelo:'black',corC:'#1d120e',iris:'#4a2614',roupa:'vestido',cor:'#ffcf4a',cor2:'#ffffff',gola2:'#ffffff',manga:'curta',saia:1,corS:'#ffcf4a',barra:'#ffffff',roda:150,saiaL:210,pe:'sandalia',sapato:'#e0662a'};
 ELENCO.mirimS={...ELENCO.mirim,chapeu:null};
+
+
+// ---------- curtos de 26/12 ----------
+// Macumba: o rapaz do muro (camisa branca, guia colorida) e o tocador de antigamente
+ELENCO.mac={mand:97,nar:1.08,pele:'#7a4a2c',cabelo:'trancas',corC:'#17100d',barba:'cavanhaque',iris:'#3a1c10',roupa:'camisa',cor:'#fffaf0',cor2:'#fffaf0',botao:'#d9ccb4',manga:'media',mangaL:1.05,calca:'#2f4a86',pe:'tenis',sapato:'#ff5a3c',guias:[['#c8231d','#ffffff','#2f6fb4','#ffffff','#f0b42a']]};
+ELENCO.toc={mand:98,nar:1.14,boch:1.05,pele:'#5f3822',velho:1,cabelo:'curto',corC:'#b9b1a4',barba:'bigode',corSob:'#b9b1a4',chapeu:'palha',fita:'#2a1a14',iris:'#3a1c10',roupa:'colete',cor:'#7a2f22',camisaC:'#fff3da',mangaC:'#fff3da',gravata:'borboleta',calca:'#3a2f2c',pe:'sapato',sapato:'#1f1512'};
+// Sete ondas: quem pula as ondas (vestido branco de barra azul, flor no cabelo) e o amigo
+ELENCO.ond2={mand:92,nar:.98,boch:1.06,pele:'#9a5f38',mulher:1,cabelo:'black',corC:'#1a110e',brinco:1,iris:'#4a2614',roupa:'vestido',cor:'#fffdf6',cor2:'#2fb3c4',gola2:'#ffffff',manga:'curta',saia:1,corS:'#fffdf6',barra:'#2fb3c4',roda:150,saiaL:222,pe:'descalco',rosa:'#fff6e4',guias:[['#bfe6f5','#ffffff','#6fc0e0','#ffffff']]};
+ELENCO.ond1={mand:95,nar:1.08,pele:'#6a3f27',cabelo:'curto',corC:'#17100d',iris:'#3a1c10',roupa:'camisa',cor:'#fffdf6',cor2:'#fffdf6',botao:'#d9ccb4',manga:'media',calca:'#fbf3e2',bermuda:1,pe:'descalco',guias:[['#ffffff','#5fb0dc','#ffffff']]};
+// Pomba Gira: vestido vermelho e preto, composto, rosa no cabelo. É guia: figura digna, nunca vilã nem sensual
+ELENCO.pgira={mand:93,nar:1,boch:1.02,pele:'#8a5533',mulher:1,cabelo:'longo',corC:'#17100d',brinco:1,batom:'#a80f1d',iris:'#3a1c10',roupa:'vestido',cor:'#b8111f',cor2:'#17100f',gola2:'#17100f',manga:'media',saia:1,corS:'#b8111f',barra:'#17100f',renda:1,roda:178,saiaL:262,pe:'sandalia',sapato:'#17100f',rosa:'#ff2f45',olhoAberto:.92,guias:[['#c01d1a','#141010']]};
+// quem pediu o amor de volta
+ELENCO.nina={mand:92,nar:.95,boch:1.1,pele:'#b57549',mulher:1,cabelo:'coque',corC:'#3a1f14',brinco:1,iris:'#5a3418',roupa:'camiseta',decote:548,cor:'#f5b52e',dentro:1,manga:'media',saia:1,corS:'#33406e',barra:'#f5b52e',roda:140,saiaL:244,pe:'sandalia',sapato:'#7a3a1c'};
+// Vela, dois lados: a cientista, o dono da vela e quem mete medo por foto (gente comum, sem roupa religiosa)
+ELENCO.quim={mand:91,nar:.96,pele:'#8a5533',mulher:1,cabelo:'black',corC:'#17100d',oculos:1,brinco:1,iris:'#4a2614',roupa:'jaleco',cor:'#fbfdff',camisaC:'#ffd24a',calca:'#34507a',pe:'tenis',sapato:'#ff6a4a'};
+ELENCO.leo={mand:96,nar:1.06,boch:1.04,pele:'#a4643d',cabelo:'curto',corC:'#1c110c',barbaFeita:.8,iris:'#4a2614',roupa:'camiseta',cor:'#e4572e',calca:'#39486b',pe:'tenis',sapato:'#fbf5e8'};
+ELENCO.foto={mand:101,nar:.9,quei:1.08,pele:'#d2a077',cabelo:'curto',corC:'#6b4a2a',iris:'#5a4a2a',roupa:'terno',cor:'#6b4f8a',colete:'#5a4076',camisaC:'#f3e6c8',botao:'#e2c48a',gravata:'#3f9a7a',calca:'#544070',pe:'sapato',sapato:'#2a1a22'};
+// Iansã (contraluz): figura de Orixá com adê e fios de conta na frente do rosto, saia longa ao vento; e o menino que ficou com o chifre
+ELENCO.oya={mand:92,nar:1.02,boch:1.02,pele:'#8a4f2e',mulher:1,cabelo:'black',corC:'#1a100d',brinco:1,iris:'#4a2614',roupa:'vestido',cor:'#d8402a',cor2:'#f3b03a',gola2:'#f3b03a',manga:'bufa',saia:1,corS:'#d8402a',barra:'#f3b03a',roda:214,saiaL:322,pe:'descalco',ade:'#f0bc4a',guias:[['#c8462a','#ffb84a'],['#7a2a1a','#e0662a']]};
+ELENCO.mino={...ELENCO.ere,pele:'#7a4a2c',cor:'#fff3da',calca:'#c9702f',guias:[['#e0662a','#ffb84a']]};

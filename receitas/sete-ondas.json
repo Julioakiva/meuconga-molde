@@ -1,0 +1,48 @@
+{
+  "titulo": "Vai pular sete ondas?",
+  "visual": "barro",
+  "pacote": "ondas",
+  "fontes": [
+    "luckiest-guy"
+  ],
+  "musica": "atabaque",
+  "musica_volume": [
+    0.34,
+    0.15
+  ],
+  "segurar_final": 2.6,
+  "cenas": [
+    {
+      "tipo": "barro",
+      "fala": "Vai *pular* | *sete ondas?* | *Não comete* | esse *erro.*",
+      "respiro": 0.12,
+      "legenda_fora": "tudo"
+    },
+    {
+      "tipo": "barro",
+      "fala": "O *costume* vem | da *Umbanda* | e do *Candomblé:* | é *homenagem* | a *Iemanjá.*",
+      "respiro": 0.15
+    },
+    {
+      "tipo": "barro",
+      "fala": "*Sete* | é número *forte* | no *terreiro.* | E a cada *onda,* | vai um *pedido.*",
+      "respiro": 0.15
+    },
+    {
+      "tipo": "barro",
+      "fala": "E o *erro?* | Virar as *costas* | e ir *embora.*",
+      "respiro": 0.2
+    },
+    {
+      "tipo": "barro",
+      "fala": "Muita gente | sai *devagar,* | de *frente* pro mar, | por *respeito* a ela.",
+      "respiro": 0.15
+    },
+    {
+      "tipo": "barro",
+      "fala": "Qual vai ser | o seu *primeiro* | *pedido?*",
+      "respiro": 0.35,
+      "legenda_fora": "tudo"
+    }
+  ]
+}

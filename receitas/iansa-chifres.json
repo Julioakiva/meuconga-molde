@@ -1,0 +1,53 @@
+{
+  "titulo": "Por que Iansã deixou dois chifres com os filhos?",
+  "visual": "barro",
+  "pacote": "iansa",
+  "fontes": [
+    "cinzel-black"
+  ],
+  "musica": "atabaque",
+  "musica_volume": [
+    0.34,
+    0.15
+  ],
+  "segurar_final": 2.6,
+  "cenas": [
+    {
+      "tipo": "barro",
+      "fala": "Por que *Iansã* | deixou *dois chifres* | com os *filhos?*",
+      "respiro": 0.12,
+      "legenda_fora": "tudo"
+    },
+    {
+      "tipo": "barro",
+      "fala": "Conta a *tradição* | que ela virava | *búfalo.* | Tirava a *pele,* | e era *mulher.*",
+      "respiro": 0.15
+    },
+    {
+      "tipo": "barro",
+      "fala": "Um dia, | *esconderam* | a *pele* dela, | pra ela *ficar.*",
+      "respiro": 0.15
+    },
+    {
+      "tipo": "barro",
+      "fala": "Ela *achou.* | E foi *embora.*",
+      "respiro": 0.18
+    },
+    {
+      "tipo": "barro",
+      "fala": "Mas deixou | os *chifres* | com os *filhos,* | e um *recado:* | *precisou* de mim, | *bate* um no outro.",
+      "respiro": 0.12
+    },
+    {
+      "tipo": "barro",
+      "fala": "Que eu venho | num *raio.*",
+      "respiro": 0.3
+    },
+    {
+      "tipo": "barro",
+      "fala": "Quem aqui | é de *Iansã?*",
+      "respiro": 0.35,
+      "legenda_fora": "tudo"
+    }
+  ]
+}

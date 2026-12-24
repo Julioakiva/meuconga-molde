@@ -1,0 +1,70 @@
+{
+ "titulo": "Pediu pra Pomba Gira trazer o seu amor de volta?",
+ "visual": "barro",
+ "pacote": "rosa",
+ "fontes": [
+  "abril-fatface"
+ ],
+ "musica": "atabaque",
+ "imagens": [
+  "site-meuconga"
+ ],
+ "musica_volume": [
+  0.34,
+  0.15
+ ],
+ "segurar_final": 2.6,
+ "cenas": [
+  {
+   "tipo": "barro",
+   "fala": "Pediu pra *Pomba Gira* | trazer o seu *amor* | de *volta?*",
+   "respiro": 0.15,
+   "legenda_fora": "tudo"
+  },
+  {
+   "tipo": "barro",
+   "fala": "Ela disse *não.*",
+   "respiro": 0.25,
+   "legenda_fora": "tudo"
+  },
+  {
+   "tipo": "barro",
+   "fala": "Em *muita casa,* | ela *não amarra* | *ninguém.*",
+   "respiro": 0.18
+  },
+  {
+   "tipo": "barro",
+   "fala": "Quer *conhecer* elas | pelo *nome?* | Acesse o site | *Meu Congá.*",
+   "respiro": 0.3,
+   "legenda_fora": [
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "tipo": "barro",
+   "fala": "E o *nome* já avisa: | dizem que vem | de *Angola,* | e quer dizer | *encruzilhada.*",
+   "respiro": 0.15,
+   "legenda_fora": [
+    1
+   ]
+  },
+  {
+   "tipo": "barro",
+   "fala": "Ela *mostra* | os *caminhos.* | Quem *escolhe* | é *você.*",
+   "respiro": 0.18
+  },
+  {
+   "tipo": "barro",
+   "fala": "E tem *hora* | que o caminho | é *voltar* | pra *você.*",
+   "respiro": 0.18
+  },
+  {
+   "tipo": "barro",
+   "fala": "Qual é o *nome* | da *sua?*",
+   "respiro": 0.35,
+   "legenda_fora": "tudo"
+  }
+ ]
+}

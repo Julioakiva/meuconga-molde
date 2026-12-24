@@ -1,0 +1,59 @@
+{
+  "titulo": "Te chamaram de macumbeiro?",
+  "visual": "barro",
+  "pacote": "macumba",
+  "fontes": [
+    "londrina-solid-black"
+  ],
+  "musica": "atabaque",
+  "musica_volume": [
+    0.34,
+    0.15
+  ],
+  "segurar_final": 2.6,
+  "cenas": [
+    {
+      "tipo": "barro",
+      "fala": "Te *chamaram* | de *macumbeiro?*",
+      "respiro": 0.12,
+      "legenda_fora": "tudo"
+    },
+    {
+      "tipo": "barro",
+      "fala": "*Agradece.*",
+      "respiro": 0.22,
+      "legenda_fora": "tudo"
+    },
+    {
+      "tipo": "barro",
+      "fala": "*Macumba* | também é nome | de *instrumento.* | *Antigo,* | parecido | com o *reco-reco.*",
+      "respiro": 0.15
+    },
+    {
+      "tipo": "barro",
+      "fala": "E *macumbeiro* | era *quem tocava.*",
+      "respiro": 0.18,
+      "legenda_fora": "tudo"
+    },
+    {
+      "tipo": "barro",
+      "fala": "Muita gente | usou a palavra | pra *ofender.* | E o *povo de terreiro* | pegou ela | de *volta.*",
+      "respiro": 0.15
+    },
+    {
+      "tipo": "barro",
+      "fala": "Hoje tem quem | encha a *boca* | pra dizer: | *sou macumbeiro,* | *sim.*",
+      "respiro": 0.18,
+      "legenda_fora": [
+        4,
+        5
+      ]
+    },
+    {
+      "tipo": "barro",
+      "fala": "E *você:* | *fala* também, | ou *não gosta* | da palavra?",
+      "respiro": 0.35,
+      "legenda_fora": "tudo"
+    }
+  ]
+}

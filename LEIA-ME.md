@@ -118,6 +118,7 @@ Python 3 com `edge-tts`, `numpy` e `pillow`, Node 18+ com Playwright e Chromium,
 ## Créditos e licenças
 
 - Fonte Sora (pasta `fontes/`): © The Sora Project Authors, licença SIL Open Font License 1.1. O texto está em `fontes/OFL.txt`.
+- As outras letras de título têm a licença ao lado, em `fontes/OFL-<nome>.txt`. A Luckiest Guy usa a licença Apache 2.0 (`fontes/APACHE-luckiest-guy.txt`).
 - `tools/layout-check.mjs`: adaptado de [motion-skills](https://github.com/iart-ai/motion-skills), © 2026 iart.ai, licença MIT. O aviso da licença está no começo do arquivo.
 - Contorno do Brasil (`engine/brasil.json`): Natural Earth, domínio público.
 
@@ -147,10 +148,10 @@ Colagem animada quadro a quadro, sem luz verde nem raios, e sem precisar de víd
 
 ## Visual de massinha (`"visual": "barro"`)
 
-Cenários de massa de modelar desenhados por código, com o **elenco próprio do canal** atuando dentro deles. Um plano novo a cada 3 a 4 segundos, sempre fazendo o que a frase diz. Exemplos: `receitas/virada-ultimo-minuto.json`, `receitas/ze-comanda.json`, `receitas/vela-apagou.json` e `receitas/kao-kabecile.json`. Outro longo: `receitas/branco-virada.json`. Curtos: `natal-umbanda`, `oke-aro`, `laroie`, `seu-ze-pernambuco`, `rege-2027`, `saudacoes`, `ere-exu-mirim` e `espada-de-sao-jorge`.
+Cenários de massa de modelar desenhados por código, com o **elenco próprio do canal** atuando dentro deles. Um plano novo a cada 3 a 4 segundos, sempre fazendo o que a frase diz. Exemplos: `receitas/virada-ultimo-minuto.json`, `receitas/ze-comanda.json`, `receitas/vela-apagou.json` e `receitas/kao-kabecile.json`. Outros longos: `receitas/branco-virada.json` e `receitas/vela-dois-lados.json`. Curtos: `natal-umbanda`, `oke-aro`, `laroie`, `seu-ze-pernambuco`, `rege-2027`, `saudacoes`, `ere-exu-mirim`, `espada-de-sao-jorge`, `macumba`, `iansa-chifres`, `sete-ondas` e `pomba-gira-amor`.
 
-- `"pacote"`: qual conjunto de cenas usar (`virada`, `comanda`, `vela`, `kao`, `natal`, `oke`, `laroie`, `zepe`, `branco`, `rege`, `saudacoes`, `ere` ou `espada`). Cada pacote é um arquivo `engine/barro-<nome>.js` com cores, luz e planos próprios, para um vídeo não ficar igual ao outro.
-- `"fontes"`: a letra dos títulos, da pasta `fontes/` (`lilita-one`, `bowlby-one`, `titan-one`, `chango`, `caprasimo`, `rammetto-one`, `ranchers`, `rye`, `shrikhand`, `anton` ou `bungee`).
+- `"pacote"`: qual conjunto de cenas usar (`virada`, `comanda`, `vela`, `kao`, `natal`, `oke`, `laroie`, `zepe`, `branco`, `rege`, `saudacoes`, `ere`, `espada`, `macumba`, `iansa`, `ondas`, `rosa` ou `doislados`). Cada pacote é um arquivo `engine/barro-<nome>.js` com cores, luz e planos próprios, para um vídeo não ficar igual ao outro.
+- `"fontes"`: a letra dos títulos, da pasta `fontes/` (`lilita-one`, `bowlby-one`, `titan-one`, `chango`, `caprasimo`, `rammetto-one`, `ranchers`, `rye`, `shrikhand`, `anton`, `bungee`, `alfa-slab-one`, `londrina-solid-black`, `cinzel-black`, `luckiest-guy`, `abril-fatface` ou `calistoga`).
 - `"ate"` numa cena: segundo exato em que ela termina. A Virada usa `60` para o portão abrir na meia-noite.
 - `./fazer.sh receitas/<nome>.json --previa` monta a **folha de cenas**: uma imagem parada por plano, com o segundo e a frase falada. É ela que se aprova antes de gerar o vídeo.
 - Para ver só alguns planos: `node tools/folha.js trabalho/<nome>/index.html teste.jpg --so 3,7`.
@@ -158,7 +159,7 @@ Cenários de massa de modelar desenhados por código, com o **elenco próprio do
 
 ### Elenco do canal (`elenco/`)
 
-Personagens 3D nossos, sempre os mesmos de um vídeo para o outro: Exu, Seu Zé, o preto velho, a mãe de santo, o dirigente, a moça da Virada, a dona da vela, o rapaz da comanda, a avó, a moça da casa (`mora`), Tata Tancredo e o povo de branco de 1950 (`tata`, `pas1` a `pas3`), o Erê (`ere`), o Exu Mirim (`mirim`, e `mirimS` sem cartola), a menina de amarelo (`menina`), os cinco das saudações (`sIem`, `sIan`, `sOgu`, `sOxu`, `sOxa`) e os coadjuvantes. Eles respiram, piscam, dobram joelho e cotovelo, andam de verdade e o pano balança com o corpo. O movimento é contínuo, a 30 quadros por segundo.
+Personagens 3D nossos, sempre os mesmos de um vídeo para o outro: Exu, Seu Zé, o preto velho, a mãe de santo, o dirigente, a moça da Virada, a dona da vela, o rapaz da comanda, a avó, a moça da casa (`mora`), Tata Tancredo e o povo de branco de 1950 (`tata`, `pas1` a `pas3`), o Erê (`ere`), o Exu Mirim (`mirim`, e `mirimS` sem cartola), a menina de amarelo (`menina`), os cinco das saudações (`sIem`, `sIan`, `sOgu`, `sOxu`, `sOxa`), o macumbeiro (`mac`) e o tocador (`toc`), o casal das ondas (`ond1`, `ond2`), a Pomba Gira (`pgira`, composta e digna, nunca vilã), a que pediu o amor (`nina`), Iansã em contraluz (`oya`) e o menino do chifre (`mino`), o da lupa (`quim`), o dono da vela que chora (`leo`), o que vê foto e mete medo (`foto`) e os coadjuvantes. Eles respiram, piscam, dobram joelho e cotovelo, andam de verdade e o pano balança com o corpo. O movimento é contínuo, a 30 quadros por segundo.
 
 - Ver todo mundo numa imagem: `node tools/elenco.js folha.jpg`.
 - Dentro de um plano, cada personagem recebe uma lista de ações com o segundo em que começam e quanto duram:
@@ -170,7 +171,10 @@ Personagens 3D nossos, sempre os mesmos de um vídeo para o outro: Exu, Seu Zé,
     [2.0,['aponta',{cara:'sorri'}],.4]]});
   ```
 
-  `n` é o personagem, `x` e `y` são o ponto dos pés, `e` é o tamanho. Os nomes ficam em `elenco/src/elenco.js`; os gestos e as caras, em `elenco/src/vida.js`; os objetos de mão (chave, vela, comanda, bengala, bandeja, pirulito, flor...), em `elenco/src/coisas3d.js`.
+  `n` é o personagem, `x` e `y` são o ponto dos pés, `e` é o tamanho. Os nomes ficam em `elenco/src/elenco.js`; os gestos e as caras, em `elenco/src/vida.js`; os objetos de mão (chave, vela, comanda, bengala, bandeja, pirulito, flor, reco-reco, lupa, chifre...), em `elenco/src/coisas3d.js`.
+- Mão feita à medida: a mão `d` fica do lado **direito da imagem** (x positivo) e a `e`, do lado esquerdo (x negativo). Com o sinal trocado, os braços se cruzam.
+- Gesto espelhado só funciona escrito como lista: `['-aceno',{cara:'sorri'}]`. Escrito como `{g:'-aceno'}` dá erro.
+- Enfeites novos do personagem: `ade` (franja de contas na frente do rosto, só para figura de Orixá), `rosa` (flor no cabelo) e, no `op` do `ato`, `vento` (saia e pano voando).
 - Mais de um personagem na mesma lista: um pode tocar o outro (mão no ombro, aperto de mão).
 - Mexeu em `elenco/src/`? Rode `./elenco/construir.sh` e monte de novo a página do vídeo.
 
@@ -179,8 +183,9 @@ Personagens 3D nossos, sempre os mesmos de um vídeo para o outro: Exu, Seu Zé,
 Serve para testar um tema. Se ele passar de 500 visualizações sem tráfego, vira um vídeo de 1 minuto com novidade (uma parte 2, não o curto esticado).
 
 - Tamanho: de 6 a 7 falas, uns 8 a 11 planos, 22 a 30 segundos. A última pergunta segura uns 5 segundos na tela, com as respostas prontas para copiar (`1 TOCA`, `2 DOA`...).
-- Cada curto tem uma ideia de cenário só dele, para não ficar tudo igual: `natal` = janelas da mesma casa; `oke` = mata e uma lenda contada em aldeia; `laroie` = encruzilhada e cartas; `zepe` = gravura de cordel em papel colorido com o personagem 3D na frente; `rege` = praia clara com o ano gigante atrás; `saudacoes` = programa de perguntas, com placar e contagem 3, 2, 1; `ere` = tela partida, parque de doce de um lado e noite do outro; `espada` = frente de casa com placa de rua.
+- Cada curto tem uma ideia de cenário só dele, para não ficar tudo igual: `natal` = janelas da mesma casa; `oke` = mata e uma lenda contada em aldeia; `laroie` = encruzilhada e cartas; `zepe` = gravura de cordel em papel colorido com o personagem 3D na frente; `rege` = praia clara com o ano gigante atrás; `saudacoes` = programa de perguntas, com placar e contagem 3, 2, 1; `ere` = tela partida, parque de doce de um lado e noite do outro; `espada` = frente de casa com placa de rua; `macumba` = cartazes rasgados num muro; `iansa` = silhuetas contra o céu da tempestade; `ondas` = teatro de brinquedo com engrenagens; `rosa` = rosa gigante com moldura dourada; `doislados` (longo) = palco que gira, com o laboratório de um lado e o congá do outro.
 - Como o título já escreve a fala, tire essa parte da legenda com `"legenda_fora"`: `"tudo"` ou a lista dos pedaços (`[1,3]`).
+- Altura da legenda (`legY` no pacote): até uns 1600, porque o texto do post cobre o pé da tela no TikTok. É medida aproximada: as fontes sobre essa área não batem, então confirme com um print do app. Pergunta final, respostas e placas também ficam acima dessa linha.
 - Dá para fazer quatro juntos: monte e confira todos parados, depois grave um atrás do outro.
 - Vídeo que diz o dia ("Hoje é quinta") só pode ser postado naquele dia.
 - Passou de 30 segundos? Encurte o `respiro` das cenas e o `segurar_final` na receita, sem mexer na fala.
@@ -196,6 +201,17 @@ Serve para testar um tema. Se ele passar de 500 visualizações sem tráfego, vi
 - Metade de um personagem e metade de outro: `g.save();g.beginPath();g.rect(...);g.clip();ato(...);g.restore()`, uma vez para cada lado (exemplo: `meio` em `barro-zepe.js`).
 - Personagem andando com o cenário passando: `cam=Wk.raiz(v)[0]*e*.86`, o personagem em `x:250-cam` e o chão deslocado em `-cam` (cena 6 de `barro-zepe.js`).
 - Objeto na mão: `mao:{e:['mala',{esc:.72}]}`.
+
+### Chamada do site (`PECAS.site`)
+
+O celular com o site entra na frente da cena, rola até o tema do vídeo e mostra a placa `meuconga.com.br`. Exemplos: cena 4 de `barro-rosa.js` e cena 7 de `barro-doislados.js`.
+
+- Na receita: `"imagens": ["site-meuconga"]`. No pacote: `init:PECAS.carregaSite` e, por último na cena, `PECAS.site({entra,acesse,sobe,sai,alvo})`. Os quatro primeiros são segundos do vídeo (o celular entra, a placa aparece com a voz, a tela rola, tudo sai); `alvo` é o ponto do site que recebe o anel: `[82.5,1298]` = Pombagiras, `[82,1118]` = Velas.
+- A voz diz só "Acesse o site Meu Congá". O endereço aparece escrito, nunca falado.
+- Vai no **meio** do vídeo: no fim, quase ninguém chega para ouvir.
+- Só nos 2 vídeos com mais chance do dia. Em todos, cansa.
+- O que vem antes da chamada puxa para ela ("Quer conhecer elas pelo nome?"). Nunca "compre" nem "link na bio".
+- A imagem é `recortes/site-meuconga.webp`, sem a contagem de dias, que ficaria velha. Mudou o site ou chegou o dia 16/01? Troque a imagem e a frase da placa.
 
 ### Sons, capa e conserto rápido
 
@@ -223,6 +239,10 @@ Serve para testar um tema. Se ele passar de 500 visualizações sem tráfego, vi
 - Versão sem o atabaque (só voz e efeitos), para pôr um toque do TikTok por cima: `node tools/audio.js trabalho/<nome>/index.html saida.wav semtrilha`. Sem a última palavra sai tudo junto; com `music` no lugar dela sai só o fundo, **sem a voz** (serve para medir, não para postar).
 - Acento alto (Ê, Ô) já saiu cortado na fonte `rammetto-one`. O molde agora mede a letra e reserva o espaço. Com essa fonte, deixe mais folga entre as duas linhas do título.
 - Efeito em cima do primeiro título (tremor, folhas, anéis) entra depois de 0,2 s: o primeiro quadro tem de estar limpo.
+- Pétala, folha ou papel caindo se desenha **antes** do personagem, senão passa na frente do rosto.
+- Vela clara em fundo claro some: ponha um painel escuro atrás ou escureça a parede (exemplo: `painel` em `barro-doislados.js`).
+- Título com acento alto (VOCÊ, NÃO) perto do `@meuconga`: confira o último segundo da cena, porque a aproximação da câmera empurra o título para cima.
+- Mais sons: `reco` (reco-reco), `rasga` (papel), `chifres`, `raio`, `galope`, `petala`, `engrena` (engrenagem) e `onda` (mar).
 
 ### Conferir antes de postar
 

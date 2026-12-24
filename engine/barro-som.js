@@ -82,6 +82,15 @@ const SOM_BARRO=({ac,sfx,amb,tone,nz,whoosh,bell,thud,sub,crash,send,noise,rnd,a
     // --- cordel e estrada (Seu Zé) ---
     prensa:(t,v)=>{nz(t,'lowpass',700,.7,.55*v,.07,sfx);tone(t,'sine',120,60,.06,.42*v,.14,sfx);sopro(t+.05,'bandpass',1.4,[[0,900],[.16,2100]],[[0,.0001],[.03,.16*v],[.16,.0001]],sfx)}, // matriz de madeira batendo no papel
     maraca:(t,v,{n=4,d=.6}={})=>{for(let i=0;i<n;i++){const x=t+d*i/n;nz(x,'highpass',4200,.7,.24*v,.07,sfx,.1,.02);nz(x+.03,'bandpass',6200,1,.12*v,.05,sfx)}},
+    // --- rua, palco e rosa (curtos de 26/12) ---
+    reco:(t,v,{d=.30,n=15,s=1}={})=>{for(let i=0;i<n;i++){const u=(i+.5)/n,f=1450+950*(s>0?u:1-u);nz(t+d*u,'bandpass',f,3,.62*v*(.55+.45*Math.sin(Math.PI*u)),.012,sfx,.08);tone(t+d*u,'triangle',f*.40,f*.34,.008,.16*v,.018,sfx)}}, // vareta raspando os dentes da madeira
+    rasga:(t,v,{d=.38}={})=>{sopro(t,'bandpass',.8,[[0,1100],[d*.5,3200],[d,1700]],[[0,.0001],[.02,.34*v],[d*.8,.44*v],[d,.0001]],sfx,.05);const n=Math.round(d*105);for(let i=0;i<n;i++)nz(t+d*i/n+rnd()*.004,'bandpass',1300+rnd()*3600,2.4,.24*v*(.3+.7*rnd()),.007,sfx)}, // papel rasgado
+    chifres:(t,v)=>{[[640,.9],[1010,.5],[1530,.28]].forEach(([f,a])=>tone(t,'triangle',f,f*.96,.02,.40*v*a,.13,sfx,.25));nz(t,'bandpass',2300,1.6,.60*v,.022,sfx,.2);thud(t,.22*v)}, // um chifre bate no outro
+    raio:(t,v)=>{nz(t,'highpass',2200,.6,.95*v,.10,sfx,.35);for(let i=0;i<9;i++)nz(t+.03+i*.022+rnd()*.012,'bandpass',1200+rnd()*4200,1.2,v*(.62-.055*i),.03,sfx,.3);crash(t,.13*v,1.4);sub(t+.03,.85*v,1.8);sopro(t+.05,'lowpass',.8,[[0,240],[.5,120],[1.6,70]],[[0,.0001],[.04,1.25*v],[.6,.62*v],[1.6,.0001]],sfx,.3)},
+    galope:(t,v,{d=1.2}={})=>{for(let a=0;a<d-.05;a+=.36)[0,.09,.18].forEach((x,i)=>{nz(t+a+x,'lowpass',320,.8,(.70-.10*i)*v,.06,sfx,.05);tone(t+a+x,'sine',92,50,.05,.46*v,.08,sfx)})},
+    petala:(t,v,{f=1}={})=>{nz(t,'bandpass',2600*f,1.2,.30*v,.02,sfx,.1);tone(t+.012,'sine',880*f,1180*f,.03,.13*v,.07,sfx,.2)}, // pétala que solta do miolo
+    engrena:(t,v,{d=.7}={})=>{const n=Math.round(d*14);for(let i=0;i<n;i++){nz(t+d*i/n,'bandpass',900+(i%2)*500,2.6,.30*v,.014,sfx);tone(t+d*i/n,'triangle',210,170,.01,.10*v,.02,sfx)}sopro(t,'lowpass',.8,[[0,150],[d*.5,300],[d,140]],[[0,.0001],[d*.4,.30*v],[d,.0001]],sfx)}, // palco de madeira girando
+    onda:(t,v,{d=1.1}={})=>sopro(t,'bandpass',.6,[[0,420],[d*.45,1500],[d,480]],[[0,.0001],[d*.42,.34*v],[d,.0001]],amb,.2),
     // --- ambiente (baixa quando a voz fala) ---
     vento:(t,v,{d=2,x=0}={})=>{const n=Math.max(2,Math.round(d/.55)),F=[],V=[[0,.0001]];for(let i=0;i<=n;i++)F.push([d*i/n,340+430*rnd()]);for(let i=1;i<n;i++)V.push([d*i/n,.5+.5*rnd()]);V.push([d,.0001]);const p=lado(x,amb);sopro(t,'bandpass',.8,F,V.map(([a,k])=>[a,.50*v*k]),p,.15);sopro(t,'bandpass',14,F.map(([a,f])=>[a,f*1.9]),V.map(([a,k])=>[a,.42*v*k]),p,.3)}, // sopro e assobio na fresta
     helice:(t,v,{d=1}={})=>{sopro(t,'lowpass',.7,[[0,560],[d,600]],[[0,.0001],[.1,.34*v],[d-.1,.34*v],[d,.0001]],amb);const n=Math.round(d*15);for(let i=0;i<n;i++)nz(t+i/15,'bandpass',430,1,.24*v,.035,amb);[98,196].forEach(f=>pad(t,f,0,.05*v,.1,d,amb))}, // ventilador
