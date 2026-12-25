@@ -1,4 +1,4 @@
-# som: a gravação do ponto como ela é, com três toques leves por baixo (sopro antes de ele aparecer, grave no clarão, bengala no chão)
+# som: a gravação do ponto inteira, como ela é, com toques leves por baixo (sopro antes de ele aparecer, grave no clarão, bengala no chão)
 import subprocess,math,numpy as np
 from scipy.signal import butter,sosfilt
 import tempo_tr as T
@@ -14,7 +14,9 @@ def pau():t=tt(.5);return glis(235,150,.5,.02)*np.exp(-t/.045)+.55*glis(92,64,.5
 y=x.copy();ref=rms(x)
 def poe(t,s,db):
     s=s/np.abs(s).max()*10**((ref+db)/20);i=int(t*SR);m=min(len(s),n-i);y[i:i+m]+=s[:m,None].astype('float32')
-poe(T.CORT[7]-.75,sopro(),4.5);poe(T.CORT[7],grave(),12.5);poe(T.v(33.95),pau(),11)
+C=T.INI['chegou'];poe(C-.75,sopro(),4.5);poe(C,grave(),12.5) # ele aparece
+poe(26.69,pau(),9);poe(26.69,grave(),6);poe(33.95,pau(),11) # bengala no chão
+for t in(.263,1.17,20.27,21.20):poe(t,pau(),5.5) # os passos da dança que aparecem de perto
 import wave
 def grava(nm,z):w=wave.open(nm,'wb');w.setnchannels(2);w.setsampwidth(2);w.setframerate(SR);w.writeframes((np.clip(z,-1,1)*32767).astype('<i2').tobytes());w.close()
 y/=max(1,np.abs(y).max()/.98);grava('som-bruto.wav',y);print('nível médio',round(ref,1),'pico',round(20*math.log10(np.abs(y).max()),1))

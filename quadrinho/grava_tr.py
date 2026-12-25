@@ -3,7 +3,7 @@ import sys,os,subprocess,time
 from multiprocessing import Pool
 so=sys.argv[1:]
 import tranca as P
-G='seg';os.makedirs(G,exist_ok=True);INI=[next(i for i in range(P.N+1) if i/30+1e-6>=c) if c<P.D-1e-6 else P.N for c in P.CORT];NOME=[f'{k:02d}-{f.__name__}' for k,f in enumerate(P.PL)]
+G=os.environ.get('SEG','seg');os.makedirs(G,exist_ok=True);INI=[next(i for i in range(P.N+1) if i/30+1e-6>=c) if c<P.D-1e-6 else P.N for c in P.CORT];NOME=[f'{k:02d}-{f.__name__}' for k,f in enumerate(P.PL)]
 X264=['-c:v','libx264','-preset','medium','-crf','17','-pix_fmt','yuv420p','-g','60','-bf','2','-color_primaries','bt709','-color_trc','bt709','-colorspace','bt709','-video_track_timescale','15360']
 def q(i):return P.quadro(i).tobytes()
 if __name__=='__main__':

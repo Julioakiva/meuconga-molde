@@ -330,23 +330,32 @@ Para fazer outro curto: copie esses arquivos, troque as falas e os respiros em `
 
 ### Ponto cantado em quadrinho (exemplo: Tranca Rua)
 
-A gravação do ponto é o vídeo inteiro, sem narrador: o Ogã bate no tambor da música, a corrente bate palma no tempo e abre a boca nas sílabas, e a cena troca na batida. Desenhos necessários: o Exu em 4 poses (`exu-pe`, `exu-capa`, `exu-perto`, `exu-ri`), a corrente em 2 (`orig/corrente-canta` e `orig/corrente-abre`, iguais ponto a ponto, só mudando mãos e boca), o médium agachando e o Ogã.
+A gravação do ponto é o vídeo inteiro, sem narrador: o Ogã bate no tambor da música, a corrente bate palma no tempo e abre a boca nas sílabas, e a cena troca na batida. Desenhos necessários: o Exu em 4 poses (`exu-pe`, `exu-capa`, `exu-perto`, `exu-ri`), dançando (`orig/exu-danca`: passo para um lado, bengala no chão, passo para o outro), rodando (`orig/exu-roda`: de três quartos, de lado, de três quartos de costas e de costas) e com o presente na mão (`orig/exu-charuto`, no mesmo tamanho e posição do `exu-pe`), o cambono (`orig/cambono`: dois passos e oferecendo), a corrente em 2 (`orig/corrente-canta` e `orig/corrente-abre`, iguais ponto a ponto, só mudando mãos e boca), o médium agachando e o Ogã.
 
-Estes scripts rodam **dentro** da pasta de trabalho: copie para lá os `*_tr.py`, `tranca.py`, `comum.py`, `cortina.py`, `guia*.py`, `prova.py`, `figura.py`, `nanquim.py`, `terreiro.py`, `amplia.py` e `entrega.py`, além de `fontes/`. A música, a letra (`letra.txt`, um verso por linha) e as batidas (`letra.json`) ficam em `audios/ponto-tranca-rua/`.
+Estes scripts rodam **dentro** da pasta de trabalho: copie para lá os `*_tr.py`, `prepara_danca.py`, `tira_quadros.py`, `tranca.py`, `comum.py`, `cortina.py`, `guia*.py`, `prova.py`, `figura.py`, `nanquim.py`, `terreiro.py`, `amplia.py` e `entrega.py`, além de `fontes/`. A música, a letra (`letra.txt`, um verso por linha) e as batidas (`letra.json`) ficam em `audios/ponto-tranca-rua/`.
 
 ```
 python3 cortina.py                               # cortina do congá fechada e velas
+python3 prepara_danca.py exu-danca               # guia preta e vermelha, corte e ampliação (repita com exu-roda, cambono e exu-charuto)
 python3 tempo_tr.py                              # confere duração, batidas e legendas
 python3 prova.py prova.jpg 6 330 0 5.2 9.4 13.4  # folha com os segundos pedidos, em poucos segundos
+python3 tira_quadros.py tira.jpg 8 236 17.2 18.1 1  # quadros seguidos, para conferir um movimento
 python3 grava_tr.py                              # grava tudo; com o nome de uma cena, regrava só ela
-python3 som_tr.py                                # corta a música e põe os três toques leves
+python3 som_tr.py                                # a música inteira, com toques leves por baixo
 python3 junta_tr.py saida/                       # vídeo com som e versão sem som
 python3 capa_tr.py capa.jpg                      # capa e folha com os três cortes das redes
+PRESENTE=vela SEG=seg-vela python3 grava_tr.py vem entrega agradece  # as três cenas com vela no lugar do charuto
+python3 junta_tr.py saida/ ponto-com-vela seg-vela                   # e a versão para o TikTok
 ```
 
 - `tempo_tr.py` guarda as sílabas, as cenas e as legendas. Reconhecimento de voz erra muito em canto: marque as sílabas pelo desenho do som e confirme a letra com quem conhece o ponto.
 - A incorporação aparece pela sombra: o médium agacha com a mão para trás e a sombra na cortina cresce até virar a do Exu.
 - O último quadro é igual ao primeiro, para o vídeo recomeçar sem emenda.
+- Dança (`danca_tr.py`): três poses, uma por batida. As juntas marcadas em cada desenho caminham de uma pose para a outra e, no meio do caminho, um desenho vira o outro. A bengala é uma peça separada, para nunca entortar, e bate no chão em cima do tambor.
+- Giro devagar: uma vista por batida, com borrão curto na troca. Depois das costas, as mesmas vistas viradas, para a bengala não trocar de mão.
+- `encruza_tr.py` desenha a encruzilhada de noite (duas estradas, casinhas, velas e a lua atrás da nuvem). Quando a letra fala de um lugar, mostre o lugar.
+- Charuto só **apagado** e só **na mão**: nada de boca, fumaça ou brilho na ponta. No TikTok, prefira a versão com vela: a regra deles (dezembro de 2026) tira conteúdo de tabaco do Para Você.
+- Use a música inteira. Só corte se for pedido.
 - Exu sem chifre, rabo, pele vermelha ou olho aceso. Guia preta e vermelha, também no médium.
 
 ### Cuidados
