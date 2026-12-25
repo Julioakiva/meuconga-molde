@@ -328,6 +328,27 @@ Para fazer outro curto: copie esses arquivos, troque as falas e os respiros em `
 - Personagem que só aparece bravo pode ser só um braço: fica mais engraçado e ninguém vira caricatura.
 - Gravar e tirar prova ao mesmo tempo gasta memória. Se faltar, feche a oficina (`echo sai > $N/pedido.txt`).
 
+### Ponto cantado em quadrinho (exemplo: Tranca Rua)
+
+A gravação do ponto é o vídeo inteiro, sem narrador: o Ogã bate no tambor da música, a corrente bate palma no tempo e abre a boca nas sílabas, e a cena troca na batida. Desenhos necessários: o Exu em 4 poses (`exu-pe`, `exu-capa`, `exu-perto`, `exu-ri`), a corrente em 2 (`orig/corrente-canta` e `orig/corrente-abre`, iguais ponto a ponto, só mudando mãos e boca), o médium agachando e o Ogã.
+
+Estes scripts rodam **dentro** da pasta de trabalho: copie para lá os `*_tr.py`, `tranca.py`, `comum.py`, `cortina.py`, `guia*.py`, `prova.py`, `figura.py`, `nanquim.py`, `terreiro.py`, `amplia.py` e `entrega.py`, além de `fontes/`. A música, a letra (`letra.txt`, um verso por linha) e as batidas (`letra.json`) ficam em `audios/ponto-tranca-rua/`.
+
+```
+python3 cortina.py                               # cortina do congá fechada e velas
+python3 tempo_tr.py                              # confere duração, batidas e legendas
+python3 prova.py prova.jpg 6 330 0 5.2 9.4 13.4  # folha com os segundos pedidos, em poucos segundos
+python3 grava_tr.py                              # grava tudo; com o nome de uma cena, regrava só ela
+python3 som_tr.py                                # corta a música e põe os três toques leves
+python3 junta_tr.py saida/                       # vídeo com som e versão sem som
+python3 capa_tr.py capa.jpg                      # capa e folha com os três cortes das redes
+```
+
+- `tempo_tr.py` guarda as sílabas, as cenas e as legendas. Reconhecimento de voz erra muito em canto: marque as sílabas pelo desenho do som e confirme a letra com quem conhece o ponto.
+- A incorporação aparece pela sombra: o médium agacha com a mão para trás e a sombra na cortina cresce até virar a do Exu.
+- O último quadro é igual ao primeiro, para o vídeo recomeçar sem emenda.
+- Exu sem chifre, rabo, pele vermelha ou olho aceso. Guia preta e vermelha, também no médium.
+
 ### Cuidados
 
 - Dentro do terreiro, todo mundo **descalço**. Na rua, pode tênis. O Seu Zé pode ficar de sapato.
