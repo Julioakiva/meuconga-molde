@@ -18,4 +18,4 @@ tl[1500:]*=(1-.5*np.clip((np.arange(1500,ALT)-1500)/300,0,1))[:,None,None]
 A=titulo('OLHO GORDO',200,(238,226,74),18,900);B=titulo('OU LÍNGUA SOLTA?',150,(255,250,238),15,900);cola(tl,A,540,360,1,-2);cola(tl,B,540,548,1,-2)
 pl=placa('CONSULTA COM SEU ZÉ',104);h=pl.shape
 cola(tl,pl,540,1592,.93,-2)
-tl*=np.array([1.015,.99,.95],'float32');Image.fromarray(np.clip(tl,0,255).round().astype('uint8')).save(sai_,quality=93);print('capa',h,CE['olho'].shape)
+tl*=np.array([1.015,.99,.95],'float32');from entrega import arroba;im=Image.fromarray(np.clip(tl,0,255).round().astype('uint8')).convert('RGBA');im.alpha_composite(arroba(o));im.convert('RGB').save(sai_,quality=93);print('capa',h,CE['olho'].shape)

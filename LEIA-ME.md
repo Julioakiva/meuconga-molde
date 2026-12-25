@@ -291,7 +291,8 @@ python3 quadrinho/grava1.py $P abertura
 python3 quadrinho/previa2.py $P previa.mp4   # só o começo, com som, para aprovar antes de juntar tudo
 python3 quadrinho/grava1.py $P cena1
 python3 quadrinho/grava2.py $P         # a conversa; com o nome de um plano, regrava só ele
-python3 quadrinho/final.py $P $P/video.mp4
+python3 quadrinho/final.py $P $P/grande.mp4
+python3 quadrinho/entrega.py $P $P/grande.mp4 $P/video.mp4   # põe o @meuconga no alto e deixa o arquivo leve
 python3 quadrinho/capa.py $P capa.jpg
 ```
 
@@ -310,6 +311,7 @@ python3 quadrinho/capa.py $P capa.jpg
 - Oxalá e os Orixás aparecem inteiros ou não aparecem: nada na frente, nada cortado.
 - Desenho visto de perto não pode mostrar a borda onde ele acaba (manga cortada reta, por exemplo). Confira os cantos do quadro parado antes de gravar.
 - Celular inventado não leva @, porque pode ser o perfil de alguém. Use um nome, como "Super Reservada".
+- O `@meuconga` fica no alto o vídeo inteiro e na capa. Se criar cena nova com Oxalá ou os Orixás, confira se o @ não passa por cima (a altura está em `ALTURA`, no `entrega.py`).
 - Aprove o visual em quadros parados antes de animar tudo.
 
 ## Música em arquivo
