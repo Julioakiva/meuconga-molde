@@ -263,9 +263,11 @@ Dois personagens conversando, em desenho de gibi, sem narrador. Os desenhos são
 
 Use uma pasta dentro de `trabalho/` (ela não vai para o GitHub). Todo script recebe essa pasta como primeiro argumento.
 
-- **Desenhos** (PNG de 756×1344, fundo transparente): Seu Zé de perto, boca fechada e aberta (`ze-original`, `ze-aberta-original`); Seu Zé de corpo inteiro (`ze-inteiro`, `ze-inteiro-olha-lado`, `ze-inteiro-olha-serio`); moça de perto, boca fechada e aberta (`moca-original`, `moca-aberta-alinhada`); moça sem graça e animada, fechada e aberta (`moca-graca-f`, `moca-graca-a`, `moca-anima-f`, `moca-anima-a`); moça chegando descalça (`moca-anda-descalca`, `moca-ofega-original`); médium concentrado, agachado em três poses e incorporando (`medium-original`, `medium-agacha1` a `3`, `medium-gira-original`); terreiro com a mesa, sem a mesa e com os Orixás (`terreiro-original`, `terreiro-chao`, `terreiro-orixas`).
+- **Desenhos** (PNG de 756×1344, fundo transparente): Seu Zé de perto, boca fechada e aberta (`ze-original`, `ze-aberta-original`); Seu Zé de corpo inteiro (`ze-inteiro`, `ze-inteiro-olha-lado`, `ze-inteiro-olha-serio`); moça de perto, boca fechada e aberta (`moca-original`, `moca-aberta-alinhada`); moça sem graça e animada, fechada e aberta (`moca-graca-f`, `moca-graca-a`, `moca-anima-f`, `moca-anima-a`); moça chegando descalça (`moca-anda-descalca`, `moca-ofega-original`); médium concentrado, agachado em três poses e incorporando (`medium-original`, `medium-agacha1` a `3`, `medium-gira-original`); Ogã no atabaque (`ogan-canta-original`, boca aberta; `ogan-fecha-original`, o mesmo desenho de boca fechada; `ogan-troca-original`, a outra mão no couro); terreiro com a mesa, sem a mesa e com os Orixás (`terreiro-original`, `terreiro-chao`, `terreiro-orixas`).
 - **Letras** em `fontes/`: `Bangers.ttf` e `Kalam-Bold.ttf`, grátis no Google Fonts.
-- **Vozes**: `audios/consulta-1/conversa.wav` e o tempo de cada palavra em `tempo/palavras-final.json`.
+- **Vozes**: `audios/consulta-1/conversa.wav` e o tempo de cada palavra em `tempo/palavras-final.json`. Para a abertura: `audios/consulta-1/gemido-chamado-original.mp3` (o gemido do médium e o Seu Zé chamando).
+- **Ponto cantado**: `audios/ponto-ze-inteiro.mp3` e `audios/ponto-ze-inteiro.json` (palavras, batidas e força da voz). O áudio e a letra ficam só no seu computador: a gravação tem dono.
+- **Tambor**: batidas de tambor de mão do banco de sons FluidR3, de Frank Wen (licença MIT). No Ubuntu: `apt-get download fluid-soundfont-gm`, abra o pacote e aponte para o `FluidR3_GM.sf2`.
 - `amp/`, `som/` e `seg/`: criadas vazias, os scripts preenchem.
 
 ### Ordem dos comandos
@@ -273,14 +275,20 @@ Use uma pasta dentro de `trabalho/` (ela não vai para o GitHub). Todo script re
 ```
 P=trabalho/consulta-quadrinho
 export NODE_PATH=$(npm root -g)
-python3 quadrinho/prepara.py $P a      # amplia os desenhos (repita com b e c); precisa do Real-ESRGAN em ncnn
+python3 quadrinho/prepara.py $P a      # amplia os desenhos (repita com b, c e d); precisa do Real-ESRGAN em ncnn
 python3 quadrinho/pecas.py $P          # peças do rosto do Seu Zé
 python3 quadrinho/moca.py $P           # peças do rosto da moça
 python3 quadrinho/prepara_som.py $P    # página que toca os efeitos
+python3 quadrinho/geme.py $P           # boca do médium no gemido
+python3 quadrinho/monta_ogan.py $P     # Ogã: mesma cabeça e corpo nos três desenhos, antebraço em camada solta
+python3 -I quadrinho/tira_tambores.py FluidR3_GM.sf2 $P/som/tambores   # batidas de tambor
+python3 quadrinho/prepara_vozes_abre.py $P   # corta e encaixa o gemido e o chamado
 python3 quadrinho/cheio2.py $P parte2 5,14.6 teste.jpg .5   # quadros parados, para aprovar antes de gravar
 python3 quadrinho/som1.py $P           # som da cena 1
 python3 quadrinho/sons2.py $P          # som da conversa
+python3 quadrinho/grava1.py $P ogan     # o Ogã cantando; sem essa cena, o vídeo começa direto no médium
 python3 quadrinho/grava1.py $P abertura
+python3 quadrinho/previa2.py $P previa.mp4   # só o começo, com som, para aprovar antes de juntar tudo
 python3 quadrinho/grava1.py $P cena1
 python3 quadrinho/grava2.py $P         # a conversa; com o nome de um plano, regrava só ele
 python3 quadrinho/final.py $P $P/video.mp4
@@ -290,6 +298,8 @@ python3 quadrinho/capa.py $P capa.jpg
 ### Onde mexer
 
 - Falas, planos e momentos de cada coisa: `parte2.py` (conversa), `cena1.py` (primeiras falas) e `abertura.py` (incorporação e chegada).
+- Abertura: `ogan.py` (Ogã e zoom), `som_abre.py` (volumes do canto, do tambor, do gemido e do chamado) e `toque.py` (a batida do atabaque). Para copiar a levada de outra gravação, `mede_toque.py` mostra onde caem as pancadas e quais são graves.
+- O chamado do Seu Zé e o tempo de cada palavra ficam em `som/chamado.json`, na pasta de trabalho: `{"ini": 4.90, "palavras": [["Pode", 1.03, 1.28], ["chegar!", 1.28, 1.74]], "gemido": {"ini": 1.28, "ganho": 0.8}}`.
 - Objetos: `objetos.py`. Cenários extras (rua, semente, olho): `cenarios.py`.
 - Personagem de corpo inteiro que se move: `figura.py`. Os pontos do corpo (cabeça, mão, joelho, pé) são marcados uma vez por desenho. Movimento pequeno fica bom; mudança grande de pose pede outro desenho.
 - Caminhada: `passo.py`. Com um desenho só, as pernas abrem e fecham. Para o passo ficar perfeito, faça um segundo desenho com a outra perna na frente e salve como `moca-passo2.png`.
@@ -298,6 +308,7 @@ python3 quadrinho/capa.py $P capa.jpg
 
 - Dentro do terreiro, todo mundo **descalço**. Na rua, pode tênis. O Seu Zé pode ficar de sapato.
 - Oxalá e os Orixás aparecem inteiros ou não aparecem: nada na frente, nada cortado.
+- Desenho visto de perto não pode mostrar a borda onde ele acaba (manga cortada reta, por exemplo). Confira os cantos do quadro parado antes de gravar.
 - Celular inventado não leva @, porque pode ser o perfil de alguém. Use um nome, como "Super Reservada".
 - Aprove o visual em quadros parados antes de animar tudo.
 

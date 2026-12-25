@@ -7,14 +7,18 @@ from base import *
 from terreiro import Terreiro
 from figura import Figura,brilho_volta,nuvem
 import os
+OGAN=os.path.exists(o+'/amp/ogan-canta_60_100.png') # com o Ogã, o ponto continua cantando por cima do médium
+if OGAN:import ponto as CANTO
 PA=dict(topo=(378,80),testa=(378,150),queixo=(378,262),gola=(378,330),ombE=(238,322),ombD=(520,322),manE=(214,478),manD=(542,478),pulE=(208,690),pulD=(548,690),maoE=(220,790),maoD=(536,790),peito=(378,470),cinE=(262,610),cinD=(495,610),barE=(262,715),barD=(495,715),cav=(380,800),joeE=(305,960),joeD=(455,960),torE=(300,1190),torD=(458,1190),peE=(262,1262),peD=(494,1262),dedE=(225,1255),dedD=(532,1255))
 PB=dict(PA,topo=(378,86),testa=(378,130),queixo=(378,226),pulE=(118,648),pulD=(638,648),maoE=(72,720),maoD=(684,720),joeE=(255,965),joeD=(502,965),torE=(280,1190),torD=(476,1190),peE=(240,1262),peD=(514,1262),dedE=(203,1255),dedD=(553,1255))
 PZ=dict(copa=(355,75),abaE=(290,185),abaD=(455,130),nariz=(370,210),queixo=(385,275),mao=(245,215),pulso=(212,262),cotE=(130,425),ombE=(262,300),ombD=(525,315),peito=(378,430),cotD=(590,520),punD=(605,660),maoD=(612,700),benM=(583,960),benP=(556,1262),cinE=(250,600),cinD=(505,600),barE=(232,720),barD=(505,730),joeE=(320,980),joeD=(480,960),peE=(330,1200),peD=(430,1200),bicE=(260,1270),bicD=(515,1275))
 PM=dict(topo=(345,85),testa=(320,190),queixo=(318,350),nuca=(440,300),cabE=(230,270),cabD=(530,290),cabB=(505,405),pesc=(365,400),ombE=(290,430),ombD=(480,420),cotE=(270,560),maoE=(110,700),cotD=(590,540),maoD=(630,720),peito=(380,520),cint=(420,680),quaE=(345,740),quaD=(500,740),joeE=(310,945),joeD=(475,955),torE=(250,1150),torD=(610,1090),peE=(185,1225),peD=(620,1165))
 MA=Figura(o+'/medium-original.png',PA);MB=Figura(o+'/medium-gira-original.png',PB);ZI=Figura(o+'/ze-inteiro.png',PZ);ZL=Figura(o+'/ze-inteiro-olha-lado.png',PZ);MW=Figura(o+'/moca-anda-descalca.png',PM)
 TC=Terreiro(o,'terreiro-chao.png')
-T0,T1,T2,T3,T4,FIMA=.46,2.10,2.64,2.76,3.70,5.00 # agacha, incorpora, clarão, Seu Zé, moça entra, corte para o grito
-A2,A3,TP=1.10,1.38,1.52 # a cabeça baixa, o tronco desce, a câmera chega perto
+T0,T1,T2,T3,T4,FIMA=.40,3.10,4.14,4.26,6.76,7.88 # agacha, incorpora, clarão, Seu Zé, moça entra, corte para o grito (tudo na batida do ponto)
+A2,A3,TP=1.02,1.38,1.54 # a cabeça baixa, o tronco desce, a câmera chega perto
+K1,K2,K3,K4=2.06,3.62,4.86,6.72 # de perto: ele treme (K1 a T1), geme (K2 a T2); Seu Zé chama (K3 a K4)
+JT=(2.063,2.583) # trancos do corpo, na batida
 P1=dict(topo=(390,292),testa=(405,395),queixo=(405,545),gola=(378,580),ombE=(212,530),ombD=(545,530),cotE=(160,745),cotD=(595,745),peito=(378,690),cinE=(240,835),cinD=(520,835),joeE=(108,885),joeD=(650,885),cav=(378,1020),torE=(250,1112),torD=(500,1112),peE=(265,1215),peD=(490,1215),dedE=(212,1222),dedD=(545,1222))
 P2=dict(P1,topo=(380,330),testa=(380,430),queixo=(380,585));P3=dict(P1,topo=(380,400),testa=(380,500),queixo=(380,645),gola=(378,625),ombE=(208,572),ombD=(550,572),cotE=(156,770),cotD=(600,770),peito=(378,735))
 AG=[Figura(o+f'/medium-agacha{k}.png',q) for k,q in((1,P1),(2,P2),(3,P3))];FZ=.80 # os três desenhos vieram um pouco maiores que o do médium em pé
@@ -22,7 +26,7 @@ def estica(x,ey,px,py,ex=1,rasto=0): # estica ou achata em volta dos pés; rasto
     x=cv2.warpAffine(x,np.float32([[ex,0,px-ex*px],[0,ey,py-ey*py]]),(LARG,ALT),flags=cv2.INTER_LINEAR) if (ex,ey)!=(1,1) else x
     return cv2.blur(x,(1,int(rasto)*2+1)) if rasto>=1 else x
 def agachado(t,z,px,py): # três poses que se emendam: agacha, baixa a cabeça, curva o tronco
-    tr=ss(TP-.25,T1,t);b=math.sin(t*88)*5.2*tr+math.sin(t*131+1)*2.6*tr;r=math.sin(t*5.2);k2=ss(A2,A2+.14,t);k3=ss(A3,A3+.18,t)
+    tr=ss(TP-.25,K1+.2,t);b=math.sin(t*88)*5.2*tr+math.sin(t*131+1)*2.6*tr;r=math.sin(t*5.2);k2=ss(A2,A2+.14,t);k3=ss(A3,A3+.18,t)
     trem=dict(topo=(b*1.1,-2*r+3*math.sin(t*97)*tr),testa=(b*.8,-2*r),queixo=(b*.5,-1.5*r),gola=(0,-3*r),ombE=(b*.5-2*r,-5*r+b*.7),ombD=(b*.5+2*r,-5*r-b*.7),cotE=(-5*tr+b*.9,-3*r),cotD=(5*tr+b*.9,-3*r),peito=(0,-4*r),joeE=(-4*tr+b*.35,0),joeD=(4*tr+b*.35,0))
     def pose(k,D):
         m=dict(trem)
@@ -34,7 +38,37 @@ def agachado(t,z,px,py): # três poses que se emendam: agacha, baixa a cabeça, 
     if k2>0 and k3<1:L.append((ss(.35,.65,k2)*(1-ss(.4,.7,k3)),lambda:pose(1,{**desce(k3),**({} if k2==1 else dict(topo=(8*(1-k2),-34*(1-k2)),testa=(12*(1-k2),-30*(1-k2)),queixo=(12*(1-k2),-34*(1-k2))))})))
     if k3>0:s=6*amola(t-A3-.18,15,.14) if t>A3+.18 else 0;L.append((ss(.4,.7,k3),lambda:pose(2,desce(-(1-k3)+s/40))))
     L=[(a,f) for a,f in L if a>.01];return L[0][1]() if len(L)==1 else sum(a*f() for a,f in L)
+from meio import Meio,ler
+AGP=Meio([ler('medium-agacha3_50_370')],(50,370),P3);
+GEP=Meio([ler('medium-gira-original_100_40'),ler('medium-geme1_100_40'),ler('medium-geme2_100_40')],(100,40),PB) # boca fechada, meia boca e aberta (geme.py)
+def boca_geme(t): # abre com o som do gemido; sem o som, abre e fecha pelo tempo
+    g=CH.get('gemido',{}).get('boca');q=t-K2
+    if g:i=round((t-CH['gemido']['ini'])*FPS);return g[i] if 0<=i<len(g) else 0
+    return 1 if q<.034 or t>T2-.03 else 2
+def perto_treme(tl,t): # de perto, agachado: treme cada vez mais, com um tranco em cada batida
+    u=(t-K1)/(T1-K1);J=[t-j for j in JT];jq=sum(math.exp(-q/.13) for q in J if q>=0);js=sum(amola(q,30,.13) for q in J if q>=0);z=2.12+.30*u+.05*jq;tr=.55+.75*u
+    a=math.sin(t*88)*5.4*tr+math.sin(t*131+1)*2.8*tr;b=math.sin(t*97+.6)*4*tr;sx,sy=3.2*u*math.sin(t*71)+7*js,3*u*math.sin(t*63+1)-6*js
+    TC.fundo(tl,t,ZB*(2.36+.16*u),(176,640),(540+sx*.5,860+sy*.5),luz=.50+.10*u+.05*math.sin(t*23),tinta=(1.08,.90,.74));tl*=VIN;ant=(540,1500)
+    chao(tl,540,1720,620,360,.34+.50*u+.12*math.sin(t*19),OUROL);riscos(tl,t,(540,930),(490,720),92,.020,cor=(255,208,120),forca=.30+.45*u)
+    m=dict(topo=(a*1.3+9*js,-10*jq+b),testa=(a+8*js,-9*jq+b*.8),queixo=(a*.6+5*js,-7*jq+b*.5),gola=(a*.3,-9*jq),ombE=(a*.5-7*jq,-22*jq+b),ombD=(a*.5+7*jq,-22*jq-b),cotE=(-9*tr*abs(math.sin(t*44))-8*jq,-10*jq),cotD=(9*tr*abs(math.sin(t*44+.5))+8*jq,-10*jq),peito=(0,-8*jq-5*math.sin(t*9)),joeE=(-5*tr*math.sin(t*76),0),joeD=(5*tr*math.sin(t*76+1),0))
+    x=AGP.desenha(0,z,(380,612),(540+sx,990+sy),m);g=brilho_volta(x,58)[...,None];tl+=g*OUROL*(.25+.75*u);x[...,:3]*=np.array([.90,.78,.64],'float32')*(1-.5*u)+np.array([1.05,.95,.78],'float32')*.5*u;poe(tl,np.clip(x,0,255));poeira(tl,t,540,1900,.4+.8*u,larg=520,alto=1700)
+def perto_geme(tl,t): # de perto: a cabeça para trás e o gemido
+    u=(t-K2)/(T2-K2);q=t-K2;sx,sy=tranco(t,K2,22,11,.14);z=2.72+.34*sai(u);v=math.sin(t*90)*4.2+math.sin(t*137)*2.2;ab=ss(0,.10,q)
+    TC.fundo(tl,t,ZB*(2.50+.2*u),(176,600),(540+sx*.5,860+sy*.5),luz=.86+.08*math.sin(t*17),tinta=(1.10,.94,.76));tl*=VIN**.6;riscos(tl,t,(540,800),(480,640),100,.026,cor=(255,214,130),forca=.85);chao(tl,540,1500,900,900,.55,OUROL)
+    m=dict(topo=(v*1.2,6*ab),testa=(v,4*ab),queixo=(v*.5,-3*ab),gola=(0,-6*ab),ombE=(-5*ab,-12*ab+v*.7),ombD=(5*ab,-12*ab-v*.7),peito=(0,-10*ab+v*.3),manE=(-6*ab,v),manD=(6*ab,-v))
+    x=GEP.desenha(boca_geme(t),z,(378,214),(540+sx,850+sy),m,giro=1.2*math.sin(t*6));g=brilho_volta(x,58)[...,None];tl+=g*OUROL*1.15;x[...,:3]*=np.array([1.07,.98,.82],'float32');poe(tl,np.clip(x,0,255));fumaca(tl,t,540,1960,760,1500,.46);poeira(tl,t,540,1900,1.3,larg=560,alto=1800)
+    if t>T2-.10:k=ss(T2-.10,T2,t);tl*=1-k;tl+=k*np.array([255,247,224],'float32')
 NV=[nuvem(k) for k in (3,8)]
+import json,expressoes as X;X.faz('lado')
+CH=json.load(open(o+'/som/chamado.json')) if os.path.exists(o+'/som/chamado.json') else dict(ini=K3+.06,palavras=[['Quem',0,.2],['é',.2,.32],['a',.32,.4],['primeira?',.4,1.0],['Pode',1.1,1.3],['chegar!',1.3,1.55]]) # fala e tempo de cada palavra
+PC=[dict(w=w,s=CH['ini']+a,d=z-a) for w,a,z in CH['palavras']];BC=boca(PC,lambda t:.1 if any(q['s']-.02<=t<=q['s']+q['d']+.03 for q in PC) else 0,round(FIMA*FPS)+2)
+_kp=next(k for k,q in enumerate(PC) if q['w'].startswith('Pode'));LC=[(PC[0]['s']-.04,PC[_kp]['s']-.04,legenda(' '.join(q['w'] for q in PC[:_kp]),(255,211,77,255),112)),(PC[_kp]['s']-.04,99,legenda(' '.join(q['w'] for q in PC[_kp:]),(255,211,77,255),130))]
+def chama(tl,t): # Seu Zé olha para o lado da porta e chama a primeira pessoa
+    q=t-K3;u=q/(K4-K3);p=PC[_kp]['s'];k=pulso(t,p-.06,p+.10,p+.35,p+.7);sx,sy=tranco(t,p+.02,6,9,.12)
+    TC.fundo(tl,t,3.02+.10*u,(150,668),(540+sx,900+sy),luz=.86,tinta=(1.03,.96,.88));tl*=VIN**.8
+    X.ze(tl,BC[round(t*FPS)],1 if .62<=q<.72 else .5 if .585<=q<.62 or .72<=q<.77 else 0,1.36+.05*u+.05*k,(420,640),(480+sx,1126+sy),-2.2+.8*math.sin(q*2.1)+4.2*k,-7*k+6*(1-sai(q/.22)),1+.004*math.sin(t*2),exp='lado')
+    for a,z,im in LC:
+        if a<=t<z:carimba(tl,im,t,a,540,1500,0,.14)
 R=np.random.default_rng(11);PO=[(R.random(),R.random(),R.random(),R.random()) for _ in range(46)] # poeira dourada
 amola=lambda t,f,c:math.exp(-t/c)*math.cos(t*f) if t>0 else 0 # balanço que vai parando
 def fumaca(tl,t,cx,base,larg,alto,forca,cor=(255,226,176)):
@@ -95,7 +129,10 @@ def nuvenzinha(tl,B,a): # bolinhas juntas viram uma nuvem com um contorno só
 PL=placa('CONSULTA COM SEU ZÉ',108);GANCHO=placa('OLHO GORDO\nOU LÍNGUA SOLTA?',106,cor=(255,246,226))
 def quadro(i,ate=None):
     t=i/FPS;tl=np.zeros((ALT,LARG,3),'float32')
-    if t<T2: # médium
+    if K1<=t<T1:perto_treme(tl,t)
+    elif K2<=t<T2:perto_geme(tl,t)
+    elif K3<=t<K4:chama(tl,t)
+    elif t<T2: # médium
         inc=t>=T1;q=t-T1;ten=ss(TP-.1,T1,t);sx,sy=tranco(t,T1,26,11,.16) if inc else (3*ten*math.sin(t*71),2.6*ten*math.sin(t*63+1))
         if T0+.16<=t<T0+.40:sx,sy=0,7*amola(t-T0-.16,30,.08)
         cl=0 if not inc else ss(0,.12,q)*(.75+.25*math.sin(t*17));lz=.62+.05*math.sin(t*3.1)-.10*ten+.34*cl+.05*ten*math.sin(t*23)
@@ -135,6 +172,7 @@ def quadro(i,ate=None):
         if .10<q<.62:u=(q-.10)/.52;estrela(tl,*[int(v) for v in C(XF-122*ZF,YF-1052*ZF)],118*math.sin(math.pi*u)**.7,-.2+.5*u)
         if t>=T4:chega(tl,t,z,C)
         if q<.16:k=1-q/.16;tl*=1-k;tl+=k*np.array([255,247,224],'float32')
+    if OGAN and t<TP:CANTO.mostra(tl,t+CANTO.DO)
     if t<TP+.06:k=ss(TP-.06,TP+.06,t);carimba(tl,GANCHO*(1-k),t,-1,540,432+4*math.sin(t*2.2)-60*k,-1.4,0)
     elif t>=T3+.10:carimba(tl,PL,t,T3+.10,540,392,-1.6,.55)
     tl*=np.array([1.015,.99,.95],'float32');return np.clip(tl,0,255).round().astype('uint8')

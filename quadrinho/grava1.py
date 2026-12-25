@@ -3,7 +3,7 @@ import sys,os,subprocess,time
 from multiprocessing import Pool
 o=sys.argv[1];qual=sys.argv[2];sys.argv=[sys.argv[0],o,'nada'];sys.path.insert(0,o)
 import importlib
-M=importlib.import_module({'abertura':'abertura','cena1':'cena1'}[qual]);N=round(M.FIMA*30) if qual=='abertura' else M.N
+M=importlib.import_module({'abertura':'abertura','cena1':'cena1','ogan':'ogan'}[qual]);N=round(M.FIMA*30) if qual=='abertura' else M.ND if qual=='ogan' else M.N
 X264=['-c:v','libx264','-preset','medium','-crf','17','-pix_fmt','yuv420p','-g','60','-bf','2','-color_primaries','bt709','-color_trc','bt709','-colorspace','bt709','-video_track_timescale','15360']
 def q(i):return M.quadro(i).tobytes()
 if __name__=='__main__':
