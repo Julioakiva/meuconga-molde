@@ -13,7 +13,7 @@ ORDEM_JS = ["base", "legenda", "mundo", "personagem", "palcos", "icones", "cenas
 PACOTES = {"virada": "barro-virada", "comanda": "barro-comanda", "vela": "barro-vela", "kao": "barro-kao",
            "natal": "barro-natal", "oke": "barro-oke", "laroie": "barro-laroie", "zepe": "barro-zepe",
            "branco": "barro-branco", "rege": "barro-rege", "saudacoes": "barro-saudacoes", "ere": "barro-ere", "espada": "barro-espada",
-           "macumba": "barro-macumba", "iansa": "barro-iansa", "ondas": "barro-ondas", "rosa": "barro-rosa", "doislados": "barro-doislados"}  # "visual": "barro" + "pacote": quais cenas usar
+           "consulta": "barro-consulta", "macumba": "barro-macumba", "iansa": "barro-iansa", "ondas": "barro-ondas", "rosa": "barro-rosa", "doislados": "barro-doislados"}  # "visual": "barro" + "pacote": quais cenas usar
 FIGS = {}
 CENARIOS = {}
 def usa_cenario(nome):
@@ -118,7 +118,8 @@ def auto_segmentos(toks):
 def main():
     rec_path, trab = sys.argv[1], sys.argv[2]
     rec = json.load(open(rec_path, encoding="utf-8"))
-    voz = json.load(open(os.path.join(trab, "voz.json"), encoding="utf-8"))
+    conv = json.load(open(os.path.join(trab, "conversa.json"), encoding="utf-8")) if rec.get("conversa") else None  # conversa já gravada: um áudio só (tools/conversa.py)
+    voz = [{"palavras": f, "arquivo": conv["audio"]} for f in conv["falas"]] if conv else json.load(open(os.path.join(trab, "voz.json"), encoding="utf-8"))
     slug = os.path.splitext(os.path.basename(rec_path))[0]
     cenas_r = rec.get("cenas") or erro("faltou a lista 'cenas'")
     if len(voz) != len(cenas_r):
@@ -140,7 +141,7 @@ def main():
         if not os.path.exists(src):
             erro(f"abertura: não achei o áudio '{src}'")
         mp3 = os.path.join(trab, "abertura.mp3"); mx = ab.get("max_segundos")
-        af = "loudnorm=I=-16:TP=-1.5:LRA=11" + (f",afade=t=out:st={float(mx) - .6}:d=.6" if mx else "")
+        af = "loudnorm=I=-16:TP=-1.5:LRA=11" + (f",afade=t=out:st={float(mx) - .6:.3f}:d=0.6" if mx else "")
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", src] + (["-t", str(mx)] if mx else []) + ["-af", af, "-ar", "44100", "-ac", "2", "-b:a", "192k", mp3], check=True)
         d_ab = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", mp3], capture_output=True, text=True).stdout)
         t = round(d_ab + .1, 3)
@@ -157,21 +158,24 @@ def main():
         toks = [t_ for s in segs for t_ in s]
         tempos = alinha(toks, vz["palavras"])
         lead = .25 if i == 0 else .18
-        va = t + lead
+        va = conv["comeca"] if conv else t + lead  # na conversa, todas as palavras contam do começo do mesmo áudio
         for tk, (s0, e0) in zip(toks, tempos):
             tk["t"] = round(va + s0, 3); tk["e"] = round(va + e0, 3)
         fim_voz = max(tk["e"] for tk in toks)
         final = tipo == "final" or (tipo in ("papel", "barro") and i == len(cenas_r) - 1)
         t1 = fim_voz + (segura_final if final else float(cr.get("respiro", .35)))  # "respiro": pausa depois da fala
-        t1 = max(t1, t + 1.6)
-        if not final:
-            t1 = math.ceil(t1 / q - 1e-6) * q
+        if conv and not final:  # a cena vai até a próxima fala começar: o ritmo é o da conversa
+            t1 = va + voz[i + 1]["palavras"][0]["s"] - .1
+        else:
+            t1 = max(t1, t + 1.6)
+            if not final:
+                t1 = math.ceil(t1 / q - 1e-6) * q
         if cr.get("ate"):  # segura a cena até este segundo exato do vídeo (ex.: a meia-noite no segundo 60)
             if t1 > float(cr["ate"]) + 1e-6:
                 erro(f"cena {i+1}: a fala acaba depois do segundo {cr['ate']}")
             t1 = float(cr["ate"])
         s = {"idx": i, "tipo": tipo, "t0": round(t, 3), "t1": round(t1, 3), "voAt": round(va, 3), "voFim": round(fim_voz, 3), "pers": cr.get("personagem", pers0)}
-        for k in ("clipe", "clipe_vel", "clipe_modo", "clipe_inicio", "empurrao", "foco", "legenda_y", "fundo_personagem", "sem_personagem", "pers_pos", "verso"):
+        for k in ("quem", "clipe", "clipe_vel", "clipe_modo", "clipe_inicio", "empurrao", "foco", "legenda_y", "fundo_personagem", "sem_personagem", "pers_pos", "verso"):
             if k in cr:
                 s[k] = cr[k]
         if "cenario" in cr:
@@ -290,6 +294,8 @@ def main():
         for c in cenas: c["idx"] += 1
         for c in caps: c["scene"] += 1
         cenas.insert(0, sa)
+    if conv:
+        vo_at, voz = [conv["comeca"]], voz[:1]
     dur = math.ceil(t * 30) / 30
 
     # ---- personagens usados ----
@@ -332,7 +338,7 @@ def main():
         imagens[nome] = b64(p, "image/webp")
     assets = {"slug": slug, "titulo": rec.get("titulo", slug), "dur": dur, "bpm": bpm, "musica": musica, "musica_audio": rec.get("musica_audio", musica), "musica_volume": rec.get("musica_volume"), "trilha_ini": trilha_ini, "visual": rec.get("visual"), "pacote": rec.get("pacote"), "imagens": imagens, "palco": rec.get("palco", "terreiro"),
               "personagem": pers0, "cores": cores, "cenas": cenas, "caps": caps, "voAt": vo_at,
-              "vo": [b64(v["arquivo"], "audio/mpeg") for v in voz], "personagens": pers, "abertura": ab_asset,
+              "vo": [b64(v["arquivo"], "audio/flac" if conv else "audio/mpeg") for v in voz], "boca": conv and conv["boca"], "personagens": pers, "abertura": ab_asset,
               "figuras": {k: {"src": b64(v, "image/webp" if v.endswith(".webp") else "image/png"), "luz": eh_luz(v)} for k, v in FIGS.items()}, "cenarios": {k: b64(v, "image/webp") for k, v in CENARIOS.items()}}
     ordem = list(ORDEM_JS)
     if rec.get("visual") == "barro":
@@ -345,7 +351,7 @@ def main():
     html = html.replace("/*__TITULO__*/", titulo).replace("/*__FONTES__*/", fontes)
     html = html.replace("/*__ASSETS__*/", "window.ASSETS=" + json.dumps(assets, ensure_ascii=False) + ";").replace("/*__CODIGO__*/", codigo)
     open(os.path.join(trab, "index.html"), "w", encoding="utf-8").write(html)
-    proj = dict(assets); proj["vo"] = [v["arquivo"] for v in voz]; proj["personagens"] = {k: {kk: (vv if kk == "nome" else "...") for kk, vv in v.items()} for k, v in pers.items()}
+    proj = dict(assets); proj.pop("boca"); proj["vo"] = [v["arquivo"] for v in voz]; proj["personagens"] = {k: {kk: (vv if kk == "nome" else "...") for kk, vv in v.items()} for k, v in pers.items()}
     json.dump(proj, open(os.path.join(trab, "projeto.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(f"  {len(cenas)} cenas, {dur:.1f}s, {len(caps)} legendas, página {len(html)//1024} KB")
     for c in cenas:

@@ -88,3 +88,8 @@ ELENCO.foto={mand:101,nar:.9,quei:1.08,pele:'#d2a077',cabelo:'curto',corC:'#6b4a
 // Iansã (contraluz): figura de Orixá com adê e fios de conta na frente do rosto, saia longa ao vento; e o menino que ficou com o chifre
 ELENCO.oya={mand:92,nar:1.02,boch:1.02,pele:'#8a4f2e',mulher:1,cabelo:'black',corC:'#1a100d',brinco:1,iris:'#4a2614',roupa:'vestido',cor:'#d8402a',cor2:'#f3b03a',gola2:'#f3b03a',manga:'bufa',saia:1,corS:'#d8402a',barra:'#f3b03a',roda:214,saiaL:322,pe:'descalco',ade:'#f0bc4a',guias:[['#c8462a','#ffb84a'],['#7a2a1a','#e0662a']]};
 ELENCO.mino={...ELENCO.ere,pele:'#7a4a2c',cor:'#fff3da',calca:'#c9702f',guias:[['#e0662a','#ffb84a']]};
+
+// ---------- Consulta com Seu Zé ----------
+// de perto o rosto enche a tela: malha mais fina na cabeça (fino). A moça da consulta tem cabelo cacheado e tiara
+ELENCO.zeP={...ELENCO.ze,fino:3.2};
+ELENCO.lia={mand:92,nar:.92,boch:1.08,fino:3.2,pele:'#b9784c',mulher:1,cabelo:'cachos',corC:'#3a1d12',tiara:'#ffd23f',iris:'#5a3418',batom:'#c8434a',roupa:'camiseta',decote:548,cor:'#ff6b3d',dentro:1,cinto:'#8a3a1c',calca:'#3b5b92',pe:'tenis',sapato:'#fff4e0'};

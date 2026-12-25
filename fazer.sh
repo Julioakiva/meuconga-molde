@@ -16,7 +16,8 @@ if [ "$MODO" = "--capa" ]; then
   node tools/capa.js "$R" "$O/capa.jpg"; exit 0
 fi
 python3 -c "import edge_tts" 2>/dev/null || pip install -q edge-tts
-echo "1/5 narração"; python3 tools/voz.py "$R" "$T"
+if grep -q '"conversa"' "$R"; then echo "1/5 conversa gravada"; python3 tools/conversa.py "$R" "$T"
+else echo "1/5 narração"; python3 tools/voz.py "$R" "$T"; fi
 echo "2/5 montagem"; python3 tools/montar.py "$R" "$T"
 if [ "$MODO" = "--som" ] && [ -f "$T/video.mp4" ]; then
   node tools/audio.js "$T/index.html" "$T/som.wav"

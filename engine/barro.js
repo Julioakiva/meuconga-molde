@@ -206,10 +206,10 @@ const som=(t,k,v=1)=>{if(grava)grava.push([t,k,v])};
 
 /* ---------- legenda: a palavra falada acende ---------- */
 let JAN=null;
-function legendas(P){if(!JAN)JAN=capWindows();const y0=P.legY||1500,cor=P.legCor||'#ffd34d',tinta=P.legTinta||'#2a1206';for(const {c,s,e} of JAN){if(c.fora||q<s||q>=e)continue;const tam0=74,mx=930,F='Sora';let tam=tam0;g.font=`800 ${tam}px ${F}`;const sp=tam*.27,ws=c.words.map(w=>({...w,l:g.measureText(w.w).width})),lin=[[]];let ac=0;ws.forEach(w=>{const L=lin[lin.length-1];if(L.length&&ac+sp+w.l>mx){lin.push([w]);ac=w.l}else{ac+=(L.length?sp:0)+w.l;L.push(w)}});
+function legendas(P){if(!JAN)JAN=capWindows();const y0=P.legY||1500;for(const {c,s,e} of JAN){if(c.fora||q<s||q>=e)continue;const [cor,tinta,jaDito=cor]=P.legQuem&&P.legQuem[SC[c.scene].quem]||[P.legCor||'#ffd34d',P.legTinta||'#2a1206']; /* conversa: cada um com a sua cor */const tam0=74,mx=930,F='Sora';let tam=tam0;g.font=`800 ${tam}px ${F}`;const sp=tam*.27,ws=c.words.map(w=>({...w,l:g.measureText(w.w).width})),lin=[[]];let ac=0;ws.forEach(w=>{const L=lin[lin.length-1];if(L.length&&ac+sp+w.l>mx){lin.push([w]);ac=w.l}else{ac+=(L.length?sp:0)+w.l;L.push(w)}});
   const p=E.out(prog(q,s,s+.16));g.save();g.globalAlpha=p;g.textBaseline='middle';g.textAlign='left';lin.forEach((L,i)=>{const w=L.reduce((a,b)=>a+b.l,0)+sp*(L.length-1);let X=540-w/2;const Y=y0+(i-(lin.length-1)/2)*98+(1-p)*22;reg('legenda',X-10,Y-48,w+20,96);
     L.forEach(v=>{const ativa=q>=v.t-.06&&q<v.e+.05,dito=q>=v.t-.06;g.save();if(ativa){g.shadowColor='rgba(0,0,0,.55)';g.shadowBlur=16;g.shadowOffsetY=5;g.fillStyle=cor;g.beginPath();g.roundRect(X-13,Y-47,v.l+26,92,18);g.fill();g.shadowBlur=0;g.shadowOffsetY=0;g.fillStyle=tinta;g.fillText(v.w,X,Y+3)}
-      else{g.strokeStyle='rgba(12,6,5,.92)';g.lineWidth=15;g.lineJoin='round';g.shadowColor='rgba(0,0,0,.6)';g.shadowBlur=14;g.strokeText(v.w,X,Y+3);g.shadowBlur=0;g.fillStyle=v.hl&&dito?cor:'#fffaf0';g.fillText(v.w,X,Y+3)}g.restore();X+=v.l+sp})});g.restore()}}
+      else{g.strokeStyle='rgba(12,6,5,.92)';g.lineWidth=15;g.lineJoin='round';g.shadowColor='rgba(0,0,0,.6)';g.shadowBlur=14;g.strokeText(v.w,X,Y+3);g.shadowBlur=0;g.fillStyle=v.hl&&dito?jaDito:'#fffaf0';g.fillText(v.w,X,Y+3)}g.restore();X+=v.l+sp})});g.restore()}}
 
 /* ---------- elenco 3D: personagens que atuam em tempo contínuo (30 quadros por segundo). faz = lista de ações no tempo da cena ---------- */
 let agora=0,VIVO=false;

@@ -1,0 +1,13 @@
+{
+  "titulo": "Consulta com Seu Zé: olho gordo",
+  "visual": "barro",
+  "pacote": "consulta",
+  "fontes": ["sansita-swashed-black"],
+  "musica": "nenhuma",
+  "conversa": {"audio": "audios/consulta-1/conversa.wav", "palavras": "audios/consulta-1/palavras.json", "ate": 8.78, "comeca": 0.2},
+  "segurar_final": 0.7,
+  "cenas": [
+    {"tipo": "barro", "quem": "moca", "fala": "*Seu Zé!* | É *olho gordo!* | Dos *brabos!*"},
+    {"tipo": "barro", "quem": "ze", "fala": "Ô, *minha filha…* | *senta aí* | um minutinho. | *Respira…* | e *me conta.*"}
+  ]
+}
