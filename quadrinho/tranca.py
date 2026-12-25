@@ -67,7 +67,7 @@ def c_agradece(tl,t,q,u,i): # ergue o charuto e agradece com a cabeça
     gente(tl,t,3,70,1850,1.70,(.66,.57,.49),5);gente(tl,t,0,1030,1850,1.70,(.66,.57,.49),5);x=exu_charuto(z,(520,968),t,g=1.4*math.sin(t*2)-1.5*sb,dy=13*nod,braco=(-4*sb,-30*sb),foco=(378,420)) if PRES=='charuto' else exu_pe(z,(520,968),t,g=1.4*math.sin(t*2),dy=13*nod,foco=(378,420));veste(tl,x,f=.42)
 def c_passo(tl,t,q,u,i): # atravessa o terreiro no passo
     k,w_,f_=TT.batida(t);n=k-TT.batida(INI['passo'])[0];w=w_/(w_+f_);X=352+98*(max(0,n)+ss(.45,1,w));kk=math.exp(-max(0,t-ultimo(t))/.11);s=tranco(t,ultimo(t),8,10,.12);z=1.72+.05*u;SALA.fundo(tl,t,z,(378,700),(560-(X-540)*.16+s[0],950+s[1]),True,.84,(1.06,.86,.68),1.4);clareia(tl,X,900,520,(255,170,90),.28);fagulhas(tl,t,X,1750,.7)
-    _roda(tl,t,0,(.82,.72,.62),[(k_,x+s[0]-(X-540)*.10,y+s[1],zz) for k_,x,y,zz in((1,120,1330,.86),(3,400,1318,.86),(0,690,1326,.86),(2,968,1330,.86))],.7);exu_danca(tl,t,1130,(X+s[0],1492+s[1]),.40);riscos(tl,t,(int(X),900),(600,900),84,.020,(255,214,130),.05+.30*kk);tl*=VIN**.7;flash(tl,.14*kk)
+    _roda(tl,t,0,(.82,.72,.62),[(k_,x+s[0]-(X-540)*.10,y+s[1],zz) for k_,x,y,zz in((1,120,1412,.89),(3,400,1400,.89),(0,690,1408,.89),(2,968,1412,.89))],.7);exu_danca(tl,t,1130,(X+s[0],1492+s[1]),.40);riscos(tl,t,(int(X),900),(600,900),84,.020,(255,214,130),.05+.30*kk);tl*=VIN**.7;flash(tl,.14*kk)
 def _giro(tl,t,seq,alt,pos,f=.42): # rodando devagar
     x,r,e,z=gira(t,seq,alt,pos);pes(tl,pos[0],pos[1]+4,170,30,.60);veste(tl,x,f=f)
 def c_gira(tl,t,q,u,i): # na encruzilhada: uma volta devagar, um quarto por batida, com a lua atrás da nuvem
@@ -140,11 +140,12 @@ def c_mojuba3(tl,t,q,u,i): # o tambor responde
 def c_fe(tl,t,q,u,i): # a fé no rosto da mais velha
     z=4.0+.25*u;SALA.fundo(tl,t,3.4,(180,640),(540,900),False,.84,(1.06,.86,.66),1.6);clareia(tl,820,420,620,OURO,.34);gente(tl,t,1,1010,2560,2.6,(.74,.64,.54),7);tl*=VIN;poeira(tl,t,540,1900,.7,520,1700);gente(tl,t,0,520,780+(968-262)*z,z,(1.05,.96,.84),0,0,(8,3,(255,206,130),.8),.8)
 PL=[globals()['c_'+n] for n,_ in CENAS]
+SOBE=dict(abre=205,final=205,escurece=70,fumaca=105,chegou=105,vem=215,passo=225,contraluz=240,apareceu=120,laroye3=200,odara=205,todos=195) # ninguém pisa na toalha nem nas velas: o pé fica sempre abaixo delas
 for f,(n,_) in zip(PL,CENAS):f.__name__=n
 CORES=dict(CRE=(255,240,206,255),OUR=(255,211,77,255));LI=[legenda(x,CORES[c],tam) for a,b,x,tam,c in LEG]
 Y_GR=dict(laroye1=(540,1470,-4),laroye2=(540,1470,4),laroye3=(540,1540,-2),mojuba1=(540,1480,-3),mojuba2=(560,560,3),mojuba3=(540,1500,-3))
 def quadro(i,arroba_=True):
-    t=i/FPS;k=max(j for j in range(len(PL)) if CORT[j]<=t+1e-6);a,b=CORT[k],CORT[k+1];tl=np.zeros((ALT,LARG,3),'float32');f=PL[k];n=f.__name__;f(tl,t,t-a,(t-a)/(b-a),i);np.clip(tl,0,255,out=tl)
+    t=i/FPS;k=max(j for j in range(len(PL)) if CORT[j]<=t+1e-6);a,b=CORT[k],CORT[k+1];tl=np.zeros((ALT,LARG,3),'float32');f=PL[k];n=f.__name__;SALA.sobe=SOBE.get(n,0);f(tl,t,t-a,(t-a)/(b-a),i);np.clip(tl,0,255,out=tl)
     for (x,z,tx,tam,_),im in zip(LEG,LI):
         if x<=t<z:carimba(tl,im,t,x,540,1530 if n!='sombra' else 1318,-1.2 if tam>=136 else 0,.40 if tam>=150 else .15)
     for j,(x,z,tx,h) in enumerate(GRITO):

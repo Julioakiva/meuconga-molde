@@ -24,10 +24,16 @@ def flash(tl,f,cor=(255,240,206)):
 def _chama(k):
     r=np.random.default_rng(70+k);l=r.uniform(-9,9);h=r.uniform(-6,8);f=Folha(84,140,90+k,2);P=lambda e,dy:curva([(42,124-dy*.25),(42-20*e,112-dy*.2),(42-24*e,92),(42-15*e+l*.3,66+dy*.3),(42+l,14+h+dy),(42+14*e+l*.3,64+dy*.3),(42+25*e,90),(42+19*e,112-dy*.2)],True)
     f.forma(P(1,0),(244,116,28),5,mancha=.03);f.forma(P(.70,24),(255,190,58),0,mancha=.02);f.forma(P(.38,52),(255,248,212),0,mancha=0);return f.pronta(0)
+def _mais_chao(A,n=240,m=60): # o desenho acaba no chão: continua por mais n linhas, sem emenda visível (S=3)
+    H=A.shape[0]-24;n*=3;m*=3;P=A[H-n-m:H][::-1,::-1].astype('float32') # o mesmo chão, virado nos dois sentidos
+    b=lambda x:cv2.GaussianBlur(x,(0,0),90);L=b(A[H-m*2:H].astype('float32')).mean(0,keepdims=True);P=P-b(P)+L*np.linspace(1,.90,n+m)[:,None,None] # textura de um, cor da beirada do outro
+    w=np.linspace(0,1,m)[:,None,None]**1.0;w=w*w*(3-2*w);j=A[H-m:H]*(1-w)+P[:m]*w;return np.concatenate([A[:H-m],j.clip(0,255).round().astype('uint8'),P[m:].clip(0,255).round().astype('uint8')])[:(H+n)//6*6]
 class Sala:
     def __init__(s):
-        A=np.array(Image.open(AQ+'/amp/cortina3.png').convert('RGB'));s.g=A;s.m=cv2.resize(A,(1512,2688),interpolation=cv2.INTER_AREA);s.d=cv2.GaussianBlur(cv2.resize(A,(756,1344),interpolation=cv2.INTER_AREA),(0,0),3.6);s.ch=np.load(AQ+'/amp/chamas.npy');s.fl=[_chama(k) for k in range(7)]
+        A=_mais_chao(np.array(Image.open(AQ+'/amp/cortina3.png').convert('RGB')));h=A.shape[0]//3;s.g=A;s.m=cv2.resize(A,(1512,h*2),interpolation=cv2.INTER_AREA);s.d=cv2.GaussianBlur(cv2.resize(A,(756,h),interpolation=cv2.INTER_AREA),(0,0),3.6);s.ch=np.load(AQ+'/amp/chamas.npy');s.fl=[_chama(k) for k in range(7)]
+    sobe=0 # quanto a cortina e as velas sobem na tela: sobra chão livre na frente delas
     def fundo(s,tl,t,z,foco,pos=(540,960),nitido=True,luz=1,tinta=(1,1,1),velas=1):
+        pos=(pos[0],pos[1]-s.sobe)
         im,k=((s.g,3) if z>1.75 else (s.m,2)) if nitido else (s.d,1);tl[:]=cv2.warpAffine(im,np.float32([[z/k,0,pos[0]-z*foco[0]],[0,z/k,pos[1]-z*foco[1]]]),(LARG,ALT),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT_101);tl*=np.array(tinta,'float32')*luz
         Y,X=np.mgrid[0:ALT//8,0:LARG//8].astype('float32')*8+4;g=np.zeros_like(X);L=[(pos[0]+z*(x-foco[0]),pos[1]+z*(y-foco[1]),j) for j,(x,y) in enumerate(s.ch)]
         for x,y,j in L:g+=np.exp(-(((X-x)/(78*z))**2+((Y-y-6*z)/(92*z))**2))*tre(j,t)*.30+np.exp(-(((X-x)/(17*z))**2+((Y-y+8*z)/(20*z))**2))*tre(j+3,t)*.42

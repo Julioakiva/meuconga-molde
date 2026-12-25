@@ -356,6 +356,7 @@ python3 junta_tr.py saida/ ponto-com-vela seg-vela                   # e a vers�
 - `encruza_tr.py` desenha a encruzilhada de noite (duas estradas, casinhas, velas e a lua atrás da nuvem). Quando a letra fala de um lugar, mostre o lugar.
 - Charuto só **apagado** e só **na mão**: nada de boca, fumaça ou brilho na ponta. No TikTok, prefira a versão com vela: a regra deles (dezembro de 2026) tira conteúdo de tabaco do Para Você.
 - Use a música inteira. Só corte se for pedido.
+- Pé sempre no chão livre: quem dança ou canta fica abaixo da barra da cortina **e** do pires das velas. Em `SOBE`, no `tranca.py`, cada cena diz quanto o fundo sobe. Confira os pés em quadro grande antes de gravar.
 - Exu sem chifre, rabo, pele vermelha ou olho aceso. Guia preta e vermelha, também no médium.
 
 ### Cuidados
