@@ -305,6 +305,29 @@ python3 quadrinho/capa.py $P capa.jpg
 - Personagem de corpo inteiro que se move: `figura.py`. Os pontos do corpo (cabeça, mão, joelho, pé) são marcados uma vez por desenho. Movimento pequeno fica bom; mudança grande de pose pede outro desenho.
 - Caminhada: `passo.py`. Com um desenho só, as pernas abrem e fecham. Para o passo ficar perfeito, faça um segundo desenho com a outra perna na frente e salve como `moca-passo2.png`.
 
+### Vídeo curto com os mesmos desenhos (exemplo: Natal)
+
+Conversa nova sem pedir desenho novo: o fundo, o Seu Zé, a moça e o congá já existem, e o resto (pisca-pisca, grupo da família, rabanada no cadeado, casa da tia, calendário) é feito por código em `pecas_natal.py`. Precisa da pasta de trabalho da consulta já preparada, de `audios/natal-ceia/conversa.wav` e do tempo de cada palavra em `tempo/natal-palavras.json`.
+
+```
+N=trabalho/natal-quadrinho
+python3 quadrinho/pecas_natal.py $N          # desenha as peças de Natal
+python3 quadrinho/oficina.py $N &            # deixa tudo carregado e tira quadros de prova em 4 segundos
+echo "@grito:.5,@mora:.8,12.4|prova.jpg|.3|6" > $N/pedido.txt   # cena:fração ou segundo | arquivo | tamanho | colunas
+python3 quadrinho/som_natal.py $N            # voz, efeitos e as duas canções antigas (domínio público) tocadas por código
+python3 quadrinho/grava_natal.py $N          # grava as cenas; com o nome de uma cena, regrava só ela
+python3 quadrinho/junta_natal.py $N video.mp4
+python3 quadrinho/capa_natal.py $N capa.jpg
+```
+
+Para fazer outro curto: copie esses arquivos, troque as falas e os respiros em `tempo_natal.py` (a imagem e o som leem os mesmos números) e as cenas em `natal.py`. O `@meuconga` já entra na gravação.
+
+- Uma ideia por cena, de 1 a 2 segundos. Placa com a frase forte no primeiro quadro, já com a boca aberta.
+- O silêncio também é piada: a música para seca no cadeado e só volta no congá.
+- Legenda nova apaga a anterior. Luz e pétala nunca passam na frente de Oxalá nem dos Orixás, e a legenda fica na toalha, abaixo deles.
+- Personagem que só aparece bravo pode ser só um braço: fica mais engraçado e ninguém vira caricatura.
+- Gravar e tirar prova ao mesmo tempo gasta memória. Se faltar, feche a oficina (`echo sai > $N/pedido.txt`).
+
 ### Cuidados
 
 - Dentro do terreiro, todo mundo **descalço**. Na rua, pode tênis. O Seu Zé pode ficar de sapato.
