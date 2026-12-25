@@ -253,6 +253,54 @@ O celular com o site entra na frente da cena, rola até o tema do vídeo e mostr
 - Ordem de gravação: `node tools/conferir/ordem.cjs trabalho/<nome>/index.html` desenha as cenas de trás para a frente e compara. Tem que dizer IGUAL. Se acusar uma cena, há duas peças com o mesmo nome e cores diferentes: `peca('nome',...)` guarda o desenho pelo nome, então a cor ou o estado que muda precisa entrar no nome (`'medalha'+cor`).
 - Quadros soltos, antes de gravar: `node tools/conferir/quadros.cjs trabalho/<nome>/index.html quadros.jpg "2:.1,.6;3:.4"` (cena 2 aos 0,1 e 0,6 s; cena 3 aos 0,4 s).
 
+## Visual de quadrinho (`quadrinho/`)
+
+Dois personagens conversando, em desenho de gibi, sem narrador. Os desenhos são feitos fora (no Gemini, por exemplo) e o código dá vida a eles: a boca acompanha a voz, os olhos piscam, a cabeça e os braços mexem, e os objetos (crachá, celular, semente, olho gordo...) são desenhados por código. Foi feito para o vídeo "Consulta com Seu Zé".
+
+**Os desenhos e as vozes não ficam aqui**, só o código. Guarde os originais: sem eles o vídeo não é refeito.
+
+### O que vai na pasta de trabalho
+
+Use uma pasta dentro de `trabalho/` (ela não vai para o GitHub). Todo script recebe essa pasta como primeiro argumento.
+
+- **Desenhos** (PNG de 756×1344, fundo transparente): Seu Zé de perto, boca fechada e aberta (`ze-original`, `ze-aberta-original`); Seu Zé de corpo inteiro (`ze-inteiro`, `ze-inteiro-olha-lado`, `ze-inteiro-olha-serio`); moça de perto, boca fechada e aberta (`moca-original`, `moca-aberta-alinhada`); moça sem graça e animada, fechada e aberta (`moca-graca-f`, `moca-graca-a`, `moca-anima-f`, `moca-anima-a`); moça chegando descalça (`moca-anda-descalca`, `moca-ofega-original`); médium concentrado, agachado em três poses e incorporando (`medium-original`, `medium-agacha1` a `3`, `medium-gira-original`); terreiro com a mesa, sem a mesa e com os Orixás (`terreiro-original`, `terreiro-chao`, `terreiro-orixas`).
+- **Letras** em `fontes/`: `Bangers.ttf` e `Kalam-Bold.ttf`, grátis no Google Fonts.
+- **Vozes**: `audios/consulta-1/conversa.wav` e o tempo de cada palavra em `tempo/palavras-final.json`.
+- `amp/`, `som/` e `seg/`: criadas vazias, os scripts preenchem.
+
+### Ordem dos comandos
+
+```
+P=trabalho/consulta-quadrinho
+export NODE_PATH=$(npm root -g)
+python3 quadrinho/prepara.py $P a      # amplia os desenhos (repita com b e c); precisa do Real-ESRGAN em ncnn
+python3 quadrinho/pecas.py $P          # peças do rosto do Seu Zé
+python3 quadrinho/moca.py $P           # peças do rosto da moça
+python3 quadrinho/prepara_som.py $P    # página que toca os efeitos
+python3 quadrinho/cheio2.py $P parte2 5,14.6 teste.jpg .5   # quadros parados, para aprovar antes de gravar
+python3 quadrinho/som1.py $P           # som da cena 1
+python3 quadrinho/sons2.py $P          # som da conversa
+python3 quadrinho/grava1.py $P abertura
+python3 quadrinho/grava1.py $P cena1
+python3 quadrinho/grava2.py $P         # a conversa; com o nome de um plano, regrava só ele
+python3 quadrinho/final.py $P $P/video.mp4
+python3 quadrinho/capa.py $P capa.jpg
+```
+
+### Onde mexer
+
+- Falas, planos e momentos de cada coisa: `parte2.py` (conversa), `cena1.py` (primeiras falas) e `abertura.py` (incorporação e chegada).
+- Objetos: `objetos.py`. Cenários extras (rua, semente, olho): `cenarios.py`.
+- Personagem de corpo inteiro que se move: `figura.py`. Os pontos do corpo (cabeça, mão, joelho, pé) são marcados uma vez por desenho. Movimento pequeno fica bom; mudança grande de pose pede outro desenho.
+- Caminhada: `passo.py`. Com um desenho só, as pernas abrem e fecham. Para o passo ficar perfeito, faça um segundo desenho com a outra perna na frente e salve como `moca-passo2.png`.
+
+### Cuidados
+
+- Dentro do terreiro, todo mundo **descalço**. Na rua, pode tênis. O Seu Zé pode ficar de sapato.
+- Oxalá e os Orixás aparecem inteiros ou não aparecem: nada na frente, nada cortado.
+- Celular inventado não leva @, porque pode ser o perfil de alguém. Use um nome, como "Super Reservada".
+- Aprove o visual em quadros parados antes de animar tudo.
+
 ## Música em arquivo
 
 Coloque o mp3 em `audios/` (essa pasta não vai para o GitHub) e aponte na receita: `"trilha_arquivo": "audios/nome.mp3"`, com um destes:

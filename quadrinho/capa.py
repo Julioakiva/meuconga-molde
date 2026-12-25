@@ -1,0 +1,21 @@
+# capa do "Consulta com Seu Zé": python3 capa.py <pasta> saida.jpg
+import sys
+o,sai_=sys.argv[1],sys.argv[2];sys.argv=[sys.argv[0],o,'nada'];sys.path.insert(0,o)
+import parte2 as P,numpy as np,cv2,math
+from parte2 import *
+from nanquim import _nuvem
+def titulo(txt,tam,cor,borda=16,largura=None):
+    f=FT('Bangers',tam);w=f.getlength(txt)
+    if largura:tam=int(tam*largura/w);f=FT('Bangers',tam);w=f.getlength(txt)
+    im=Image.new('RGBA',(int(w)+4*borda+30,int(tam*1.5)),(0,0,0,0));d=ImageDraw.Draw(im);p=(2*borda,tam*.75)
+    d.text((p[0]+9,p[1]+12),txt,font=f,fill=(12,6,8,255),anchor='lm',stroke_width=borda,stroke_fill=(12,6,8,255));d.text(p,txt,font=f,fill=cor,anchor='lm',stroke_width=borda,stroke_fill=(24,12,10,255));z=np.array(im).astype('float32');z[...,:3]*=z[...,3:]/255;return z
+y,x=np.mgrid[0:ALT,0:LARG].astype('float32');cx,cy=540,800;a=np.arctan2(y-cy,x-cx);v=np.sin(a*17+.25*np.sin(a*3));m=np.clip(v*60+.5,0,1)[...,None]
+tl=np.array([70,26,30],'float32')*(1-m)+np.array([104,38,36],'float32')*m;d=np.hypot((x-cx)/900,(y-cy)/1250);tl*=(1.18-.62*np.clip(d-.12,0,1))[...,None];n=cv2.resize(_nuvem(77,980,1080),(LARG,ALT));tl*=1+.05*n[...,None]
+clareia(tl,540,800,430,(150,150,48),.75);cola(tl,CE['olho'],560,775,1.16,-3)
+X.ze(tl,0,0,1.20,(430,610),(296,1150),-3,0,1,'desc')
+moca(tl,1,.665,(560,1000),(782,1272),giro=3,brow=16,t=.4,cabelo=4)
+tl[1500:]*=(1-.5*np.clip((np.arange(1500,ALT)-1500)/300,0,1))[:,None,None]
+A=titulo('OLHO GORDO',200,(238,226,74),18,900);B=titulo('OU LÍNGUA SOLTA?',150,(255,250,238),15,900);cola(tl,A,540,360,1,-2);cola(tl,B,540,548,1,-2)
+pl=placa('CONSULTA COM SEU ZÉ',104);h=pl.shape
+cola(tl,pl,540,1592,.93,-2)
+tl*=np.array([1.015,.99,.95],'float32');Image.fromarray(np.clip(tl,0,255).round().astype('uint8')).save(sai_,quality=93);print('capa',h,CE['olho'].shape)
