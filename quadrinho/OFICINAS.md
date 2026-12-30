@@ -16,8 +16,8 @@ Versões sérias (30/12): `cor-serio/` (tecidos feitos por conta, pano que sobe 
 Fora do repositório, de propósito: desenhos, vozes, músicas, letra de ponto, vídeos prontos e números das redes.
 
 Regras que valem para todos:
-- No máximo um vídeo de brincadeira por dia; os outros são sérios: ensino, entidade, ponto, fé.
-- Nada que passe má impressão da Umbanda; a graça é com quem não conhece, nunca com a religião.
+- Nenhum vídeo de brincadeira: sempre conhecimento, ensinamento e respeito.
+- Nada que passe má impressão da Umbanda; sem piada.
 - Ensino com risco para a saúde é sério, sem piada.
 - Efeito forte não toca em cima de palavra curta: vem antes, no silêncio, ou depois dela.
 - `@` em y = 128; placa grande no alto em y ≈ 364; legenda em y ≈ 1530; capa entre 375 e 1570.
