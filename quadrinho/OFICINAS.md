@@ -9,7 +9,7 @@ Cada vídeo tem a sua pasta com quatro arquivos principais:
 
 Ordem de trabalho: `tempo` → `prova.py` (alguns quadros) → `grava.py` (vídeo sem som, cena por cena) → `som` → `comum-novo/junta_risadas.py` → `capa` → `vozes/confere_video.sh` (ouve cada fala no vídeo pronto, com som cheio e com som de celular).
 
-Modelos mais novos: `primeira/` (portão, noite com fogos, balão de pensamento, campo de comentário), `erros/` (lista numerada, selos, cartão de seguir) e `banho/` (passo a passo sério, água e vapor).
+Modelos mais novos: `mar/` (salto na bacia, sala alagada, copo com a onda dentro, mapa com alfinetes, caras feitas por código em cima de um desenho só), `cor/` (roupa que troca de cor, placa que vira pergunta, campo de comentário), `primeira/` (portão, noite com fogos, balão de pensamento, campo de comentário), `erros/` (lista numerada, selos, cartão de seguir) e `banho/` (passo a passo sério, água e vapor).
 
 Fora do repositório, de propósito: desenhos, vozes, músicas, letra de ponto, vídeos prontos e números das redes.
 
