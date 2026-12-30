@@ -13,6 +13,8 @@ Modelos mais novos: `mar/` (salto na bacia, sala alagada, copo com a onda dentro
 
 Versões sérias (30/12): `cor-serio/` (tecidos feitos por conta, pano que sobe e pano que abre para mostrar o Orixá, espada, arco, machado, estrada, mata e pedreira desenhados por código, tabela final para salvar) e `mar-serio/` (noite nos morros, copo com flor, onda que sobe no copo, Iemanjá no céu). Usam as mesmas peças de `cor/` e `mar/`; só estes arquivos mudam.
 
+Também em versão séria (30/12): `jogo-serio/` (balão de pensamento, sertão com sol e mandacaru, laço que gira, luz que sobe e revela a figura, capa com quatro vultos) e `erros-serio/` (cortina ao vento perto da vela, janela com fogos, promessa velha e nova, três lembranças que acendem, folhas do calendário, congá que acende, doze luzes dos meses, lista final).
+
 Fora do repositório, de propósito: desenhos, vozes, músicas, letra de ponto, vídeos prontos e números das redes.
 
 Regras que valem para todos:
