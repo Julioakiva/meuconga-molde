@@ -26,3 +26,5 @@ Regras que valem para todos:
 - Pergunta final de uma palavra só, na tela por 3 segundos ou mais.
 
 Curto, um mistério só (2/1): `chamaram/` (27,7 s) traz `no_ar` (palavra em letra de mão que segue uma curva), `fio` (o som vira onda de luz e entra na orelha), `fecha` em `olhos_c.py` (fecha os olhos de um desenho), a tela que pisca como pálpebra, `doura` (cena fria que fica dourada), balão que sai do quarto sem mostrar quem fala e o telefone que chama e vira o cartão "SEGUINDO". Regra que nasceu aqui: até uns 28 s, resposta antes dos 15 s, aviso de saúde só no texto do post.
+
+Guardadas em 2/1, uma pasta por vídeo: `canela/`, `cigarro-video/`, `turvo/`, `cheiro2/`, `olhavela/`, `guia/`, `vpv/` (Você é um Preto-Velho), `pipoca/` (jogo), `historia/` (As feridas viraram pipoca) e `som-e-voz/` (corte limpo das falas, montagem, conferência das emendas e das pontas, som final suave). Os desenhos, as vozes e as músicas ficam fora daqui.
