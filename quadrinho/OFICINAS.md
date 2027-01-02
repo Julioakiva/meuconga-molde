@@ -24,3 +24,5 @@ Regras que valem para todos:
 - Efeito forte não toca em cima de palavra curta: vem antes, no silêncio, ou depois dela.
 - `@` em y = 128; placa grande no alto em y ≈ 364; legenda em y ≈ 1530; capa entre 375 e 1570.
 - Pergunta final de uma palavra só, na tela por 3 segundos ou mais.
+
+Curto, um mistério só (2/1): `chamaram/` (27,7 s) traz `no_ar` (palavra em letra de mão que segue uma curva), `fio` (o som vira onda de luz e entra na orelha), `fecha` em `olhos_c.py` (fecha os olhos de um desenho), a tela que pisca como pálpebra, `doura` (cena fria que fica dourada), balão que sai do quarto sem mostrar quem fala e o telefone que chama e vira o cartão "SEGUINDO". Regra que nasceu aqui: até uns 28 s, resposta antes dos 15 s, aviso de saúde só no texto do post.
